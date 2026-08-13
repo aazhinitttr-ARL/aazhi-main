@@ -1,0 +1,24 @@
+# Dependencies (Vercel installs from package.json / requirements.txt)
+node_modules
+.venv
+api/.venv
+
+# Local secrets (configured as Vercel Environment Variables instead)
+.env
+.env.local
+.env.*
+api/.env
+vercel
+
+# VCS / local junk
+.git
+.cursor
+*.db
+*.log
+
+# Legacy content / archives not needed by the build
+Datas
+scratch
+archive
+backups
+ORL_Project_Archive
