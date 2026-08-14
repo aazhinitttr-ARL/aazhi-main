@@ -733,7 +733,7 @@ const exportCoordPdf = () => {
   renderRow={(r) => (
     <>
       <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
-        {formatDateRange(r.date)}
+       {formatDate(r.date)}
       </td>
       <td className="px-4 py-3 align-top text-xs font-medium text-foreground">
         {r.title}
