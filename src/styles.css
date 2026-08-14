@@ -511,6 +511,12 @@
   background-color: #020712 !important; /* Dark mode deep navy background */
   color: #f8fafc !important;
 }
+/* Board of Studies & Research Meetings — centered, larger headers */
+#bos .orl-table th,
+#dc .orl-table th {
+  text-align: center;
+  font-size: 0.75rem; /* slightly bigger than the default 0.625rem */
+}
 
 /* 4. Table Body Row Alternating Colors (3-color hierarchy) */
 .orl-table tbody tr {

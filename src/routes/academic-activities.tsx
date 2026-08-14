@@ -102,41 +102,41 @@ function AcademicTable({
       id={id}
       className={`scroll-mt-28 rounded-xl border border-border bg-card p-6 shadow-sm hover:${borderClass} transition-all duration-300`}
     >
-      <div
-        className={`border-b ${borderClass} pb-3 flex items-center justify-between flex-wrap gap-2`}
-      >
-        <div className="flex items-center gap-2">
-          <Icon className={`h-5 w-5 ${accentClass}`} />
-          <h2 className="text-lg font-bold tracking-tight text-foreground">
-            {title}
-          </h2>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5">
-            {onExportExcel && (
-              <button
-                onClick={onExportExcel}
-                className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground hover:bg-accent hover:text-teal-500 transition-colors cursor-pointer select-none"
-              >
-                <Download className="h-3 w-3" /> Excel
-              </button>
-            )}
-            {onExportPdf && (
-              <button
-                onClick={onExportPdf}
-                className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground hover:bg-accent hover:text-teal-500 transition-colors cursor-pointer select-none"
-              >
-                <FileText className="h-3 w-3" /> PDF
-              </button>
-            )}
-          </div>
-          <span
-            className={`text-xs font-semibold px-2 py-0.5 rounded bg-secondary/80 ${accentClass} font-mono border ${borderClass}`}
-          >
-            {items.length} records
-          </span>
-        </div>
-      </div>
+    <div
+  className={`border-b ${borderClass} pb-3 flex flex-col items-center gap-3`}
+>
+  <div className="flex items-center gap-2 justify-center">
+    <Icon className={`h-6 w-6 ${accentClass}`} />
+    <h2 className="text-xl font-bold tracking-tight text-foreground text-center">
+      {title}
+    </h2>
+  </div>
+  <div className="flex items-center gap-3">
+    <div className="flex items-center gap-1.5">
+      {onExportExcel && (
+        <button
+          onClick={onExportExcel}
+          className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground hover:bg-accent hover:text-teal-500 transition-colors cursor-pointer select-none"
+        >
+          <Download className="h-3 w-3" /> Excel
+        </button>
+      )}
+      {onExportPdf && (
+        <button
+          onClick={onExportPdf}
+          className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground hover:bg-accent hover:text-teal-500 transition-colors cursor-pointer select-none"
+        >
+          <FileText className="h-3 w-3" /> PDF
+        </button>
+      )}
+    </div>
+    <span
+      className={`text-xs font-semibold px-2 py-0.5 rounded bg-secondary/80 ${accentClass} font-mono border ${borderClass}`}
+    >
+      {items.length} records
+    </span>
+  </div>
+</div>
 
       <div className="mt-4 orl-table-container">
         <table className="orl-table">
@@ -305,7 +305,7 @@ function AcademicActivitiesPage() {
     { label: "Invited Talks", id: "talks", icon: MessagesSquare, count: rawTalkCount, theme: "sky" as const },
     { label: "Workshops", id: "workshops", icon: Presentation, count: rawWorkshopCount, theme: "cyan" as const },
     { label: "Board of Studies", id: "bos", icon: ClipboardList, count: rawBosCount, theme: "emerald" as const },
-    { label: "Research Meeting & Others", id: "dc", icon: GraduationCap, count: rawDcCount, theme: "indigo" as const }
+    { label: "Research Meetings", id: "dc", icon: GraduationCap, count: rawDcCount, theme: "indigo" as const }
   ], [rawDcCount, rawTalkCount, rawWorkshopCount, rawBosCount]);
 
   // Admin-managed carousel images (add/delete in the CMS); fall back to images
@@ -458,7 +458,7 @@ function AcademicActivitiesPage() {
             accentClass="text-cyan-600 dark:text-cyan-400"
             borderClass="border-cyan-500/20"
             headers={[
-              "Period",
+              "Date",
               "Workshop Title",
               "Host / Organizing Body",
               "Duration",
@@ -474,7 +474,7 @@ function AcademicActivitiesPage() {
               }));
               import("@/lib/export-helper").then(mod => {
                 mod.exportToExcel(exportData, [
-                  { label: "Period", key: "date" },
+                  { label: "Date", key: "date" },
                   { label: "Workshop Title", key: "title" },
                   { label: "Host / Organizing Body", key: "organization" },
                   { label: "Duration", key: "duration" },
@@ -492,7 +492,7 @@ function AcademicActivitiesPage() {
               }));
               import("@/lib/export-helper").then(mod => {
                 mod.exportToPdf("Workshops, Seminars & Tutorials", exportData, [
-                  { label: "Period", key: "date" },
+                  { label: "Date", key: "date" },
                   { label: "Workshop Title", key: "title" },
                   { label: "Host / Organizing Body", key: "organization" },
                   { label: "Duration", key: "duration" },
@@ -531,10 +531,10 @@ function AcademicActivitiesPage() {
             accentClass="text-emerald-600 dark:text-emerald-400"
             borderClass="border-emerald-500/20"
             headers={[
-              "Period",
-              "Role & Academic Body",
+              "Date",
+              "Role ",
               "Institution / University",
-              "Details Summary",
+              "Details ",
             ]}
             onExportExcel={() => {
               const exportData = bosItems.map(r => ({
@@ -545,10 +545,10 @@ function AcademicActivitiesPage() {
               }));
               import("@/lib/export-helper").then(mod => {
                 mod.exportToExcel(exportData, [
-                  { label: "Period", key: "date" },
-                  { label: "Role & Academic Body", key: "title" },
+                  { label: "Date", key: "date" },
+                  { label: "Role", key: "title" },
                   { label: "Institution / University", key: "organization" },
-                  { label: "Details Summary", key: "summary" }
+                  { label: "Details ", key: "summary" }
                 ], "orl_academic_bos");
               });
             }}
@@ -561,10 +561,10 @@ function AcademicActivitiesPage() {
               }));
               import("@/lib/export-helper").then(mod => {
                 mod.exportToPdf("Board of Studies & Governance", exportData, [
-                  { label: "Period", key: "date" },
-                  { label: "Role & Academic Body", key: "title" },
+                  { label: "Date", key: "date" },
+                  { label: "Role ", key: "title" },
                   { label: "Institution / University", key: "organization" },
-                  { label: "Details Summary", key: "summary" }
+                  { label: "Details", key: "summary" }
                 ], "orl_academic_bos", q);
               });
             }}
@@ -587,17 +587,17 @@ function AcademicActivitiesPage() {
             )}
           />
 
-          {/* RESEARCH MEETING & OTHERS */}
+          {/* Research Meetings */}
           <AcademicTable
-            title="Research Meeting & Others"
+            title="Research Meetings"
             id="dc"
             items={dcItems}
             icon={GraduationCap}
             accentClass="text-indigo-600 dark:text-indigo-400"
             borderClass="border-indigo-500/20"
             headers={[
-              "Period",
-              "Research Scholar / Committee Detail",
+              "Date",
+              "Research Scholar",
               "Institution",
             ]}
             onExportExcel={() => {
@@ -608,8 +608,8 @@ function AcademicActivitiesPage() {
               }));
               import("@/lib/export-helper").then(mod => {
                 mod.exportToExcel(exportData, [
-                  { label: "Period", key: "date" },
-                  { label: "Research Scholar / Committee Detail", key: "title" },
+                  { label: "Date", key: "date" },
+                  { label: "Research Scholar", key: "title" },
                   { label: "Institution", key: "organization" }
                 ], "orl_academic_dc");
               });
@@ -621,9 +621,9 @@ function AcademicActivitiesPage() {
                 organization: r.organization || "—"
               }));
               import("@/lib/export-helper").then(mod => {
-                mod.exportToPdf("Research Meeting & Others", exportData, [
-                  { label: "Period", key: "date" },
-                  { label: "Research Scholar / Committee Detail", key: "title" },
+                mod.exportToPdf("Research Meetings", exportData, [
+                  { label: "Date", key: "date" },
+                  { label: "Research Scholar ", key: "title" },
                   { label: "Institution", key: "organization" }
                 ], "orl_academic_dc", q);
               });

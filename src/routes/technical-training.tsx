@@ -98,15 +98,11 @@ function TrainingTable({
 
   return (
     <div
-      id={id}
-      className={`scroll-mt-28 rounded-xl border border-border bg-card p-6 shadow-sm hover:${borderClass} transition-all duration-300`}
-    >
-      <div
-        className={`border-b ${borderClass} pb-3 flex items-center justify-between flex-wrap gap-2`}
+        className={`border-b ${borderClass} pb-3 flex flex-col items-center gap-3`}
       >
-        <div className="flex items-center gap-2">
-          <Icon className={`h-5 w-5 ${accentClass}`} />
-          <h2 className="text-lg font-bold tracking-tight text-foreground">
+        <div className="flex items-center gap-2 justify-center">
+          <Icon className={`h-6 w-6 ${accentClass}`} />
+          <h2 className="text-xl font-bold tracking-tight text-foreground text-center">
             {title}
           </h2>
         </div>
@@ -135,7 +131,7 @@ function TrainingTable({
             {items.length} records
           </span>
         </div>
-      </div>
+      
 
       <div className="mt-4 orl-table-container">
         <table className="orl-table">
@@ -863,7 +859,7 @@ const exportCoordPdf = () => {
             icon={GraduationCap}
             accentClass="text-teal-600 dark:text-teal-400"
             borderClass="border-teal-500/20"
-            headers={["Name", "Organization",  "Duration"]}
+            headers={["Name", "University/Institute",  "Duration"]}
             renderRow={(r: any) => (
               <>
                 <td className="px-4 py-3 align-top text-xs font-medium text-foreground">
