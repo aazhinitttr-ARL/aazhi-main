@@ -4145,13 +4145,14 @@ function Admin() {
                   <tbody className="divide-y divide-border">
                     {repoRecords.filter(r => r.type === "pdp").map((item) => (
                       <tr key={item.id} className="hover:bg-secondary/10">
-                        <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.organization}</td>
-                        <td className="px-4 py-3 text-text-muted font-mono">{item.date} {item.duration && `(${item.duration})`}</td>
-                        <td className="px-4 py-3 text-text-secondary">
-                          <span className="font-semibold block leading-snug">{item.subtitle}</span>
-                          <span className="block text-4xs font-mono text-text-muted mt-0.5">{item.mode || "Contact"}</span>
-                        </td>
+                       <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
+<td className="px-4 py-3 text-text-secondary font-mono">{item.code || "—"}</td>
+<td className="px-4 py-3 text-text-secondary">{item.organization}</td>
+<td className="px-4 py-3 text-text-muted font-mono">{item.date} {item.duration && `(${item.duration})`}</td>
+<td className="px-4 py-3 text-text-secondary">
+  <span className="font-semibold block leading-snug">{item.subtitle}</span>
+  <span className="block text-4xs font-mono text-text-muted mt-0.5">{item.mode || "Contact"}</span>
+</td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex gap-1.5 justify-end">
                             <button
