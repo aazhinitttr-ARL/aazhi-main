@@ -559,71 +559,88 @@ function GalleryPage() {
           const sectionRecs = filteredRecords
   .filter((r) => r.sectionId === sec.id)
   .sort((a, b) => {
-    const getSortDate = (value: string | undefined) => {
-      if (!value) return 0;
+  const getSortDate = (value: string | undefined) => {
+    if (!value) return 0;
 
-      const text = value.trim();
+    const text = value
+      .trim()
+      .replace(/[.,]+$/, "");
 
-      // Normal ISO date: 2026-08-10
-      let match = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-      if (match) {
+    // YYYY-MM-DD
+    let match = text.match(
+      /^(\d{4})-(\d{1,2})-(\d{1,2})$/
+    );
+
+    if (match) {
+      return new Date(
+        Number(match[1]),
+        Number(match[2]) - 1,
+        Number(match[3])
+      ).getTime();
+    }
+
+    // DD/MM/YYYY, DD-MM-YYYY, DD.MM.YYYY
+    match = text.match(
+      /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/
+    );
+
+    if (match) {
+      return new Date(
+        Number(match[3]),
+        Number(match[2]) - 1,
+        Number(match[1])
+      ).getTime();
+    }
+
+    // DD Month YYYY / DDth Month YYYY
+    match = text.match(
+      /(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})/i
+    );
+
+    if (match) {
+      const months: Record<string, number> = {
+        january: 0,
+        february: 1,
+        march: 2,
+        april: 3,
+        may: 4,
+        june: 5,
+        july: 6,
+        august: 7,
+        september: 8,
+        october: 9,
+        november: 10,
+        december: 11,
+      };
+
+      const month = months[match[2].toLowerCase()];
+
+      if (month !== undefined) {
         return new Date(
-          Number(match[1]),
-          Number(match[2]) - 1,
-          Number(match[3])
-        ).getTime();
-      }
-
-      // Numeric date: 10/08/2026, 10-08-2026
-      match = text.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
-      if (match) {
-        let year = Number(match[3]);
-        if (year < 100) year += 2000;
-
-        return new Date(
-          year,
-          Number(match[2]) - 1,
+          Number(match[3]),
+          month,
           Number(match[1])
         ).getTime();
       }
+    }
 
-      // Text date: 10th August 2026 / 10 August 2026
-      match = text.match(
-        /^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})$/i
-      );
+    return 0;
+  };
 
-      if (match) {
-        const months: Record<string, number> = {
-          january: 0,
-          february: 1,
-          march: 2,
-          april: 3,
-          may: 4,
-          june: 5,
-          july: 6,
-          august: 7,
-          september: 8,
-          october: 9,
-          november: 10,
-          december: 11,
-        };
+  // First use the actual date field
+  const dateA = getSortDate(a.date);
+  const dateB = getSortDate(b.date);
 
-        const month = months[match[2].toLowerCase()];
+  if (dateA !== 0 || dateB !== 0) {
+    return dateB - dateA;
+  }
 
-        if (month !== undefined) {
-          return new Date(
-            Number(match[3]),
-            month,
-            Number(match[1])
-          ).getTime();
-        }
-      }
+  // If date field is missing, search title/description
+  const textA = `${a.title || ""} ${a.description || ""}`;
+  const textB = `${b.title || ""} ${b.description || ""}`;
 
-      return 0;
-    };
-
-    return getSortDate(b.date) - getSortDate(a.date);
-  });
+  return getSortDate(textB) - getSortDate(textA);
+});
           const themes = ["sky", "emerald", "teal", "cyan", "indigo"] as const;
           const theme = themes[idx % themes.length];
           

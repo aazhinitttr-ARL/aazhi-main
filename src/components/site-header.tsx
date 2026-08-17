@@ -28,10 +28,9 @@ const NAV_ROW_2: NavItem[] = [
 const ALL_NAV: NavItem[] = [...NAV_ROW_1, ...NAV_ROW_2];
 
 const NAV_LINK_CLASS =
-  "shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary-foreground/85 transition-colors hover:bg-white/10 hover:text-primary-foreground";
+  "shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-gray-800 transition-colors hover:bg-black/10 hover:text-gray-900";
 const NAV_LINK_ACTIVE_CLASS =
-  "shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-primary-foreground bg-white/15";
-
+  "shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-primary-foreground bg-amber-500/80";
 // Single-line navigation that scrolls horizontally when the links overflow the
 // available width (on both mobile and desktop). Clickable left/right arrows
 // appear whenever there is more to scroll in that direction; the native
@@ -137,7 +136,7 @@ function MainNav() {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-primary text-primary-foreground shadow-md transition-colors duration-300">
+   <header className="sticky top-0 z-40 border-b border-gray-400 bg-[#B7C9C0] text-gray-800 shadow-md transition-colors duration-300">
       {/* Animated Ocean Current line at the bottom of the sticky header */}
       <div className="nav-current-line" />
       <div className="mx-auto flex min-h-[72px] max-w-6xl items-center px-4 py-3 md:px-6">

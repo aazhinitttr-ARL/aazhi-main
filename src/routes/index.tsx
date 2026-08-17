@@ -1275,7 +1275,7 @@ function Home() {
           </div>
         )}
         {isValidLogo(settings.websiteLogo) && (
-          <div className="absolute top-4 right-4 md:top-6 md:right-6 z-20 h-12 md:h-32 max-w-[120px] md:max-w-[300px] w-auto select-none pointer-events-none flex items-center justify-end">
+          <div className="absolute top-1/2 right-6 md:right-10 -translate-y-1/2 z-20 h-24 md:h-32 max-w-[180px] md:max-w-[300px] w-auto select-none pointer-events-none flex items-center justify-center">
             <img
               src={resolveAssetUrl(settings.websiteLogo)}
               alt={settings.websiteLogoAlt || "ARL Website Logo"}
