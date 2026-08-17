@@ -15,7 +15,11 @@ import {
   FileText,
 } from "lucide-react";
 import { useRecords, formatDate, type RepoRecord } from "@/lib/repository-data";
-import { parseDateSafe, isValidImage } from "@/lib/utils";
+import {
+  parseDateSafe,
+  isValidImage,
+  formatDateRange,
+} from "@/lib/utils";
 import { StickySectionNav } from "@/components/sticky-section-nav";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { PageHero } from "@/components/page-hero";
@@ -513,7 +517,7 @@ function AcademicActivitiesPage() {
                   {r.organization}
                 </td>
                 <td className="px-4 py-3 align-top text-xs text-muted-foreground">
-                  {r.duration || "—"}
+                  {r.duration ? formatDateRange(r.duration) : "—"}
                 </td>
                 <td className="px-4 py-3 align-top text-xs text-muted-foreground">
                   {r.mode || "—"}

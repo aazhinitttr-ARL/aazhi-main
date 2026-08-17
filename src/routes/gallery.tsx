@@ -18,6 +18,7 @@ import { getDatasetRecords, DATA_SEEDS, useDatasetRecords, useSiteSettings } fro
 import { StickySectionNav } from "@/components/sticky-section-nav";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { PageHero } from "@/components/page-hero";
+import { parseDateSafe } from "@/lib/utils";
 
 const gallerySearchSchema = z.object({
   tab: z.string().optional(),
@@ -556,91 +557,96 @@ function GalleryPage() {
         
         {/* Render sections dynamically */}
         {sortedSections.map((sec, idx) => {
-          const sectionRecs = filteredRecords
+    const sectionRecs = filteredRecords
   .filter((r) => r.sectionId === sec.id)
   .sort((a, b) => {
-  const getSortDate = (value: string | undefined) => {
-    if (!value) return 0;
+    const getSortDate = (value: string | undefined) => {
+      if (!value) return 0;
 
-    const text = value
-      .trim()
-      .replace(/[.,]+$/, "");
+      const text = value.trim().replace(/[.,]+$/, "");
 
-    // YYYY-MM-DD
-    let match = text.match(
-      /^(\d{4})-(\d{1,2})-(\d{1,2})$/
-    );
+      // YYYY-MM-DD
+      let match = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
 
-    if (match) {
-      return new Date(
-        Number(match[1]),
-        Number(match[2]) - 1,
-        Number(match[3])
-      ).getTime();
-    }
-
-    // DD/MM/YYYY, DD-MM-YYYY, DD.MM.YYYY
-    match = text.match(
-      /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/
-    );
-
-    if (match) {
-      return new Date(
-        Number(match[3]),
-        Number(match[2]) - 1,
-        Number(match[1])
-      ).getTime();
-    }
-
-    // DD Month YYYY / DDth Month YYYY
-    match = text.match(
-      /(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})/i
-    );
-
-    if (match) {
-      const months: Record<string, number> = {
-        january: 0,
-        february: 1,
-        march: 2,
-        april: 3,
-        may: 4,
-        june: 5,
-        july: 6,
-        august: 7,
-        september: 8,
-        october: 9,
-        november: 10,
-        december: 11,
-      };
-
-      const month = months[match[2].toLowerCase()];
-
-      if (month !== undefined) {
+      if (match) {
         return new Date(
-          Number(match[3]),
-          month,
+          Number(match[1]),
+          Number(match[2]) - 1,
+          Number(match[3])
+        ).getTime();
+      }
+
+      // DD/MM/YYYY, DD-MM-YYYY, DD.MM.YYYY
+      match = text.match(
+        /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/
+      );
+
+      if (match) {
+        let year = Number(match[3]);
+
+        if (year < 100) {
+          year += 2000;
+        }
+
+        return new Date(
+          year,
+          Number(match[2]) - 1,
           Number(match[1])
         ).getTime();
       }
-    }
 
-    return 0;
-  };
+      // DD Month YYYY / DDth Month YYYY
+      match = text.match(
+        /^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})$/i
+      );
 
-  // First use the actual date field
-  const dateA = getSortDate(a.date);
-  const dateB = getSortDate(b.date);
+      if (match) {
+        const months: Record<string, number> = {
+          january: 0,
+          february: 1,
+          march: 2,
+          april: 3,
+          may: 4,
+          june: 5,
+          july: 6,
+          august: 7,
+          september: 8,
+          october: 9,
+          november: 10,
+          december: 11,
+        };
 
-  if (dateA !== 0 || dateB !== 0) {
-    return dateB - dateA;
-  }
+        const month = months[match[2].toLowerCase()];
 
-  // If date field is missing, search title/description
-  const textA = `${a.title || ""} ${a.description || ""}`;
-  const textB = `${b.title || ""} ${b.description || ""}`;
+        if (month !== undefined) {
+          return new Date(
+            Number(match[3]),
+            month,
+            Number(match[1])
+          ).getTime();
+        }
+      }
 
-  return getSortDate(textB) - getSortDate(textA);
-});
+      // YYYY/MM/DD
+      match = text.match(/^(\d{4})[\/](\d{1,2})[\/](\d{1,2})$/);
+
+      if (match) {
+        return new Date(
+          Number(match[1]),
+          Number(match[2]) - 1,
+          Number(match[3])
+        ).getTime();
+      }
+
+      // Final fallback
+      const parsed = new Date(text);
+
+      return isNaN(parsed.getTime()) ? 0 : parsed.getTime();
+    };
+
+    // NEWEST → OLDEST
+    return getSortDate(b.date) - getSortDate(a.date);
+  });
           const themes = ["sky", "emerald", "teal", "cyan", "indigo"] as const;
           const theme = themes[idx % themes.length];
           
