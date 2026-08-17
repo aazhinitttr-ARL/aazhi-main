@@ -557,187 +557,327 @@ function GalleryPage() {
         
         {/* Render sections dynamically */}
         {sortedSections.map((sec, idx) => {
-    const sectionRecs = filteredRecords
-  .filter((r) => r.sectionId === sec.id)
-  .sort((a, b) => {
-    const getSortDate = (value: string | undefined) => {
-      if (!value) return 0;
+  const getGalleryDate = (value: string | undefined): number => {
+    if (!value) return 0;
 
-      const text = value.trim().replace(/[.,]+$/, "");
+    let text = value.trim();
 
-      // YYYY-MM-DD
-      let match = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (!text) return 0;
 
-      if (match) {
+    // Remove trailing commas / dots
+    text = text.replace(/[.,]+$/, "");
+
+    // If the value is a date range, use the START date.
+    // Example:
+    // 10 August 2026 - 15 August 2026
+    // 10/08/2026 - 15/08/2026
+    const rangeMatch = text.match(
+      /^(.+?)\s*(?:-|–|—|\bto\b)\s*(.+)$/i
+    );
+
+    if (rangeMatch) {
+      text = rangeMatch[1].trim();
+    }
+
+    // -----------------------------------------
+    // YYYY-MM-DD
+    // -----------------------------------------
+    let match = text.match(
+      /^(\d{4})-(\d{1,2})-(\d{1,2})$/
+    );
+
+    if (match) {
+      return new Date(
+        Number(match[1]),
+        Number(match[2]) - 1,
+        Number(match[3])
+      ).getTime();
+    }
+
+    // -----------------------------------------
+    // YYYY/MM/DD
+    // -----------------------------------------
+    match = text.match(
+      /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/
+    );
+
+    if (match) {
+      return new Date(
+        Number(match[1]),
+        Number(match[2]) - 1,
+        Number(match[3])
+      ).getTime();
+    }
+
+    // -----------------------------------------
+    // DD/MM/YYYY
+    // DD-MM-YYYY
+    // DD.MM.YYYY
+    // -----------------------------------------
+    match = text.match(
+      /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/
+    );
+
+    if (match) {
+      return new Date(
+        Number(match[3]),
+        Number(match[2]) - 1,
+        Number(match[1])
+      ).getTime();
+    }
+
+    // -----------------------------------------
+    // DD Month YYYY
+    // 10 August 2026
+    // 10th August 2026
+    // -----------------------------------------
+    match = text.match(
+      /^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})$/i
+    );
+
+    if (match) {
+      const months: Record<string, number> = {
+        january: 0,
+        february: 1,
+        march: 2,
+        april: 3,
+        may: 4,
+        june: 5,
+        july: 6,
+        august: 7,
+        september: 8,
+        october: 9,
+        november: 10,
+        december: 11,
+      };
+
+      const month = months[match[2].toLowerCase()];
+
+      if (month !== undefined) {
         return new Date(
-          Number(match[1]),
-          Number(match[2]) - 1,
-          Number(match[3])
-        ).getTime();
-      }
-
-      // DD/MM/YYYY, DD-MM-YYYY, DD.MM.YYYY
-      match = text.match(
-        /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/
-      );
-
-      if (match) {
-        let year = Number(match[3]);
-
-        if (year < 100) {
-          year += 2000;
-        }
-
-        return new Date(
-          year,
-          Number(match[2]) - 1,
+          Number(match[3]),
+          month,
           Number(match[1])
         ).getTime();
       }
+    }
 
-      // DD Month YYYY / DDth Month YYYY
-      match = text.match(
-        /^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})$/i
-      );
+    // -----------------------------------------
+    // Month YYYY
+    // August 2026
+    // -----------------------------------------
+    match = text.match(
+      /^([A-Za-z]+)\s+(\d{4})$/i
+    );
 
-      if (match) {
-        const months: Record<string, number> = {
-          january: 0,
-          february: 1,
-          march: 2,
-          april: 3,
-          may: 4,
-          june: 5,
-          july: 6,
-          august: 7,
-          september: 8,
-          october: 9,
-          november: 10,
-          december: 11,
-        };
+    if (match) {
+      const months: Record<string, number> = {
+        january: 0,
+        february: 1,
+        march: 2,
+        april: 3,
+        may: 4,
+        june: 5,
+        july: 6,
+        august: 7,
+        september: 8,
+        october: 9,
+        november: 10,
+        december: 11,
+      };
 
-        const month = months[match[2].toLowerCase()];
+      const month = months[match[1].toLowerCase()];
 
-        if (month !== undefined) {
-          return new Date(
-            Number(match[3]),
-            month,
-            Number(match[1])
-          ).getTime();
-        }
-      }
-
-      // YYYY/MM/DD
-      match = text.match(/^(\d{4})[\/](\d{1,2})[\/](\d{1,2})$/);
-
-      if (match) {
+      if (month !== undefined) {
         return new Date(
-          Number(match[1]),
-          Number(match[2]) - 1,
-          Number(match[3])
+          Number(match[2]),
+          month,
+          1
         ).getTime();
       }
+    }
 
-      // Final fallback
-      const parsed = new Date(text);
+    // -----------------------------------------
+    // YYYY-MM
+    // -----------------------------------------
+    match = text.match(
+      /^(\d{4})-(\d{1,2})$/
+    );
 
-      return isNaN(parsed.getTime()) ? 0 : parsed.getTime();
-    };
+    if (match) {
+      return new Date(
+        Number(match[1]),
+        Number(match[2]) - 1,
+        1
+      ).getTime();
+    }
 
-    // NEWEST → OLDEST
-    return getSortDate(b.date) - getSortDate(a.date);
-  });
-          const themes = ["sky", "emerald", "teal", "cyan", "indigo"] as const;
-          const theme = themes[idx % themes.length];
-          
-          const textAccent = 
-            theme === "sky" ? "text-sky-500" :
-            theme === "emerald" ? "text-emerald-500" :
-            theme === "teal" ? "text-teal-500" :
-            theme === "cyan" ? "text-cyan-500" :
-            "text-indigo-500";
+    // -----------------------------------------
+    // YYYY
+    // -----------------------------------------
+    match = text.match(/^(\d{4})$/);
 
-          const borderThemeClass = 
-            theme === "sky" ? "border-sky-500/20 hover:border-sky-500/35" :
-            theme === "emerald" ? "border-emerald-500/20 hover:border-emerald-500/35" :
-            theme === "teal" ? "border-teal-500/20 hover:border-teal-500/35" :
-            theme === "cyan" ? "border-cyan-500/20 hover:border-cyan-500/35" :
-            "border-indigo-500/20 hover:border-indigo-500/35";
+    if (match) {
+      return new Date(
+        Number(match[1]),
+        11,
+        31
+      ).getTime();
+    }
 
-          return (
-            <section key={sec.id} id={sec.id} className="scroll-mt-28 space-y-6">
-              <div className={`border-b border-border/25 pb-2 flex items-center justify-between`}>
-                <h2 className="text-xl font-bold tracking-tight text-foreground font-sans">
-                  {sec.name}
-                </h2>
-                <span className={`text-xs font-mono font-bold ${textAccent}`}>
-                  {sectionRecs.length} {sectionRecs.length === 1 ? "Record" : "Records"}
-                </span>
-              </div>
-              
-              <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-                {sectionRecs.map((rec) => (
-                  <div
-                    key={rec.id}
-                    className={`rounded-xl border border-border bg-card p-4 transition duration-300 hover:scale-[1.02] hover:shadow-xs select-none group ${borderThemeClass}`}
-                  >
-                    <div className="relative mb-3 rounded-lg overflow-hidden border border-border bg-muted">
-                      {rec.thumbnail ? (
-                        <img
-                          src={resolveAssetUrl(rec.thumbnail)}
-                          alt={rec.title}
-                          className="w-full h-44 object-cover"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <ElegantPlaceholder category={theme} title={rec.title} />
-                      )}
-                    </div>
-                    <div className="space-y-1.5 font-sans">
-                      {rec.date && (
-                        <div className="flex justify-end">
-                          <span className="text-[10px] text-text-muted font-mono">{rec.date}</span>
-                        </div>
-                      )}
-                      <h3 className="text-xs font-bold text-foreground leading-snug">
-                        {cleanCaptionOrText(rec.title, sec.name, sec.id)}
-                      </h3>
-                      {rec.description && (
-                        <p className="text-3xs text-text-secondary leading-relaxed">
-                          {cleanCaptionOrText(rec.description, sec.name, sec.id)}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          );
-        })}
+    // -----------------------------------------
+    // Final fallback
+    // -----------------------------------------
+    const parsed = new Date(text);
 
-        {/* Global Empty State */}
-        {!hasMatches && (
-          <div className="text-center py-16 rounded-xl border border-dashed border-border/80 bg-card max-w-xl mx-auto space-y-4 shadow-sm select-none font-sans">
-            <Camera className="h-8 w-8 text-text-muted mx-auto animate-pulse" />
-            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">
-              {GALLERY_RECORDS.length === 0 ? "No records available." : "No Archive Matches"}
-            </h3>
-            <p className="text-xs text-text-secondary max-w-sm mx-auto leading-relaxed">
-              {GALLERY_RECORDS.length === 0
-                ? "No records available in the gallery archive."
-                : "No photo records or internship cards matched your current search filters. Please adjust your text query or dropdown selections."}
-            </p>
-          </div>
-        )}
+    return isNaN(parsed.getTime())
+      ? 0
+      : parsed.getTime();
+  };
+// -----------------------------------------
+  // FILTER THIS SECTION
+  // -----------------------------------------
+  const sectionRecs = filteredRecords
+    .filter((r) => r.sectionId === sec.id)
+
+    // -----------------------------------------
+    // LATEST → OLDEST
+    // -----------------------------------------
+   .sort((a, b) => {
+      const extractYear = (text: string | undefined): number => {
+        if (!text) return 0;
+        const match = text.match(/\b(19|20)\d{2}\b/);
+        return match ? new Date(Number(match[0]), 11, 31).getTime() : 0;
+      };
+
+      const dateA =
+        getGalleryDate(a.date) ||
+        getGalleryDate(a.title) ||
+        getGalleryDate(a.description) ||
+        extractYear(a.title) ||
+        extractYear(a.description);
+
+      const dateB =
+        getGalleryDate(b.date) ||
+        getGalleryDate(b.title) ||
+        getGalleryDate(b.description) ||
+        extractYear(b.title) ||
+        extractYear(b.description);
+
+      return dateB - dateA;
+    });
+
+  if (sectionRecs.length === 0) {
+    return null;
+  }
+
+  const themes = [
+    "sky",
+    "emerald",
+    "teal",
+    "cyan",
+    "indigo",
+  ] as const;
+
+  const theme = themes[idx % themes.length];
+
+  const textAccent =
+    theme === "sky"
+      ? "text-sky-500"
+      : theme === "emerald"
+        ? "text-emerald-500"
+        : theme === "teal"
+          ? "text-teal-500"
+          : theme === "cyan"
+            ? "text-cyan-500"
+            : "text-indigo-500";
+
+  const borderThemeClass =
+    theme === "sky"
+      ? "border-sky-500/20 hover:border-sky-500/35"
+      : theme === "emerald"
+        ? "border-emerald-500/20 hover:border-emerald-500/35"
+        : theme === "teal"
+          ? "border-teal-500/20 hover:border-teal-500/35"
+          : theme === "cyan"
+            ? "border-cyan-500/20 hover:border-cyan-500/35"
+            : "border-indigo-500/20 hover:border-indigo-500/35";
+
+  return (
+    <section
+      key={sec.id}
+      id={sec.id}
+      className="scroll-mt-28 space-y-6"
+    >
+      <div className="border-b border-border/25 pb-2 flex items-center justify-between">
+        <h2 className="text-xl font-bold tracking-tight text-foreground font-sans">
+          {sec.name}
+        </h2>
+
+        <span
+          className={`text-xs font-mono font-bold ${textAccent}`}
+        >
+          {sectionRecs.length}{" "}
+          {sectionRecs.length === 1 ? "Record" : "Records"}
+        </span>
       </div>
 
-      {/* 4. Reusable Media Lightbox Modal */}
-      {selectedItem && (
-        <MediaModal
-          item={selectedItem}
-          onClose={closeDetail}
-        />
-      )}
-    </div>
+      <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+        {sectionRecs.map((rec) => (
+          <div
+            key={rec.id}
+            className={`rounded-xl border border-border bg-card p-4 transition duration-300 hover:scale-[1.02] hover:shadow-xs select-none group ${borderThemeClass}`}
+          >
+            <div className="relative mb-3 rounded-lg overflow-hidden border border-border bg-muted">
+              {rec.thumbnail ? (
+                <img
+                  src={resolveAssetUrl(rec.thumbnail)}
+                  alt={rec.title}
+                  className="w-full h-44 object-cover"
+                  loading="lazy"
+                />
+              ) : (
+                <ElegantPlaceholder
+                  category={theme}
+                  title={rec.title}
+                />
+              )}
+            </div>
+
+            <div className="space-y-1.5 font-sans">
+              {rec.date && (
+                <div className="flex justify-end">
+                  <span className="text-[10px] text-text-muted font-mono">
+                    {rec.date}
+                  </span>
+                </div>
+              )}
+
+              <h3 className="text-xs font-bold text-foreground leading-snug">
+                {cleanCaptionOrText(
+                  rec.title,
+                  sec.name,
+                  sec.id
+                )}
+              </h3>
+
+              {rec.description && (
+                <p className="text-3xs text-text-secondary leading-relaxed">
+                  {cleanCaptionOrText(
+                    rec.description,
+                    sec.name,
+                    sec.id
+                  )}
+                </p>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+  </section>
+  );
+})}
+      </div>
+      </div>
   );
 }
