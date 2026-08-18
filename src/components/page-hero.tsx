@@ -41,9 +41,16 @@ export function PageHero({
   if (mediaPosition === "background") {
     return (
       <section
-        className="relative overflow-hidden border-b border-border bg-[#020712] text-white px-6 pt-24 pb-16 md:py-16"
-        style={isImage ? { backgroundImage: `url(${resolvedMedia})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}}
-      >
+  className="relative overflow-hidden border-b border-border bg-[#020712] text-white px-6 pt-24 pb-16 md:py-16"
+>
+  {isImage && (
+    <img
+      src={resolvedMedia}
+      alt=""
+      aria-hidden="true"
+      className="absolute inset-0 w-full h-full object-cover"
+    />
+  )}
         {/* Dynamic Dark overlay matching professor's slider preference */}
         <div 
           className="absolute inset-0 bg-[#020712]" 

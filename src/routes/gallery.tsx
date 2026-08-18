@@ -737,36 +737,219 @@ function GalleryPage() {
 // -----------------------------------------
   // FILTER THIS SECTION
   // -----------------------------------------
-  const sectionRecs = filteredRecords
-    .filter((r) => r.sectionId === sec.id)
+ // -----------------------------------------
+// FILTER THIS SECTION
+// -----------------------------------------
+const sectionRecs = filteredRecords
+  .filter((r) => r.sectionId === sec.id)
+
+  // -----------------------------------------
+  // LATEST → OLDEST
+  // YEAR → MONTH → DAY
+  // -----------------------------------------
+  .sort((a, b) => {
+    const parseGalleryDate = (value: string | undefined): number => {
+      if (!value) return 0;
+
+      const text = value.trim().toLowerCase();
+
+      // -----------------------------------------
+      // MONTH NAMES
+      // -----------------------------------------
+      const months: Record<string, number> = {
+        january: 0,
+        jan: 0,
+        february: 1,
+        feb: 1,
+        march: 2,
+        mar: 2,
+        april: 3,
+        apr: 3,
+        may: 4,
+        june: 5,
+        jun: 5,
+        july: 6,
+        jul: 6,
+        august: 7,
+        aug: 7,
+        september: 8,
+        sep: 8,
+        sept: 8,
+        october: 9,
+        oct: 9,
+        november: 10,
+        nov: 10,
+        december: 11,
+        dec: 11,
+      };
+
+      // -----------------------------------------
+      // REMOVE ORDINALS
+      // 7th → 7
+      // 21st → 21
+      // 22nd → 22
+      // 23rd → 23
+      // -----------------------------------------
+      const cleaned = text
+        .replace(/(\d+)(st|nd|rd|th)\b/g, "$1")
+        .replace(/,/g, " ");
+
+      // -----------------------------------------
+      // FORMAT:
+      // 7 july 2024
+      // 7 july, 2024
+      // 7th july 2024
+      // -----------------------------------------
+      let match = cleaned.match(
+        /(\d{1,2})\s+([a-z]+)\s+((?:19|20)\d{2})/
+      );
+
+      if (match) {
+        const day = Number(match[1]);
+        const month = months[match[2]];
+        const year = Number(match[3]);
+
+        if (
+          month !== undefined &&
+          day >= 1 &&
+          day <= 31
+        ) {
+          return new Date(year, month, day).getTime();
+        }
+      }
+
+      // -----------------------------------------
+      // FORMAT:
+      // july 7 2024
+      // july 7th 2024
+      // -----------------------------------------
+      match = cleaned.match(
+        /([a-z]+)\s+(\d{1,2})\s+((?:19|20)\d{2})/
+      );
+
+      if (match) {
+        const month = months[match[1]];
+        const day = Number(match[2]);
+        const year = Number(match[3]);
+
+        if (
+          month !== undefined &&
+          day >= 1 &&
+          day <= 31
+        ) {
+          return new Date(year, month, day).getTime();
+        }
+      }
+
+      // -----------------------------------------
+      // FORMAT:
+      // 2024-07-07
+      // 2024/07/07
+      // 2024.07.07
+      // -----------------------------------------
+      match = cleaned.match(
+        /\b((?:19|20)\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/
+      );
+
+      if (match) {
+        const year = Number(match[1]);
+        const month = Number(match[2]) - 1;
+        const day = Number(match[3]);
+
+        if (
+          month >= 0 &&
+          month <= 11 &&
+          day >= 1 &&
+          day <= 31
+        ) {
+          return new Date(year, month, day).getTime();
+        }
+      }
+
+      // -----------------------------------------
+      // FORMAT:
+      // 07/07/2024
+      // 07-07-2024
+      // 07.07.2024
+      // -----------------------------------------
+      match = cleaned.match(
+        /\b(\d{1,2})[-/.](\d{1,2})[-/.]((?:19|20)\d{2})\b/
+      );
+
+      if (match) {
+        const day = Number(match[1]);
+        const month = Number(match[2]) - 1;
+        const year = Number(match[3]);
+
+        if (
+          month >= 0 &&
+          month <= 11 &&
+          day >= 1 &&
+          day <= 31
+        ) {
+          return new Date(year, month, day).getTime();
+        }
+      }
+
+      // -----------------------------------------
+      // FORMAT:
+      // July 2024
+      // July, 2024
+      // -----------------------------------------
+      match = cleaned.match(
+        /\b([a-z]+)\s+((?:19|20)\d{2})\b/
+      );
+
+      if (match) {
+        const month = months[match[1]];
+        const year = Number(match[2]);
+
+        if (month !== undefined) {
+          return new Date(year, month, 1).getTime();
+        }
+      }
+
+      // -----------------------------------------
+      // YEAR ONLY:
+      // 2026
+      // 2025
+      // 2024
+      // -----------------------------------------
+      match = cleaned.match(/\b((?:19|20)\d{2})\b/);
+
+      if (match) {
+        const year = Number(match[1]);
+
+        // Put year-only records at the END
+        // of that year, so they don't incorrectly
+        // appear newer than dated records.
+        return new Date(year, 11, 31).getTime();
+      }
+
+      return 0;
+    };
+
+    // -----------------------------------------
+    // GET DATE FROM DATE FIELD FIRST
+    // THEN FALL BACK TO OTHER FIELDS
+    // -----------------------------------------
+    const getBestGalleryDate = (record: typeof a): number => {
+      return (
+        parseGalleryDate(record.date) ||
+        parseGalleryDate(record.title) ||
+        parseGalleryDate(record.description) ||
+        0
+      );
+    };
+
+    const dateA = getBestGalleryDate(a);
+    const dateB = getBestGalleryDate(b);
 
     // -----------------------------------------
     // LATEST → OLDEST
     // -----------------------------------------
-   .sort((a, b) => {
-      const extractYear = (text: string | undefined): number => {
-        if (!text) return 0;
-        const match = text.match(/\b(19|20)\d{2}\b/);
-        return match ? new Date(Number(match[0]), 11, 31).getTime() : 0;
-      };
-
-      const dateA =
-        getGalleryDate(a.date) ||
-        getGalleryDate(a.title) ||
-        getGalleryDate(a.description) ||
-        extractYear(a.title) ||
-        extractYear(a.description);
-
-      const dateB =
-        getGalleryDate(b.date) ||
-        getGalleryDate(b.title) ||
-        getGalleryDate(b.description) ||
-        extractYear(b.title) ||
-        extractYear(b.description);
-
-      return dateB - dateA;
-    });
-
+    return dateB - dateA;
+  });
   if (sectionRecs.length === 0) {
     return null;
   }

@@ -4119,72 +4119,128 @@ function Admin() {
               </div>
             </div>
 
-            {/* 1. PDP as Resource Person Manager */}
-            <div className="p-5 rounded-xl border border-border bg-card space-y-4">
-              <div className="flex justify-between items-center border-b border-border/40 pb-2">
-                <h3 className="font-extrabold text-xs text-foreground uppercase">PDP as Resource Person</h3>
-                <button
-                  onClick={() => setEditingItem({ key: "repo-records", isNew: true, data: { type: "pdp", title: "", organization: "", subtitle: "", code: "", duration: "", role: "Resource Person", mode: "Contact", date: "", attachments: [] } })}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500 text-teal-950 hover:bg-teal-600 text-4xs font-bold uppercase tracking-wider font-sans"
-                >
-                  <Plus className="h-3.5 w-3.5" /> Add PDP Resource Listing
-                </button>
-              </div>
-              <div className="overflow-x-auto rounded-lg border border-border">
-                <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
-                    <tr>
-                      <th className="px-4 py-2">Programme Title</th>
-<th className="px-4 py-2">Code</th>
-<th className="px-4 py-2">Organizing Institution</th>
-                      <th className="px-4 py-2 font-mono">Date / Duration</th>
-                      <th className="px-4 py-2">Topic & Mode</th>
-                      <th className="px-4 py-2 w-20 text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {repoRecords.filter(r => r.type === "pdp").map((item) => (
-                      <tr key={item.id} className="hover:bg-secondary/10">
-                       <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
-<td className="px-4 py-3 text-text-secondary font-mono">{item.code || "—"}</td>
-<td className="px-4 py-3 text-text-secondary">{item.organization}</td>
-<td className="px-4 py-3 text-text-muted font-mono">{item.date} {item.duration && `(${item.duration})`}</td>
-<td className="px-4 py-3 text-text-secondary">
-  <span className="font-semibold block leading-snug">{item.subtitle}</span>
-  <span className="block text-4xs font-mono text-text-muted mt-0.5">{item.mode || "Contact"}</span>
-</td>
-                        <td className="px-4 py-3 text-right">
-                          <div className="flex gap-1.5 justify-end">
-                            <button
-                              onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
-                            >
-                              <Pencil className="h-4 w-4" />
-                            </button>
-                            <button
-                              onClick={() => {
-                                if (confirm("Remove this PDP Resource listing?")) {
-                                  deleteRecord(item.id);
-                                  toast.success("PDP Resource listing removed.");
-                                }
-                              }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                    {repoRecords.filter(r => r.type === "pdp").length === 0 && (
-                      <tr>
-                        <td colSpan={6} className="px-4 py-6 text-center text-text-muted">No records available.</td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+          {/* 1. PDP as Resource Person Manager */}
+<div className="p-5 rounded-xl border border-border bg-card space-y-4">
+  <div className="flex justify-between items-center border-b border-border/40 pb-2">
+    <h3 className="font-extrabold text-xs text-foreground uppercase">
+      PDP as Resource Person
+    </h3>
+
+    <button
+      onClick={() =>
+        setEditingItem({
+          key: "repo-records",
+          isNew: true,
+          data: {
+            type: "pdp",
+            title: "",
+            organization: "",
+            code: "",
+            duration: "",
+            mode: "Contact",
+            date: "",
+            attachments: [],
+          },
+        })
+      }
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500 text-teal-950 hover:bg-teal-600 text-4xs font-bold uppercase tracking-wider font-sans"
+    >
+      <Plus className="h-3.5 w-3.5" /> Add PDP Resource Listing
+    </button>
+  </div>
+
+  <div className="overflow-x-auto rounded-lg border border-border">
+    <table className="w-full text-xs text-left">
+      <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+        <tr>
+          <th className="px-4 py-2">Programme Title</th>
+          <th className="px-4 py-2">Code</th>
+          <th className="px-4 py-2">Organizing Institution</th>
+          <th className="px-4 py-2 font-mono">Date / Duration</th>
+          <th className="px-4 py-2">Mode</th>
+          <th className="px-4 py-2 w-20 text-right">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody className="divide-y divide-border">
+        {repoRecords
+          .filter((r) => r.type === "pdp")
+          .map((item) => (
+            <tr key={item.id} className="hover:bg-secondary/10">
+
+              {/* Programme Title */}
+              <td className="px-4 py-3 font-semibold leading-snug">
+                {item.title}
+              </td>
+
+              {/* Code */}
+              <td className="px-4 py-3 text-text-secondary font-mono">
+                {item.code || "—"}
+              </td>
+
+              {/* Organizing Institution */}
+              <td className="px-4 py-3 text-text-secondary">
+                {item.organization}
+              </td>
+
+              {/* Date / Duration */}
+              <td className="px-4 py-3 text-text-muted font-mono">
+                {item.date} {item.duration && `(${item.duration})`}
+              </td>
+
+              {/* Mode */}
+              <td className="px-4 py-3 text-text-secondary font-mono">
+                {item.mode || "Contact"}
+              </td>
+
+              {/* Actions */}
+              <td className="px-4 py-3 text-right">
+                <div className="flex gap-1.5 justify-end">
+
+                  <button
+                    onClick={() =>
+                      setEditingItem({
+                        key: "repo-records",
+                        isNew: false,
+                        data: item,
+                      })
+                    }
+                    className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                  >
+                    <Pencil className="h-4 w-4" />
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      if (confirm("Remove this PDP Resource listing?")) {
+                        deleteRecord(item.id);
+                        toast.success("PDP Resource listing removed.");
+                      }
+                    }}
+                    className="p-1 rounded text-text-muted hover:text-destructive"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+
+                </div>
+              </td>
+            </tr>
+          ))}
+
+        {repoRecords.filter((r) => r.type === "pdp").length === 0 && (
+          <tr>
+            <td
+              colSpan={6}
+              className="px-4 py-6 text-center text-text-muted"
+            >
+              No records available.
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+</div>
 
             {/* 2. PDP as Coordinator Manager */}
             <div className="p-5 rounded-xl border border-border bg-card space-y-4">
@@ -7473,25 +7529,31 @@ function Admin() {
           className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
         />
       </label>
+<label className="block space-y-1">
+  <span className="text-[10px] font-bold text-text-muted uppercase">
+    Mode
+  </span>
 
-      <label className="block space-y-1">
-        <span className="text-[10px] font-bold text-text-muted uppercase">
-          Topic Name
-        </span>
-        <input
-          type="text"
-          value={editingItem.data.subtitle || ""}
-          onChange={(e) =>
-            setEditingItem({
-              ...editingItem,
-              data: { ...editingItem.data, subtitle: e.target.value },
-            })
-          }
-          className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
-        />
-      </label>
+  <select
+    value={editingItem.data.mode || "Contact"}
+    onChange={(e) =>
+      setEditingItem({
+        ...editingItem,
+        data: {
+          ...editingItem.data,
+          mode: e.target.value,
+        },
+      })
+    }
+    className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
+  >
+    <option value="Online">Online</option>
+    <option value="Contact">Contact</option>
+    <option value="Hybrid">Hybrid</option>
+  </select>
+</label>
 
-      {/* NEW: Code */}
+      
       <label className="block space-y-1">
         <span className="text-[10px] font-bold text-text-muted uppercase">
           Code
