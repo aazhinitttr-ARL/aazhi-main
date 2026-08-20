@@ -7529,7 +7529,8 @@ function Admin() {
           className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
         />
       </label>
-<label className="block space-y-1">
+
+      <label className="block space-y-1">
   <span className="text-[10px] font-bold text-text-muted uppercase">
     Mode
   </span>
@@ -7552,7 +7553,6 @@ function Admin() {
     <option value="Hybrid">Hybrid</option>
   </select>
 </label>
-
       
       <label className="block space-y-1">
         <span className="text-[10px] font-bold text-text-muted uppercase">

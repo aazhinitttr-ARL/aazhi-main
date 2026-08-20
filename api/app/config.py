@@ -1,5 +1,9 @@
+import os
 from pydantic_settings import BaseSettings
 from functools import lru_cache
+
+# Absolute path to the .env file, always relative to this config.py file
+ENV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".env")
 
 
 class Settings(BaseSettings):
@@ -20,7 +24,7 @@ class Settings(BaseSettings):
     frontend_url: str = "http://localhost:5173"
     google_client_id: str = ""
 
-    model_config = {"env_file": ".env", "extra": "ignore"}
+    model_config = {"env_file": ENV_PATH, "extra": "ignore"}
 
 
 @lru_cache
