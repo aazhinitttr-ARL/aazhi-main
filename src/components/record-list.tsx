@@ -24,6 +24,8 @@ import {
 import { ShowcaseGallery, ShowcaseCard } from "./showcase-gallery";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { parseDateSafe } from "@/lib/utils";
+import { StickySectionNav } from "./sticky-section-nav";
+import { Trophy, Medal } from "lucide-react";
 
 function getAutomaticAwardCategory(
   title: string,
@@ -959,7 +961,14 @@ export function RecordList({ type, subtype, breadcrumb, hideHeader }: Props) {
           </button>
         </div>
       </div>
-
+      {type === "award" && (
+        <StickySectionNav
+          items={[
+            { label: "Faculty Awards", id: "faculty-awards", icon: Trophy, count: facultyAwardsFiltered.length, theme: "sky" },
+            { label: "Student Awards", id: "student-awards", icon: Medal, count: studentAwardsFiltered.length, theme: "emerald" },
+          ]}
+        />
+      )}
       {type === "award" ? (
         /* Slice data for award tables */
         (() => {
@@ -973,8 +982,8 @@ export function RecordList({ type, subtype, breadcrumb, hideHeader }: Props) {
 
           return (
             <div className="mt-8 space-y-12">
-              {/* Faculty Awards Section */}
-              <div className="space-y-4">
+                           {/* Faculty Awards Section */}
+              <div id="faculty-awards" className="space-y-4 scroll-mt-32">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/45 pb-2">
                   <h2 className="text-lg font-black text-foreground flex items-center gap-2 font-sans uppercase tracking-tight">
                     <span>🏆</span> Faculty Awards
@@ -1047,8 +1056,8 @@ export function RecordList({ type, subtype, breadcrumb, hideHeader }: Props) {
                 )}
               </div>
 
-              {/* Student Awards Section */}
-              <div className="space-y-4 pt-4 border-t border-border/25">
+                            {/* Student Awards Section */}
+              <div id="student-awards" className="space-y-4 pt-4 border-t border-border/25 scroll-mt-32">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/45 pb-2">
                   <h2 className="text-lg font-black text-foreground flex items-center gap-2 font-sans uppercase tracking-tight">
                     <span>🎖️</span> Student Awards
