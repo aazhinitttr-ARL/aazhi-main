@@ -4570,7 +4570,7 @@ function Admin() {
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Academic Activities Manager</h1>
               <p className="text-xs text-text-secondary mt-1">
-                Maintain timelines of doctoral committees (DC), keynote talk invitations, workshops, and Board of Studies (BoS) listings.
+               Maintain timelines of research meetings, keynote talk invitations, workshops, and Board of Studies (BoS) listings.
               </p>
             </div>
 
@@ -4665,23 +4665,22 @@ function Admin() {
               )}
             </div>
 
-            {/* 1. Doctoral Committee Manager */}
+           {/* 1. Research Meeting Manager */}
             <div className="p-5 rounded-xl border border-border bg-card space-y-4">
               <div className="flex justify-between items-center border-b border-border/40 pb-2">
-                <h3 className="font-extrabold text-xs text-foreground uppercase">Doctoral Committee (DC)</h3>
+               <h3 className="font-extrabold text-xs text-foreground uppercase">Research Meetings</h3>
                 <button
                   onClick={() => setEditingItem({ key: "repo-records", isNew: true, data: { type: "dc", title: "", subtitle: "", organization: "", date: "", summary: "", attachments: [] } })}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500 text-teal-950 hover:bg-teal-600 text-4xs font-bold uppercase tracking-wider font-sans"
                 >
-                  <Plus className="h-3.5 w-3.5" /> Add DC Member Listing
+                  <Plus className="h-3.5 w-3.5" /> Add Research Meeting Listing
                 </button>
               </div>
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
                   <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
                     <tr>
-                      <th className="px-4 py-2">Research Scholar</th>
-                      <th className="px-4 py-2">Research Guide</th>
+                     <th className="px-4 py-2">Research Scholar</th>
                       <th className="px-4 py-2">Affiliated University / Institution</th>
                       <th className="px-4 py-2 font-mono">Date / Year</th>
                       <th className="px-4 py-2 w-20 text-right">Actions</th>
@@ -4704,9 +4703,9 @@ function Admin() {
                             </button>
                             <button
                               onClick={() => {
-                                if (confirm("Remove this DC member listing?")) {
+                              if (confirm("Remove this research meeting listing?")) { 
                                   deleteRecord(item.id);
-                                  toast.success("DC member listing removed.");
+                                 toast.success("Research meeting listing removed.");
                                 }
                               }}
                               className="p-1 rounded text-text-muted hover:text-destructive"
@@ -7852,30 +7851,21 @@ function Admin() {
                         />
                       </div>
                     )}
-
-                    {/* DC (Doctoral Committee) */}
-                    {editingItem.data.type === "dc" && (
-                      <div className="space-y-4">
-                        <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Doctoral Committee (PhD Supervision)</span>
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Scholar Name</span>
-                          <input
-                            type="text"
-                            value={editingItem.data.title || ""}
-                            onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, title: e.target.value } })}
-                            className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500 font-semibold"
-                          />
-                        </label>
-                        <div className="grid gap-3 sm:grid-cols-2">
+     
+                                      {/* Research Meeting */}
+                      {editingItem.data.type === "dc" && (
+                        <div className="space-y-4">
+                          <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Research Meeting</span>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Research Guide Name</span>
+                            <span className="text-[10px] font-bold text-text-muted uppercase">Scholar Name</span>
                             <input
                               type="text"
-                              value={editingItem.data.subtitle || ""}
-                              onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, subtitle: e.target.value } })}
+                              value={editingItem.data.title || ""}
+                              onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, title: e.target.value } })}
                               className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
                             />
                           </label>
+                          <div className="grid gap-3 sm:grid-cols-2">
                           <label className="block space-y-1">
                             <span className="text-[10px] font-bold text-text-muted uppercase">Affiliated University / Institution</span>
                             <input
@@ -7909,7 +7899,7 @@ function Admin() {
                           onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, attachments: val } })}
                           category="dc-minutes"
                         />
-                      </div>
+                                            </div>
                     )}
 
                     {/* Talk */}
@@ -7984,8 +7974,8 @@ function Admin() {
                           onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, images: val } })}
                           category="talks"
                         />
-                      </div>
-                    )}
+                                              </div>
+                      )}
 
                     {/* Workshop */}
                     {editingItem.data.type === "workshop" && (
