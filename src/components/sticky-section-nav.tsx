@@ -14,45 +14,45 @@ interface StickySectionNavProps {
 }
 
 const getThemeClasses = (theme: string = "teal", isActive: boolean) => {
-   const mapping = {
+  const mapping = {
     sky: {
-      active: "border-sky-500 bg-sky-500 text-white font-extrabold shadow-md",
+      active: "border-sky-500 bg-sky-500/20 text-sky-700 dark:text-sky-300 font-extrabold shadow-sm",
       inactive: "border-sky-500/20 bg-sky-500/5 text-sky-600 dark:text-sky-400 hover:bg-sky-500/15"
     },
     indigo: {
-      active: "border-indigo-500 bg-indigo-500 text-white font-extrabold shadow-md",
+      active: "border-indigo-500 bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-extrabold shadow-sm",
       inactive: "border-indigo-500/20 bg-indigo-500/5 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/15"
     },
     teal: {
-      active: "border-teal-500 bg-teal-500 text-white font-extrabold shadow-md",
+      active: "border-teal-500 bg-teal-500/20 text-teal-700 dark:text-teal-300 font-extrabold shadow-sm",
       inactive: "border-teal-500/20 bg-teal-500/5 text-teal-600 dark:text-teal-400 hover:bg-teal-500/15"
     },
     emerald: {
-      active: "border-emerald-500 bg-emerald-500 text-white font-extrabold shadow-md",
+      active: "border-emerald-500 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-extrabold shadow-sm",
       inactive: "border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/15"
     },
     cyan: {
-      active: "border-cyan-500 bg-cyan-500 text-white font-extrabold shadow-md",
+      active: "border-cyan-500 bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-extrabold shadow-sm",
       inactive: "border-cyan-500/20 bg-cyan-500/5 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/15"
     },
     blue: {
-      active: "border-blue-500 bg-blue-500 text-white font-extrabold shadow-md",
+      active: "border-blue-500 bg-blue-500/20 text-blue-700 dark:text-blue-300 font-extrabold shadow-sm",
       inactive: "border-blue-500/20 bg-blue-500/5 text-blue-600 dark:text-blue-400 hover:bg-blue-500/15"
     },
     violet: {
-      active: "border-violet-500 bg-violet-500 text-white font-extrabold shadow-md",
+      active: "border-violet-500 bg-violet-500/20 text-violet-700 dark:text-violet-300 font-extrabold shadow-sm",
       inactive: "border-violet-500/20 bg-violet-500/5 text-violet-600 dark:text-violet-400 hover:bg-violet-500/15"
     },
     slate: {
-      active: "border-slate-500 bg-slate-500 text-white font-extrabold shadow-md",
+      active: "border-slate-500 bg-slate-500/20 text-slate-700 dark:text-slate-300 font-extrabold shadow-sm",
       inactive: "border-slate-500/20 bg-slate-500/5 text-slate-600 dark:text-slate-400 hover:bg-slate-500/15"
     },
     primary: {
-      active: "border-primary bg-primary text-primary-foreground font-extrabold shadow-md",
+      active: "border-primary bg-primary/20 text-primary font-extrabold shadow-sm",
       inactive: "border-primary/20 bg-primary/5 text-foreground/80 hover:bg-primary/10"
     },
     amber: {
-      active: "border-amber-500 bg-amber-500 text-white font-extrabold shadow-md",
+      active: "border-amber-500 bg-amber-500/20 text-amber-700 dark:text-amber-300 font-extrabold shadow-sm",
       inactive: "border-amber-500/20 bg-amber-500/5 text-amber-600 dark:text-amber-400 hover:bg-amber-500/15"
     }
   };
