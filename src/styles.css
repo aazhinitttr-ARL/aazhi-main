@@ -672,9 +672,11 @@
 /* Awards Section Academic Year Text Contrast Styling */
 .award-academic-year {
   color: #1e3a8a !important; /* Deep Blue in light mode for strong contrast on gold rows */
+  font-weight: 700 !important;
 }
 .dark .award-academic-year {
   color: #7dd3fc !important; /* Light Sky Blue in dark mode for contrast against dark gold rows */
+  font-weight: 700 !important;
 }
 /* For high-opacity rows (55%+ opacity: 3rd, 4th, and 5th rows), override to white */
 .orl-table tbody tr:nth-child(5n+3) .award-academic-year,
