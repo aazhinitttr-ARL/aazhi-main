@@ -4247,7 +4247,7 @@ function Admin() {
               <div className="flex justify-between items-center border-b border-border/40 pb-2">
                 <h3 className="font-extrabold text-xs text-foreground uppercase">PDP as Coordinator</h3>
                 <button
-                  onClick={() => setEditingItem({ key: "repo-records", isNew: true, data: { type: "coord", title: "", organization: "NITTTR Chennai", duration: "",code: "", role: "Coordinator", date: "", attachments: [] } })}
+                  onClick={() => setEditingItem({ key: "repo-records", isNew: true, data: { type: "coord", title: "", organization: "NITTTR Chennai", duration: "",code: "", mode: "Contact", date: "", attachments: [] } })}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500 text-teal-950 hover:bg-teal-600 text-4xs font-bold uppercase tracking-wider font-sans"
                 >
                   <Plus className="h-3.5 w-3.5" /> Add PDP Coordinator Listing
@@ -4260,8 +4260,8 @@ function Admin() {
                       <th className="px-4 py-2">Programme Title</th>
 <th className="px-4 py-2">Code</th>
 <th className="px-4 py-2">Organizing Institution</th>
-                      <th className="px-4 py-2 font-mono">Date / Duration</th>
-                      <th className="px-4 py-2">Role</th>
+                                          <th className="px-4 py-2 font-mono">Duration of Class Handled</th>
+                      <th className="px-4 py-2">Mode</th>
                       <th className="px-4 py-2 w-20 text-right">Actions</th>
                     </tr>
                   </thead>
@@ -4276,7 +4276,7 @@ function Admin() {
 
 <td className="px-4 py-3 text-text-secondary">{item.organization}</td>
                         <td className="px-4 py-3 text-text-muted font-mono">{item.date} {item.duration && `(${item.duration})`}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.role || "Coordinator"}</td>
+                                               <td className="px-4 py-3 text-text-secondary">{item.mode || "—"}</td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex gap-1.5 justify-end">
                             <button
@@ -7527,32 +7527,7 @@ function Admin() {
           }
           className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
         />
-      </label>
-
-      <label className="block space-y-1">
-  <span className="text-[10px] font-bold text-text-muted uppercase">
-    Mode
-  </span>
-
-  <select
-    value={editingItem.data.mode || "Contact"}
-    onChange={(e) =>
-      setEditingItem({
-        ...editingItem,
-        data: {
-          ...editingItem.data,
-          mode: e.target.value,
-        },
-      })
-    }
-    className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
-  >
-    <option value="Online">Online</option>
-    <option value="Contact">Contact</option>
-    <option value="Hybrid">Hybrid</option>
-  </select>
-</label>
-      
+         </label>
       <label className="block space-y-1">
         <span className="text-[10px] font-bold text-text-muted uppercase">
           Code
@@ -7735,19 +7710,22 @@ function Admin() {
 
       <label className="block space-y-1">
         <span className="text-[10px] font-bold text-text-muted uppercase">
-          Coordinator Role
+          Mode
         </span>
-        <input
-          type="text"
-          value={editingItem.data.role || "Coordinator"}
+        <select
+          value={editingItem.data.mode || "Contact"}
           onChange={(e) =>
             setEditingItem({
               ...editingItem,
-              data: { ...editingItem.data, role: e.target.value },
+              data: { ...editingItem.data, mode: e.target.value },
             })
           }
           className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
-        />
+        >
+          <option value="Online">Online</option>
+          <option value="Contact">Contact</option>
+          <option value="Hybrid">Hybrid</option>
+        </select>
       </label>
 
       <label className="block space-y-1">

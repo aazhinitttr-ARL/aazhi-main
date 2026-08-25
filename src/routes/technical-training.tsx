@@ -695,7 +695,7 @@ const exportCoordPdf = () => {
             icon={Award}
             accentClass="text-teal-600 dark:text-teal-400"
             borderClass="border-teal-500/20"
-            headers={["Period", "Programme Title", "Code", "Duration", "Mode"]}
+                   headers={["Period", "Programme Title", "Code", "Duration of Class Handled", "Mode"]}
             onExportExcel={exportCoordExcel}
             onExportPdf={exportCoordPdf}
             renderRow={(r) => (
@@ -742,14 +742,15 @@ const exportCoordPdf = () => {
       <td className="px-4 py-3 align-top text-xs text-muted-foreground font-mono">
         {r.code || "—"}
       </td>
-      <td className="px-4 py-3 align-top text-xs text-muted-foreground">
-        {r.duration ? formatDateRange(r.duration) : "—"}
+           <td className="px-4 py-3 align-top text-xs text-muted-foreground">
+        {r.duration || "—"}
       </td>
       <td className="px-4 py-3 align-top text-xs text-muted-foreground">
         {r.mode || "—"}
       </td>
     </>
   )}
+/>
 />
 
           {/* ITEC */}
