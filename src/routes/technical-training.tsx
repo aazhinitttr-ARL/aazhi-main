@@ -748,10 +748,11 @@ const exportCoordPdf = () => {
       <td className="px-4 py-3 align-top text-xs text-muted-foreground">
         {r.mode || "—"}
       </td>
-    </>
+       </>
   )}
 />
-/>
+
+          {/* ITEC */}
 
           {/* ITEC */}
           <TrainingTable
