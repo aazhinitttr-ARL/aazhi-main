@@ -1,0 +1,12 @@
+#git command to push the code
+
+git status
+git add .
+git commit -m "Update README.md and project configuration"
+git push
+
+#git command to pull the code
+
+git stash
+git pull
+git stash pop

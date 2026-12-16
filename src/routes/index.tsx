@@ -1266,7 +1266,7 @@ function Home() {
         <div className="light-caustics" />
         <HeroCanvas />
         {isValidLogo(settings.institutionLogo) && (
-          <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20 h-12 md:h-32 max-w-[120px] md:max-w-[300px] w-auto select-none pointer-events-none flex items-center justify-start">
+          <div className="relative mx-auto mb-4 lg:mb-0 lg:mx-0 lg:absolute lg:top-6 lg:left-6 z-20 h-20 sm:h-24 lg:h-32 max-w-[160px] sm:max-w-[200px] lg:max-w-[300px] w-auto select-none pointer-events-none flex items-center justify-center lg:justify-start">
             <img
               src={resolveAssetUrl(settings.institutionLogo)}
               alt={settings.institutionLogoAlt || "NITTTR Chennai Logo"}
@@ -1275,7 +1275,7 @@ function Home() {
           </div>
         )}
         {isValidLogo(settings.websiteLogo) && (
-          <div className="absolute top-1/2 right-6 md:right-10 -translate-y-1/2 z-20 h-24 md:h-32 max-w-[180px] md:max-w-[300px] w-auto select-none pointer-events-none flex items-center justify-center">
+          <div className="hidden xl:flex absolute top-8 right-10 z-20 h-24 max-w-[240px] w-auto select-none pointer-events-none items-center justify-center">
             <img
               src={resolveAssetUrl(settings.websiteLogo)}
               alt={settings.websiteLogoAlt || "ARL Website Logo"}
@@ -1283,16 +1283,8 @@ function Home() {
             />
           </div>
         )}
-        {settings.heroPhoto && (
-         <div className="hidden md:block absolute right-6 lg:right-16 top-1/2 -translate-y-1/2 z-20">
-          <img
-            src={resolveAssetUrl(settings.heroPhoto)}
-            alt={settings.heroPhotoAlt || settings.heroName || "Profile photo"}
-            className="h-56 w-56 lg:h-72 lg:w-72 rounded-2xl border-2 border-sky-500/30 object-cover shadow-2xl"
-          />
-        </div>
-        )}
-        <div className="relative mx-auto max-w-5xl text-center flex flex-col items-center z-10">
+        <div className="relative mx-auto max-w-6xl flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 z-10">
+          <div className="flex-1 text-center flex flex-col items-center">
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl leading-tight drop-shadow-md mb-3">
             {settings.heroName
               || (typeof settings.heroTitle === "object" ? settings.heroTitle.en : settings.heroTitle)
@@ -1365,6 +1357,16 @@ function Home() {
               </Link>
             </div>
           </div>
+          </div>
+          {settings.heroPhoto && (
+            <div className="shrink-0">
+              <img
+                src={resolveAssetUrl(settings.heroPhoto)}
+                alt={settings.heroPhotoAlt || settings.heroName || "Profile photo"}
+                className="h-44 w-44 sm:h-52 sm:w-52 lg:h-64 lg:w-64 rounded-2xl border-2 border-sky-500/30 object-cover shadow-2xl"
+              />
+            </div>
+          )}
         </div>
       </section>
 

@@ -283,7 +283,7 @@ function triggerCarouselUpdate() {
 }
 
 export function updateCarouselCache(next: Record<string, CarouselImage[]>) {
-  carouselCache = next;
+  carouselCache = next as typeof carouselCache;
   for (const cb of carouselListeners) cb();
 }
 

@@ -1254,24 +1254,27 @@ function Admin() {
             <p className="text-[9px] text-text-muted mt-0.5 uppercase tracking-widest">Website Manager</p>
           </div>
           
-          {currentUser && (
-            <div className="flex items-center gap-3 bg-card border border-border px-4 py-2 rounded-xl shadow-xs select-none">
-              <div className="h-8 w-8 rounded-full bg-teal-500/10 text-teal-500 flex items-center justify-center font-bold text-xs border border-teal-500/20">
-                {currentUser.full_name ? currentUser.full_name.split(' ').map((n: string) => n[0]).join('').toUpperCase().slice(0, 2) : "U"}
+          {currentUser && (() => {
+            const displayName = settings.heroName || (typeof settings.heroTitle === "object" ? settings.heroTitle?.en : settings.heroTitle) || currentUser.full_name || "Admin";
+            return (
+              <div className="flex items-center gap-3 bg-card border border-border px-4 py-2 rounded-xl shadow-xs select-none">
+                <div className="h-8 w-8 rounded-full bg-teal-500/10 text-teal-500 flex items-center justify-center font-bold text-xs border border-teal-500/20">
+                  {displayName.split(' ').filter(Boolean).map((n: string) => n[0]).join('').toUpperCase().slice(0, 2) || "A"}
+                </div>
+                <div className="text-left leading-tight hidden sm:block">
+                  <div className="text-xs font-black text-foreground">{displayName}</div>
+                  <div className="text-[8px] text-text-muted uppercase font-bold tracking-wider">{currentUser.role === 'super_admin' ? 'Admin' : currentUser.role === 'editor' ? 'Editor' : 'Viewer'}</div>
+                </div>
+                <button 
+                  onClick={handleLogout}
+                  className="p-1.5 rounded hover:bg-secondary text-text-muted hover:text-destructive transition ml-2 cursor-pointer"
+                  title="Log Out"
+                >
+                  <LogOut className="h-4 w-4 text-teal-500 hover:text-red-500" />
+                </button>
               </div>
-              <div className="text-left leading-tight hidden sm:block">
-                <div className="text-xs font-black text-foreground">{currentUser.full_name}</div>
-                <div className="text-[8px] text-text-muted uppercase font-bold tracking-wider">{currentUser.role === 'super_admin' ? 'Super Admin' : currentUser.role === 'editor' ? 'Editor' : 'Viewer'}</div>
-              </div>
-              <button 
-                onClick={handleLogout}
-                className="p-1.5 rounded hover:bg-secondary text-text-muted hover:text-destructive transition ml-2 cursor-pointer"
-                title="Log Out"
-              >
-                <LogOut className="h-4 w-4 text-teal-500 hover:text-red-500" />
-              </button>
-            </div>
-          )}
+            );
+          })()}
         </div>
         
         {/* ==================== MY ACCOUNT ==================== */}
@@ -9356,7 +9359,7 @@ function Admin() {
                     onChange={(e: any) => setUserRoleInput(e.target.value)}
                     className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs outline-none focus:border-teal-500 font-bold"
                   >
-                    <option value="super_admin">Super Admin</option>
+                    <option value="super_admin">Admin</option>
                     <option value="editor">Editor</option>
                     <option value="viewer">Viewer (Read-Only)</option>
                   </select>
@@ -9410,7 +9413,7 @@ function Admin() {
                           <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wide ${
                             user.role === 'super_admin' ? 'bg-purple-500/10 text-purple-400' : user.role === 'editor' ? 'bg-blue-500/10 text-blue-400' : 'bg-slate-500/10 text-slate-400'
                           }`}>
-                            {user.role}
+                            {user.role === 'super_admin' ? 'Admin' : user.role}
                           </span>
                         </td>
                         <td className="py-3.5 px-4">
@@ -9613,7 +9616,7 @@ function Admin() {
                       onChange={(e: any) => setUserRoleInput(e.target.value)}
                       className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs outline-none focus:border-teal-500 font-bold"
                     >
-                      <option value="super_admin">Super Admin</option>
+                      <option value="super_admin">Admin</option>
                       <option value="editor">Editor</option>
                       <option value="viewer">Viewer (Read-Only)</option>
                     </select>

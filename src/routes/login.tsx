@@ -2,7 +2,7 @@
 
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { Lock, Mail, ChevronRight, Compass } from "lucide-react";
+import { Lock, Mail, ChevronRight, Compass, Eye, EyeOff } from "lucide-react";
 import { apiFetch, setAuthToken } from "@/lib/api";
 import { toast } from "sonner";
 import { writeAuditLog } from "@/lib/audit-logger";
@@ -23,6 +23,7 @@ function Login() {
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [isForgot, setIsForgot] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
 
@@ -129,14 +130,22 @@ function Login() {
                     <Lock className="h-4 w-4" />
                   </span>
                   <input
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
                     required
                     disabled={loading}
-                    className="w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 pl-10 text-white outline-none focus:border-teal-500 transition-all font-semibold font-mono"
+                    className="w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 pl-10 pr-10 text-white outline-none focus:border-teal-500 transition-all font-semibold font-mono"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors cursor-pointer"
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
                 </div>
               </div>
 
