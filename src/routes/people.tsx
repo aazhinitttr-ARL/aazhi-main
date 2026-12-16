@@ -6,6 +6,7 @@ import { PageHero } from "@/components/page-hero";
 import { z } from "zod";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { isValidImage, hasContent } from "@/lib/utils";
+import { formatDate } from "@/lib/repository-data";
 import { normalizeImages } from "@/lib/media-normalizer";
 import { ModalImageCarousel } from "@/components/modal-image-carousel";
 import { CardImageCarousel } from "@/components/card-image-carousel";
@@ -2216,7 +2217,7 @@ function PeoplePage() {
                         Technical Meeting
                       </span>
                       <span className="text-5xs text-text-muted font-mono flex items-center gap-1">
-                        <Clock className="h-3 w-3" /> {disc.date.split("on")[1]?.trim() || disc.date}
+                        <Clock className="h-3 w-3" /> {formatDate(disc.date.split("on")[1]?.trim() || disc.date)}
                       </span>
                     </div>
 

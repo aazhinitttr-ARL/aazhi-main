@@ -1,3 +1,4 @@
+from typing import Optional
 import uuid
 from datetime import datetime, timezone
 
@@ -14,6 +15,6 @@ class AuditLog(Base):
     timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), index=True)
     operator_email: Mapped[str] = mapped_column(String, nullable=False)
     action: Mapped[str] = mapped_column(String, nullable=False)
-    entity_type: Mapped[str | None] = mapped_column(String, nullable=True)
-    entity_id: Mapped[str | None] = mapped_column(String, nullable=True)
-    details: Mapped[str | None] = mapped_column(Text, nullable=True)
+    entity_type: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    entity_id: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    details: Mapped[Optional[str]] = mapped_column(Text, nullable=True)

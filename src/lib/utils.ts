@@ -163,23 +163,8 @@ export function formatDate(
     const year = parseInt(yearMonthMatch[1]);
     const month = parseInt(yearMonthMatch[2]);
 
-    const monthNames = [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December",
-    ];
-
     if (month >= 1 && month <= 12) {
-      return `${monthNames[month - 1]} ${year}`;
+      return `${String(month).padStart(2, "0")}/${year}`;
     }
   }
 
@@ -189,29 +174,11 @@ export function formatDate(
     return value;
   }
 
-  const day = date.getDate();
-  const month = date.toLocaleString("en-US", {
-    month: "long",
-  });
+  const dd = String(date.getDate()).padStart(2, "0");
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
   const year = date.getFullYear();
 
-  let suffix = "th";
-
-  if (day % 100 < 11 || day % 100 > 13) {
-    switch (day % 10) {
-      case 1:
-        suffix = "st";
-        break;
-      case 2:
-        suffix = "nd";
-        break;
-      case 3:
-        suffix = "rd";
-        break;
-    }
-  }
-
-  return `${day}${suffix} ${month} ${year}`;
+  return `${dd}/${mm}/${year}`;
 }
 
 export function formatDateRange(

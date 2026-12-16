@@ -1,3 +1,4 @@
+from typing import Union
 from datetime import datetime, timezone
 
 from sqlalchemy import String, DateTime
@@ -11,5 +12,5 @@ class Dataset(Base):
     __tablename__ = "datasets"
 
     key: Mapped[str] = mapped_column(String, primary_key=True)
-    data: Mapped[dict | list] = mapped_column(JSONText, nullable=False)
+    data: Mapped[Union[dict, list]] = mapped_column(JSONText, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))

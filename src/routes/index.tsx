@@ -1439,6 +1439,7 @@ function Home() {
       </section>
       )}
 
+<<<<<<< Updated upstream
       {/* 3. VISION & MISSION SECTION */}
       <section className="bg-secondary/40 border-y border-border py-16" id="vision-mission">
         <div className="mx-auto max-w-6xl px-6">
@@ -1511,38 +1512,102 @@ function Home() {
               key={area.id}
               className="holographic-card rounded-xl border border-border bg-card p-5 flex flex-col justify-between hover:border-sky-500/40 hover:shadow-md transition-all duration-300"
             >
+=======
+      {/* 3 & 4. RESEARCH FOCUS AREAS (LEFT 2x2) & VISION / MISSION (RIGHT STACKED) */}
+      <section className="relative mx-auto max-w-6xl px-6 py-16" id="research-focus">
+        <div className="grid gap-10 lg:grid-cols-2 items-stretch">
+          {/* RESEARCH FOCUS AREAS (2x2) - RIGHT ON DESKTOP */}
+          <div className="lg:order-2 lg:border-l lg:border-border lg:pl-10 flex flex-col">
+            <div className="flex flex-wrap items-center justify-between border-b border-border pb-4 mb-6">
+>>>>>>> Stashed changes
               <div>
-                <div className="rounded-xl bg-sky-500/10 p-3 w-fit text-sky-500 mb-3.5 dark:bg-sky-500/20">
-                  <LucideIcon name={area.icon || "Compass"} className="h-6 w-6" />
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-3xs font-bold uppercase tracking-wider bg-sky-500/10 text-sky-500 border border-sky-500/20">
+                    Core Domains
+                  </span>
                 </div>
-                <h3 className="text-sm font-bold text-foreground mb-1.5">
-                  {area.title}
-                </h3>
-                <p className="text-xs text-text-secondary leading-relaxed">
-                  {area.description}
-                </p>
-                {/* Keyword Tags */}
-                <div className="flex flex-wrap gap-1 mt-3.5">
-                  {(Array.isArray(area.tags) 
-                    ? area.tags 
-                    : typeof area.tags === "string" 
-                      ? area.tags.split(",").map((t: string) => t.trim()).filter(Boolean)
-                      : []
-                  ).map((tag, tIdx) => (
-                    <span key={tIdx} className="text-4xs font-bold bg-sky-500/10 text-sky-500 dark:text-sky-400 px-2 py-0.5 rounded">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                <h2 className="text-2xl font-bold text-foreground">
+                  Research Focus Areas
+                </h2>
+                <div className="h-1 w-16 bg-sky-500 rounded-full mt-2"></div>
               </div>
               <Link
                 to="/research"
-                className="mt-4 text-xs font-semibold text-sky-500 hover:underline w-fit inline-flex items-center gap-1 group"
+                className="text-xs font-bold text-sky-500 hover:underline inline-flex items-center gap-1"
               >
-                Learn more <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
+                Explore Technical Framework &rarr;
               </Link>
             </div>
-          ))}
+
+            <div className="grid gap-3.5 sm:grid-cols-2 flex-1 auto-rows-fr">
+              {sortedFocus.map((area) => (
+                <div
+                  key={area.id}
+                  className="holographic-card rounded-xl border border-border bg-card p-3.5 flex flex-col justify-between hover:border-sky-500/40 hover:shadow-md transition-all duration-300"
+                >
+                  <div>
+                    <div className="rounded-lg bg-sky-500/10 p-2 w-fit text-sky-500 mb-2 dark:bg-sky-500/20">
+                      <LucideIcon name={area.icon || "Compass"} className="h-5 w-5" />
+                    </div>
+                    <h3 className="text-xs font-bold text-foreground mb-1">
+                      {area.title}
+                    </h3>
+                    <p className="text-3xs text-text-secondary leading-snug line-clamp-3">
+                      {area.description}
+                    </p>
+                  </div>
+                  <Link
+                    to="/research"
+                    className="mt-2.5 text-3xs font-semibold text-sky-500 hover:underline w-fit inline-flex items-center gap-1 group"
+                  >
+                    Learn more <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* VISION & MISSION (VERTICALLY STACKED) - LEFT ON DESKTOP */}
+          <div className="lg:order-1 flex flex-col" id="vision-mission">
+            <div className="border-b border-border pb-4 mb-6">
+              <div className="flex items-center gap-2 mb-1.5">
+                <span className="h-0.5 w-6 bg-accent"></span>
+                <span className="text-xs font-bold uppercase tracking-widest text-accent">
+                  Our Foundations
+                </span>
+              </div>
+              <h2 className="text-2xl font-bold text-foreground tracking-tight">
+                Vision & Mission
+              </h2>
+              <div className="h-1 w-16 bg-accent rounded-full mt-2"></div>
+            </div>
+
+            <div className="flex flex-col gap-6">
+              {/* Vision Card */}
+              <div className="rounded-2xl border border-border bg-card p-6 relative overflow-hidden shadow-sm flex flex-col justify-center">
+                <div className="absolute top-0 right-0 w-24 h-24 bg-accent/5 rounded-full blur-xl pointer-events-none"></div>
+                <h3 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-accent"></span>
+                  <span>Vision</span>
+                </h3>
+                <p className="text-xs md:text-sm text-text-secondary leading-relaxed italic border-l-2 border-accent pl-4">
+                  &ldquo;{settings.visionText || "To be recognized globally as an institutional center of excellence in ocean technologies and underwater acoustics. We pioneer sustainable engineering models, foster interdisciplinary marine studies, and empower technical educators."}&rdquo;
+                </p>
+              </div>
+
+              {/* Mission Card */}
+              <div className="rounded-2xl border border-border bg-card p-6 relative overflow-hidden shadow-sm flex flex-col justify-center">
+                <div className="absolute top-0 right-0 w-24 h-24 bg-accent-secondary/5 rounded-full blur-xl pointer-events-none"></div>
+                <h3 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-accent-secondary"></span>
+                  <span>Mission</span>
+                </h3>
+                <p className="text-xs md:text-sm text-text-secondary leading-relaxed border-l-2 border-accent-secondary pl-4 whitespace-pre-line">
+                  {settings.missionText || `Publish high-impact research in digital signal processing, coral diagnostics, and subsea automation.\n\nDeliver specialized technical courses for educators, scholars, and international delegations.\n\nPrototype subsea platforms (ORCA ROV), sensor arrays, and seawater green energy converters.`}
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1561,31 +1626,33 @@ function Home() {
             <div className="h-1 w-16 bg-cyan-500 rounded-full mt-2"></div>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
             {stats.map((stat, idx) => (
               <div
                 key={idx}
+<<<<<<< Updated upstream
                 className="rounded-xl border border-border bg-card p-4 hover:border-cyan-500/40 hover:shadow-xs transition duration-300 text-center flex flex-col justify-between min-h-36.25 w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-18px)] lg:w-[calc(16.666%-20px)] min-w-35 max-w-45"
+=======
+                className="p-2 text-center flex flex-col items-center justify-center"
+>>>>>>> Stashed changes
               >
-                <div>
-                  <div className="rounded-full bg-cyan-500/10 p-2 text-cyan-500 w-fit mx-auto mb-2 dark:bg-cyan-500/20">
-                    <LucideIcon name={stat.icon || "FileText"} className="h-4 w-4" />
+                <div className="flex flex-col items-center">
+                  <div className="rounded-full bg-cyan-500/10 p-2.5 text-cyan-500 w-fit mx-auto mb-2.5 dark:bg-cyan-500/20">
+                    <LucideIcon name={stat.icon || "FileText"} className="h-5 w-5" />
                   </div>
-                  <div className="font-extrabold text-2xl text-cyan-500 mb-0.5">
+                  <div className="font-extrabold text-4xl md:text-5xl text-cyan-500 mb-1.5">
                     <AnimatedCounter value={stat.value || "0"} />
                   </div>
-                  <div className="text-3xs font-bold text-foreground uppercase tracking-wider mb-1">
+                  <div className="text-sm md:text-base font-bold text-foreground uppercase tracking-wider">
                     {stat.label}
                   </div>
                 </div>
-                <p className="text-4xs text-text-muted leading-tight border-t border-border/40 pt-1.5 mt-1">
-                  {stat.description || ""}
-                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
+<<<<<<< Updated upstream
 
       {/* 10. QUICK ACCESS CARDS SECTION */}
       <section className="mx-auto max-w-6xl px-6 py-16" id="quick-access">
@@ -1641,6 +1708,8 @@ function Home() {
       </section>
 
 
+=======
+>>>>>>> Stashed changes
     </div>
   );
 }

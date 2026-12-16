@@ -313,16 +313,6 @@ export function formatDate(dateStr: string): string {
 
   const trimStr = dateStr.trim();
 
-  const ordinal = (day: number): string => {
-    if (day >= 11 && day <= 13) return `${day}th`;
-    switch (day % 10) {
-      case 1: return `${day}st`;
-      case 2: return `${day}nd`;
-      case 3: return `${day}rd`;
-      default: return `${day}th`;
-    }
-  };
-
   const formatSingleDate = (year: number, month: number, day: number): string => {
     const d = new Date(year, month - 1, day);
     if (
@@ -333,8 +323,9 @@ export function formatDate(dateStr: string): string {
     ) {
       return "";
     }
-    const monthName = d.toLocaleDateString("en-US", { month: "long" });
-    return `${ordinal(day)} ${monthName} ${year}`;
+    const dd = String(day).padStart(2, "0");
+    const mm = String(month).padStart(2, "0");
+    return `${dd}/${mm}/${year}`;
   };
 
   // 1. Year only: YYYY
@@ -345,9 +336,10 @@ export function formatDate(dateStr: string): string {
   // 2. Year + Month: YYYY-MM
   if (/^\d{4}-\d{1,2}$/.test(trimStr)) {
     const [year, month] = trimStr.split("-");
-    const d = new Date(Number(year), Number(month) - 1, 1);
-    if (!Number.isNaN(d.getTime()) && Number(month) >= 1 && Number(month) <= 12) {
-      return d.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    const monthNum = Number(month);
+    const d = new Date(Number(year), monthNum - 1, 1);
+    if (!Number.isNaN(d.getTime()) && monthNum >= 1 && monthNum <= 12) {
+      return `${String(monthNum).padStart(2, "0")}/${year}`;
     }
     return trimStr;
   }
@@ -402,6 +394,31 @@ export function formatDate(dateStr: string): string {
     if (month !== -1) {
       const formatted = formatSingleDate(year, month + 1, day);
       return formatted || trimStr;
+    }
+  }
+
+  // 6b. Month range with shared year: "June-August 2024"
+  const monthNames = ["january","february","march","april","may","june","july","august","september","october","november","december"];
+  const monthRangeMatch = trimStr.match(/^([A-Za-z]+)\s*[-–—]\s*([A-Za-z]+)\s+(\d{4})$/i);
+  if (monthRangeMatch) {
+    const m1 = monthNames.indexOf(monthRangeMatch[1].toLowerCase());
+    const m2 = monthNames.indexOf(monthRangeMatch[2].toLowerCase());
+    const yr = monthRangeMatch[3];
+    if (m1 !== -1 && m2 !== -1) {
+      return `${String(m1 + 1).padStart(2, "0")}/${yr} to ${String(m2 + 1).padStart(2, "0")}/${yr}`;
+    }
+  }
+
+  // 6c. Two dates joined by "&" with shared year: "28 September & 4 October 2019"
+  const ampMatch = trimStr.match(/^(\d{1,2})\s+([A-Za-z]+)\s*&\s*(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/i);
+  if (ampMatch) {
+    const m1 = monthNames.indexOf(ampMatch[2].toLowerCase());
+    const m2 = monthNames.indexOf(ampMatch[4].toLowerCase());
+    const yr = Number(ampMatch[5]);
+    if (m1 !== -1 && m2 !== -1) {
+      const d1 = formatSingleDate(yr, m1 + 1, Number(ampMatch[1]));
+      const d2 = formatSingleDate(yr, m2 + 1, Number(ampMatch[3]));
+      if (d1 && d2) return `${d1} & ${d2}`;
     }
   }
 
