@@ -90,36 +90,40 @@ async def upload_asset(
     db: Session = Depends(get_db),
     _: User = Depends(get_current_user),
 ):
-    settings = _ensure_supabase_storage_config()
-    _ensure_bucket_exists()
-
+    settings = get_settings()
     ext = Path(file.filename or "file").suffix
     asset_id = id or str(uuid.uuid4())
     object_path = f"{asset_id}{ext}"
     content_type = file.content_type or "application/octet-stream"
-
     content = await file.read()
-    upload_url = (
-        f"{settings.supabase_url.rstrip('/')}/storage/v1/object/"
-        f"{settings.supabase_bucket}/{quote(object_path, safe='/')}"
-    )
-    upload_response = requests.post(
-        upload_url,
-        headers={
-            **_storage_headers(settings.supabase_service_role_key),
-            "Content-Type": content_type,
-            "x-upsert": "true",
-        },
-        data=content,
-        timeout=60,
-    )
-    if upload_response.status_code >= 400:
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY,
-            detail=f"Supabase upload failed: {upload_response.text}",
-        )
 
-    public_url = _supabase_public_url(object_path)
+    if settings.supabase_url and settings.supabase_service_role_key:
+        _ensure_bucket_exists()
+        upload_url = (
+            f"{settings.supabase_url.rstrip('/')}/storage/v1/object/"
+            f"{settings.supabase_bucket}/{quote(object_path, safe='/')}"
+        )
+        upload_response = requests.post(
+            upload_url,
+            headers={
+                **_storage_headers(settings.supabase_service_role_key),
+                "Content-Type": content_type,
+                "x-upsert": "true",
+            },
+            data=content,
+            timeout=60,
+        )
+        if upload_response.status_code >= 400:
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail=f"Supabase upload failed: {upload_response.text}",
+            )
+        public_url = _supabase_public_url(object_path)
+    else:
+        upload_dir = Path(settings.upload_dir)
+        upload_dir.mkdir(parents=True, exist_ok=True)
+        (upload_dir / object_path).write_bytes(content)
+        public_url = f"/api/assets/files/{object_path}"
 
     asset = Asset(
         id=asset_id,
@@ -175,23 +179,31 @@ def delete_asset(
     if not asset:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Asset not found")
 
-    settings = _ensure_supabase_storage_config()
-    object_path = _extract_object_path(asset.url, settings.supabase_bucket)
-    if object_path:
-        delete_url = (
-            f"{settings.supabase_url.rstrip('/')}/storage/v1/object/"
-            f"{settings.supabase_bucket}/{quote(object_path, safe='/')}"
-        )
-        delete_response = requests.delete(
-            delete_url,
-            headers=_storage_headers(settings.supabase_service_role_key),
-            timeout=30,
-        )
-        if delete_response.status_code >= 400 and delete_response.status_code != 404:
-            raise HTTPException(
-                status_code=status.HTTP_502_BAD_GATEWAY,
-                detail=f"Supabase delete failed: {delete_response.text}",
+    settings = get_settings()
+    if settings.supabase_url and settings.supabase_service_role_key:
+        object_path = _extract_object_path(asset.url, settings.supabase_bucket)
+        if object_path:
+            delete_url = (
+                f"{settings.supabase_url.rstrip('/')}/storage/v1/object/"
+                f"{settings.supabase_bucket}/{quote(object_path, safe='/')}"
             )
+            delete_response = requests.delete(
+                delete_url,
+                headers=_storage_headers(settings.supabase_service_role_key),
+                timeout=30,
+            )
+            if delete_response.status_code >= 400 and delete_response.status_code != 404:
+                raise HTTPException(
+                    status_code=status.HTTP_502_BAD_GATEWAY,
+                    detail=f"Supabase delete failed: {delete_response.text}",
+                )
+    else:
+        marker = "/api/assets/files/"
+        if marker in asset.url:
+            local_name = asset.url.split(marker, 1)[1]
+            local_path = Path(settings.upload_dir) / local_name
+            if local_path.exists():
+                local_path.unlink()
 
     db.delete(asset)
     db.commit()
