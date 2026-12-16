@@ -1258,7 +1258,7 @@ function Home() {
               style={{ zIndex: 0 }}
             />
             <div 
-              className="absolute inset-0 bg-gradient-to-b from-[#020712]/75 via-[#060D1E]/85 to-[#0A192F]/95" 
+              className="absolute inset-0 bg-linear-to-b from-[#020712]/75 via-[#060D1E]/85 to-[#0A192F]/95" 
               style={{ zIndex: 0 }}
             />
           </>
@@ -1266,7 +1266,7 @@ function Home() {
         <div className="light-caustics" />
         <HeroCanvas />
         {isValidLogo(settings.institutionLogo) && (
-          <div className="relative mx-auto mb-4 lg:mb-0 lg:mx-0 lg:absolute lg:top-6 lg:left-6 z-20 h-20 sm:h-24 lg:h-32 max-w-[160px] sm:max-w-[200px] lg:max-w-[300px] w-auto select-none pointer-events-none flex items-center justify-center lg:justify-start">
+          <div className="relative mx-auto mb-4 lg:mb-0 lg:mx-0 lg:absolute lg:top-6 lg:left-6 z-20 h-20 sm:h-24 lg:h-32 max-w-40 sm:max-w-50 lg:max-w-75 w-auto select-none pointer-events-none flex items-center justify-center lg:justify-start">
             <img
               src={resolveAssetUrl(settings.institutionLogo)}
               alt={settings.institutionLogoAlt || "NITTTR Chennai Logo"}
@@ -1275,7 +1275,7 @@ function Home() {
           </div>
         )}
         {isValidLogo(settings.websiteLogo) && (
-          <div className="hidden xl:flex absolute top-8 right-10 z-20 h-24 max-w-[240px] w-auto select-none pointer-events-none items-center justify-center">
+          <div className="hidden xl:flex absolute top-8 right-10 z-20 h-24 max-w-60 w-auto select-none pointer-events-none items-center justify-center">
             <img
               src={resolveAssetUrl(settings.websiteLogo)}
               alt={settings.websiteLogoAlt || "ARL Website Logo"}
@@ -1484,7 +1484,7 @@ function Home() {
       </section>
 
       {/* 4. RESEARCH FOCUS AREAS SECTION */}
-      <section className="relative mx-auto max-w-6xl px-6 py-16 bg-gradient-to-b from-transparent via-sky-500/5 to-transparent dark:via-sky-500/2" id="research-focus">
+      <section className="relative mx-auto max-w-6xl px-6 py-16 bg-linear-to-b from-transparent via-sky-500/5 to-transparent dark:via-sky-500/2" id="research-focus">
         <div className="flex flex-wrap items-center justify-between border-b border-border pb-4 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
@@ -1547,7 +1547,7 @@ function Home() {
       </section>
 
       {/* 5. LABORATORY HIGHLIGHTS SECTION */}
-      <section className="bg-gradient-to-b from-transparent via-cyan-500/5 to-transparent dark:via-cyan-500/2 border-y border-border py-16" id="highlights">
+      <section className="bg-linear-to-b from-transparent via-cyan-500/5 to-transparent dark:via-cyan-500/2 border-y border-border py-16" id="highlights">
         <div className="mx-auto max-w-6xl px-6">
           <div className="border-b border-border pb-4 mb-8">
             <div className="flex items-center gap-2 mb-1.5">
@@ -1565,7 +1565,7 @@ function Home() {
             {stats.map((stat, idx) => (
               <div
                 key={idx}
-                className="rounded-xl border border-border bg-card p-4 hover:border-cyan-500/40 hover:shadow-xs transition duration-300 text-center flex flex-col justify-between min-h-[145px] w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-18px)] lg:w-[calc(16.666%-20px)] min-w-[140px] max-w-[180px]"
+                className="rounded-xl border border-border bg-card p-4 hover:border-cyan-500/40 hover:shadow-xs transition duration-300 text-center flex flex-col justify-between min-h-36.25 w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-18px)] lg:w-[calc(16.666%-20px)] min-w-35 max-w-45"
               >
                 <div>
                   <div className="rounded-full bg-cyan-500/10 p-2 text-cyan-500 w-fit mx-auto mb-2 dark:bg-cyan-500/20">
@@ -1616,7 +1616,7 @@ function Home() {
               <Link
                 key={idx}
                 to={item.to || "/"}
-                className={`group flex flex-col justify-between rounded-xl border border-border p-4 min-h-[125px] transition-all duration-300 bg-card ${theme.border} hover:bg-card-hover hover:shadow-xs`}
+                className={`group flex flex-col justify-between rounded-xl border border-border p-4 min-h-31.25 transition-all duration-300 bg-card ${theme.border} hover:bg-card-hover hover:shadow-xs`}
               >
                 <div className="flex items-center gap-3">
                   <div className={`rounded-lg p-2 transition duration-300 w-fit shrink-0 ${theme.bg} group-hover:text-white`}>

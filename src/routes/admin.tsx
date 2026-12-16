@@ -2457,7 +2457,7 @@ function Admin() {
                           <td className="px-4 py-3">
                             <span className="font-bold flex items-center gap-1.5">
                               {item.name || item.title}
-                              <span className={`inline-flex items-center px-1.5 py-0.25 rounded text-[8px] font-bold uppercase tracking-wider border ${
+                              <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                                 item.status === "past-contributor"
                                   ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
                                   : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
@@ -2471,7 +2471,7 @@ function Admin() {
                           <td className="px-4 py-3">
                             <div className="space-y-0.5 text-4xs font-mono text-text-muted">
                               {item.orcid && <span className="block">ORCID: {item.orcid}</span>}
-                              {item.googleScholar && <span className="block truncate max-w-[150px]">Scholar Profile Linked</span>}
+                              {item.googleScholar && <span className="block truncate max-w-37.5">Scholar Profile Linked</span>}
                               {item.cvId && <span className="block text-teal-500 font-bold">CV PDF Uploaded</span>}
                             </div>
                           </td>
@@ -2565,7 +2565,7 @@ function Admin() {
                           </td>
                           <td className="px-4 py-3 font-semibold flex items-center gap-1.5">
                             {item.name || item.title}
-                            <span className={`inline-flex items-center px-1.5 py-0.25 rounded text-[8px] font-bold uppercase tracking-wider border ${
+                            <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                               item.status === "past-contributor"
                                 ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
                                 : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
@@ -2665,7 +2665,7 @@ function Admin() {
                           </td>
                           <td className="px-4 py-3 font-semibold flex items-center gap-1.5">
                             {item.name || item.title}
-                            <span className={`inline-flex items-center px-1.5 py-0.25 rounded text-[8px] font-bold uppercase tracking-wider border ${
+                            <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                               item.status === "past-contributor"
                                 ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
                                 : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
@@ -2764,7 +2764,7 @@ function Admin() {
                           </td>
                           <td className="px-4 py-3 font-semibold flex items-center gap-1.5">
                             {item.name || item.title}
-                            <span className={`inline-flex items-center px-1.5 py-0.25 rounded text-[8px] font-bold uppercase tracking-wider border ${
+                            <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                               item.status === "past-contributor"
                                 ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
                                 : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
@@ -2857,7 +2857,7 @@ function Admin() {
                         <tr key={item.id} className="hover:bg-secondary/10">
                           <td className="px-4 py-3 font-semibold flex items-center gap-1.5">
                             {item.name || item.title}
-                            <span className={`inline-flex items-center px-1.5 py-0.25 rounded text-[8px] font-bold uppercase tracking-wider border ${
+                            <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                               item.status === "past-contributor"
                                 ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
                                 : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
@@ -2949,7 +2949,7 @@ function Admin() {
                         <tr key={item.id} className="hover:bg-secondary/10">
                           <td className="px-4 py-3 font-semibold flex items-center gap-1.5">
                             {item.name || item.title}
-                            <span className={`inline-flex items-center px-1.5 py-0.25 rounded text-[8px] font-bold uppercase tracking-wider border ${
+                            <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                               item.status === "past-contributor"
                                 ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
                                 : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
@@ -3449,7 +3449,7 @@ function Admin() {
                             {item.thumbnail ? (
                               <img src={resolveAssetUrl(item.thumbnail)} className="h-full w-full object-cover" />
                             ) : (
-                              <div className="w-full h-full bg-gradient-to-br from-teal-950/40 via-secondary to-teal-950/40 flex items-center justify-center font-bold text-teal-500 text-3xs">
+                              <div className="w-full h-full bg-linear-to-br from-teal-950/40 via-secondary to-teal-950/40 flex items-center justify-center font-bold text-teal-500 text-3xs">
                                 Placeholder
                               </div>
                             )}
@@ -3772,7 +3772,7 @@ function Admin() {
                                 <span className="font-bold block leading-snug">{item.caption || item.title}</span>
                                 <span className="text-4xs text-text-muted block mt-0.5">{item.description}</span>
                               </td>
-                              <td className="px-4 py-3 text-text-secondary max-w-[200px] truncate">{item.altText || <span className="text-text-muted/65 italic">None</span>}</td>
+                              <td className="px-4 py-3 text-text-secondary max-w-50 truncate">{item.altText || <span className="text-text-muted/65 italic">None</span>}</td>
                               <td className="px-4 py-3 text-center">
                                 <OrderControls
                                   index={idx}
@@ -4072,7 +4072,7 @@ function Admin() {
                         <td className="px-4 py-3">
                           <span className="font-bold flex items-center gap-1.5">
                             {item.name || item.title}
-                            <span className={`inline-flex items-center px-1.5 py-0.25 rounded text-[8px] font-bold uppercase tracking-wider border ${
+                            <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                               item.status === "past-contributor"
                                 ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
                                 : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
@@ -5523,7 +5523,7 @@ function Admin() {
                     </div>
 
                     <div className="space-y-1">
-                      <span className="font-bold text-foreground block text-amber-400">2. Storage at Moment of QuotaExceededError Failure</span>
+                      <span className="font-bold block text-amber-400">2. Storage at Moment of QuotaExceededError Failure</span>
                       <pre className="text-amber-400 overflow-x-auto p-2 bg-amber-500/5 rounded border border-amber-500/20 text-wrap break-all">
                         {JSON.stringify(simulationResults.failure, null, 2)}
                       </pre>
@@ -8511,7 +8511,7 @@ function Admin() {
 
                 {editingItem.key === "collaborations-mous" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono font-bold">Institutional MoU / Agreement Record</span>
+                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Institutional MoU / Agreement Record</span>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
                         <span className="text-[10px] font-bold text-text-muted uppercase">Institution Name</span>
@@ -8587,7 +8587,7 @@ function Admin() {
 
                 {editingItem.key === "collaborations-activities" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono font-bold">Consultancy / Validation Log Record</span>
+                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Consultancy / Validation Log Record</span>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
                         <span className="text-[10px] font-bold text-text-muted uppercase">Contracting Institution</span>
@@ -8672,7 +8672,7 @@ function Admin() {
 
                 {editingItem.key === "collaborations-institutions" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono font-bold">Partner Institution Record</span>
+                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Partner Institution Record</span>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
                         <span className="text-[10px] font-bold text-text-muted uppercase">Institution Name</span>
@@ -8739,7 +8739,7 @@ function Admin() {
 
                 {editingItem.key === "research-discussions" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono font-bold">Technical Discussion Record</span>
+                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Technical Discussion Record</span>
                     <label className="block space-y-1">
                       <span className="text-[10px] font-bold text-text-muted uppercase">Discussion Title</span>
                       <input
@@ -9741,7 +9741,7 @@ function Admin() {
                           </td>
                           <td className="py-3 px-4 text-slate-400 whitespace-nowrap">{log.entity_type || "N/A"}</td>
                           <td className="py-3 px-4 text-slate-400">{log.entity_id || "N/A"}</td>
-                          <td className="py-3 px-4 text-slate-300 normal-case font-sans text-xs min-w-[200px]">{log.details || "N/A"}</td>
+                          <td className="py-3 px-4 text-slate-300 normal-case font-sans text-xs min-w-50">{log.details || "N/A"}</td>
                         </tr>
                       ))}
                   </tbody>

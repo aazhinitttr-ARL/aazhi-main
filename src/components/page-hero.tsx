@@ -71,12 +71,12 @@ export function PageHero({
         
         {/* Background gradient overlay overlaying video/image */}
         <div 
-          className="absolute inset-0 bg-gradient-to-b from-transparent via-[#020712]/30 to-[#020712]/90" 
+          className="absolute inset-0 bg-linear-to-b from-transparent via-[#020712]/30 to-[#020712]/90" 
           style={{ zIndex: 1 }}
         />
         
         {showLeft && (
-          <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20 h-12 md:h-32 max-w-[120px] md:max-w-[300px] w-auto select-none pointer-events-none flex items-center justify-start">
+          <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20 h-12 md:h-32 max-w-30 md:max-w-75 w-auto select-none pointer-events-none flex items-center justify-start">
             <img
               src={resolveAssetUrl(settings.institutionLogo)}
               alt={settings.institutionLogoAlt || "NITTTR Chennai Logo"}
@@ -85,7 +85,7 @@ export function PageHero({
           </div>
         )}
         {showRight && (
-          <div className="absolute top-4 right-4 md:top-6 md:right-6 z-20 h-12 md:h-32 max-w-[120px] md:max-w-[300px] w-auto select-none pointer-events-none flex items-center justify-end">
+          <div className="absolute top-4 right-4 md:top-6 md:right-6 z-20 h-12 md:h-32 max-w-30 md:max-w-75 w-auto select-none pointer-events-none flex items-center justify-end">
             <img
               src={resolveAssetUrl(settings.websiteLogo)}
               alt={settings.websiteLogoAlt || "ARL Website Logo"}
@@ -119,7 +119,7 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden border-b border-border bg-[#020712] text-white px-6 pt-24 pb-12 md:py-16 flex flex-col md:flex-row items-center gap-8 md:gap-12 mx-auto w-full">
       {showLeft && (
-        <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20 h-12 md:h-32 max-w-[120px] md:max-w-[300px] w-auto select-none pointer-events-none flex items-center justify-start">
+        <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20 h-12 md:h-32 max-w-30 md:max-w-75 w-auto select-none pointer-events-none flex items-center justify-start">
           <img
             src={resolveAssetUrl(settings.institutionLogo)}
             alt={settings.institutionLogoAlt || "NITTTR Chennai Logo"}
@@ -128,7 +128,7 @@ export function PageHero({
         </div>
       )}
       {showRight && (
-        <div className="absolute top-4 right-4 md:top-6 md:right-6 z-20 h-12 md:h-32 max-w-[120px] md:max-w-[300px] w-auto select-none pointer-events-none flex items-center justify-end">
+        <div className="absolute top-4 right-4 md:top-6 md:right-6 z-20 h-12 md:h-32 max-w-30 md:max-w-75 w-auto select-none pointer-events-none flex items-center justify-end">
           <img
             src={resolveAssetUrl(settings.websiteLogo)}
             alt={settings.websiteLogoAlt || "ARL Website Logo"}

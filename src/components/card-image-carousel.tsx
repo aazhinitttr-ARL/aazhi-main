@@ -107,7 +107,7 @@ export function CardImageCarousel({
 
   const Caption = ({ text }: { text?: string }) =>
     text ? (
-      <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pt-10 pb-7 pointer-events-none">
+      <div className="absolute bottom-0 inset-x-0 bg-linear-to-t from-black/80 via-black/45 to-transparent px-4 pt-10 pb-7 pointer-events-none">
         <p className="text-white text-xs sm:text-sm font-medium text-center leading-snug line-clamp-2">
           {text}
         </p>
