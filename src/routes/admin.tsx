@@ -41,6 +41,7 @@ import {
   LogOut
 } from "lucide-react";
 import { toast } from "sonner";
+import { exportWebsiteToWord } from "@/lib/export-helper";
 import {
   getSettings,
   saveSettings,
@@ -791,7 +792,12 @@ function Admin() {
   const settings = useSiteSettings();
   const [activeTab, setActiveTab] = useState<string>("home");
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
-  const [activeSubTabPub, setActiveSubTabPub] = useState<"catalog" | "groups" | "items">("catalog");
+  const [activeSubTabPub, setActiveSubTabPub] = useState<"catalog" | "groups" | "items" | "hero">("catalog");
+  const [pubSearch, setPubSearch] = useState("");
+  const [pubSubtypeFilter, setPubSubtypeFilter] = useState<"All" | "Journal" | "Conference" | "Book">("All");
+  const [pubSortOrder, setPubSortOrder] = useState<"newest" | "oldest">("newest");
+  const [pubPage, setPubPage] = useState(1);
+  const [pubToDelete, setPubToDelete] = useState<{ id: string; title: string } | null>(null);
   const [selectedPubGroup, setSelectedPubGroup] = useState<string>("pcg-1");
 
   const [forensicMetrics, setForensicMetrics] = useState<any>(null);
@@ -3503,19 +3509,50 @@ function Admin() {
         )}
 
         {/* ==================== PUBLICATIONS MANAGER ==================== */}
-        {activeTab === "publications" && (
+        {activeTab === "publications" && (() => {
+          const allPublications = repoRecords.filter((r) => r.type === "publication");
+          const query = pubSearch.trim().toLowerCase();
+          const filteredPublications = allPublications
+            .filter((item) => {
+              const subtypeVal = (item.subtype || "").toLowerCase();
+              const matchesSubtype =
+                pubSubtypeFilter === "All" ||
+                (pubSubtypeFilter === "Book"
+                  ? subtypeVal.includes("book")
+                  : subtypeVal === pubSubtypeFilter.toLowerCase());
+              const matchesQuery =
+                !query ||
+                (item.title || "").toLowerCase().includes(query) ||
+                (item.authors || "").toLowerCase().includes(query) ||
+                (item.organization || "").toLowerCase().includes(query) ||
+                (item.doi || "").toLowerCase().includes(query);
+              return matchesSubtype && matchesQuery;
+            })
+            .sort((a, b) => {
+              const da = a.date || "";
+              const db = b.date || "";
+              return pubSortOrder === "newest" ? db.localeCompare(da) : da.localeCompare(db);
+            });
+
+          const pageSize = 15;
+          const totalPages = Math.max(1, Math.ceil(filteredPublications.length / pageSize));
+          const currentPage = Math.min(pubPage, totalPages);
+          const pagedPublications = filteredPublications.slice(
+            (currentPage - 1) * pageSize,
+            currentPage * pageSize
+          );
+
+          return (
           <div className="space-y-6">
             <div>
-              <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Publications registry Manager</h1>
+              <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Publications Manager</h1>
               <p className="text-xs text-text-secondary mt-1">
-                Maintain academic journal papers, book chapters, and conferences in a structured format, and manage homepage/inner carousels.
+                Maintain academic journal papers, books, and conferences, and manage showcase carousels.
               </p>
             </div>
 
-            <PageHeroEditor settingsKey="publicationsHero" label="Publications" />
-
             {/* Sub-tabs Navigation */}
-            <div className="flex border-b border-border/80">
+            <div className="flex flex-wrap border-b border-border/80">
               <button
                 type="button"
                 onClick={() => setActiveSubTabPub("catalog")}
@@ -3525,7 +3562,7 @@ function Admin() {
                     : "border-transparent text-text-muted hover:text-foreground"
                 }`}
               >
-                Publications Catalog
+                Publications Catalog ({allPublications.length})
               </button>
               <button
                 type="button"
@@ -3549,67 +3586,199 @@ function Admin() {
               >
                 Carousel Items
               </button>
+              <button
+                type="button"
+                onClick={() => setActiveSubTabPub("hero")}
+                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
+                  activeSubTabPub === "hero"
+                    ? "border-teal-500 text-teal-500 font-extrabold"
+                    : "border-transparent text-text-muted hover:text-foreground"
+                }`}
+              >
+                Page Header
+              </button>
             </div>
+
+            {activeSubTabPub === "hero" && (
+              <PageHeroEditor settingsKey="publicationsHero" label="Publications" />
+            )}
 
             {activeSubTabPub === "catalog" && (
               <div className="p-5 rounded-xl border border-border bg-card space-y-4">
-                <div className="flex justify-between items-center border-b border-border/40 pb-2">
-                  <h3 className="font-extrabold text-xs text-foreground uppercase">Peer-Reviewed Papers</h3>
+                <div className="flex flex-wrap justify-between items-center gap-3 border-b border-border/40 pb-3">
+                  <h3 className="font-extrabold text-sm text-foreground uppercase">Publications Catalog</h3>
                   <button
                     onClick={() => setEditingItem({ key: "repo-records", isNew: true, data: { type: "publication", subtype: "Journal", title: "", organization: "", authors: "", doi: "", date: "", summary: "", attachments: [] } })}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500 text-teal-950 hover:bg-teal-600 text-4xs font-bold uppercase tracking-wider font-sans cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500 text-teal-950 hover:bg-teal-600 text-xs font-bold uppercase tracking-wider font-sans cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" /> Add Publication
                   </button>
                 </div>
 
-                <div className="overflow-x-auto rounded-lg border border-border">
-                  <table className="w-full text-xs text-left">
-                    <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
-                      <tr>
-                        <th className="px-4 py-2">Paper Title / Authors</th>
-                        <th className="px-4 py-2">Venue / Publisher</th>
-                        <th className="px-4 py-2 font-mono">Date</th>
-                        <th className="px-4 py-2">Subtype</th>
-                        <th className="px-4 py-2 w-20 text-right">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-border">
-                      {repoRecords.filter(r => r.type === "publication").map((item, idx) => (
-                        <tr key={item.id} className="hover:bg-secondary/10">
-                          <td className="px-4 py-3">
-                            <span className="font-bold block leading-snug">{item.title}</span>
-                            <span className="text-4xs text-text-muted block mt-0.5">{item.authors}</span>
-                            {item.doi && <span className="text-4xs text-teal-500 font-mono block mt-1">DOI: {item.doi}</span>}
-                          </td>
-                          <td className="px-4 py-3 font-semibold text-text-secondary">{item.organization}</td>
-                          <td className="px-4 py-3 font-mono text-text-muted">{item.date}</td>
-                          <td className="px-4 py-3 text-teal-500 font-bold font-mono text-5xs uppercase">{item.subtype}</td>
-                          <td className="px-4 py-3 text-right">
-                            <div className="flex gap-1.5 justify-end">
-                              <button
-                                onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                                className="p-1 rounded text-teal-500 hover:bg-teal-500/10 cursor-pointer"
-                              >
-                                <Pencil className="h-4 w-4" />
-                              </button>
-                              <button
-                                onClick={() => {
-                                  if (confirm("Remove this publication record?")) {
-                                    deleteRecord(item.id);
-                                    toast.success("Publication record removed.");
-                                  }
-                                }}
-                                className="p-1 rounded text-text-muted hover:text-destructive cursor-pointer"
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </button>
-                            </div>
-                          </td>
+                {/* Search, Filter & Sort Toolbar */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <input
+                    type="text"
+                    value={pubSearch}
+                    onChange={(e) => {
+                      setPubSearch(e.target.value);
+                      setPubPage(1);
+                    }}
+                    placeholder="Search by title, author, venue, or DOI..."
+                    className="w-full sm:w-72 rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-teal-500"
+                  />
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {(["All", "Journal", "Conference", "Book"] as const).map((subtype) => (
+                      <button
+                        key={subtype}
+                        type="button"
+                        onClick={() => {
+                          setPubSubtypeFilter(subtype);
+                          setPubPage(1);
+                        }}
+                        className={`px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
+                          pubSubtypeFilter === subtype
+                            ? "bg-teal-500 text-teal-950"
+                            : "bg-secondary/60 text-text-secondary hover:text-foreground"
+                        }`}
+                      >
+                        {subtype}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => setPubSortOrder((prev) => (prev === "newest" ? "oldest" : "newest"))}
+                      className="px-2.5 py-1 rounded-md border border-border bg-background text-xs font-semibold text-text-secondary hover:text-foreground cursor-pointer"
+                    >
+                      {pubSortOrder === "newest" ? "Newest ↓" : "Oldest ↑"}
+                    </button>
+                  </div>
+                </div>
+
+                {pagedPublications.length === 0 ? (
+                  <div className="rounded-lg border border-dashed border-border p-8 text-center space-y-2">
+                    <p className="text-sm font-semibold text-foreground">No publications found</p>
+                    <p className="text-xs text-text-muted">
+                      {query || pubSubtypeFilter !== "All"
+                        ? "Try clearing your search or filter."
+                        : "Add your first publication to get started."}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto rounded-lg border border-border">
+                    <table className="w-full text-xs text-left">
+                      <thead className="bg-secondary/40 text-[11px] font-bold uppercase tracking-wider text-text-muted border-b border-border">
+                        <tr>
+                          <th className="px-4 py-2.5">Paper Title & Authors</th>
+                          <th className="px-4 py-2.5">Venue / Publisher</th>
+                          <th className="px-4 py-2.5 whitespace-nowrap">Date</th>
+                          <th className="px-4 py-2.5">Type</th>
+                          <th className="px-4 py-2.5 w-20 text-right">Actions</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        {pagedPublications.map((item) => (
+                          <tr key={item.id} className="hover:bg-secondary/10">
+                            <td className="px-4 py-3 max-w-md">
+                              <span className="text-sm font-semibold text-foreground block leading-snug">{item.title}</span>
+                              {item.authors && (
+                                <span className="text-xs text-text-muted block mt-0.5">{item.authors}</span>
+                              )}
+                              {item.doi && (
+                                <span className="text-xs text-teal-500 font-mono block mt-1">DOI: {item.doi}</span>
+                              )}
+                            </td>
+                            <td className="px-4 py-3 font-medium text-text-secondary">{item.organization || "—"}</td>
+                            <td className="px-4 py-3 font-mono text-text-muted whitespace-nowrap">{item.date || "—"}</td>
+                            <td className="px-4 py-3">
+                              <span className="inline-flex px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-500 font-semibold text-xs">
+                                {item.subtype || "Publication"}
+                              </span>
+                            </td>
+                            <td className="px-4 py-3 text-right">
+                              <div className="flex gap-1.5 justify-end">
+                                <button
+                                  onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
+                                  className="p-1.5 rounded text-teal-500 hover:bg-teal-500/10 cursor-pointer"
+                                  title="Edit publication"
+                                >
+                                  <Pencil className="h-4 w-4" />
+                                </button>
+                                <button
+                                  onClick={() => setPubToDelete({ id: item.id, title: item.title })}
+                                  className="p-1.5 rounded text-text-muted hover:text-destructive cursor-pointer"
+                                  title="Delete publication"
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                {filteredPublications.length > pageSize && (
+                  <div className="flex items-center justify-between pt-2 text-xs text-text-muted">
+                    <span>
+                      Showing {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filteredPublications.length)} of {filteredPublications.length}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={currentPage <= 1}
+                        onClick={() => setPubPage((p) => Math.max(1, p - 1))}
+                        className="px-2.5 py-1 rounded border border-border bg-background disabled:opacity-40 cursor-pointer"
+                      >
+                        Prev
+                      </button>
+                      <span className="px-2 font-mono">
+                        {currentPage} / {totalPages}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={currentPage >= totalPages}
+                        onClick={() => setPubPage((p) => Math.min(totalPages, p + 1))}
+                        className="px-2.5 py-1 rounded border border-border bg-background disabled:opacity-40 cursor-pointer"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* In-app Delete Confirmation Modal */}
+            {pubToDelete && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+                <div className="w-full max-w-md rounded-xl border border-border bg-card p-5 shadow-xl space-y-4">
+                  <h4 className="text-sm font-bold text-foreground">Delete Publication?</h4>
+                  <p className="text-xs text-text-secondary leading-relaxed">
+                    Are you sure you want to remove <span className="font-semibold text-foreground">"{pubToDelete.title}"</span>? This action cannot be undone.
+                  </p>
+                  <div className="flex justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPubToDelete(null)}
+                      className="px-3 py-1.5 rounded-lg border border-border bg-background text-xs font-semibold text-foreground hover:bg-secondary cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        deleteRecord(pubToDelete.id);
+                        toast.success("Publication record removed.");
+                        setPubToDelete(null);
+                      }}
+                      className="px-3 py-1.5 rounded-lg bg-destructive text-destructive-foreground text-xs font-semibold hover:opacity-90 cursor-pointer"
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
@@ -3847,7 +4016,8 @@ function Admin() {
             )}
 
           </div>
-        )}
+          );
+        })()}
 
         {/* ==================== AWARDS MANAGER ==================== */}
         {activeTab === "awards" && (
@@ -5308,6 +5478,26 @@ function Admin() {
               <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">Website Backup Control Panel</h3>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 pt-2">
                 
+                {/* Export Word Card */}
+                <div className="p-4 rounded-lg bg-secondary/20 border border-border flex flex-col justify-between gap-3 text-center">
+                  <div>
+                    <span className="font-bold text-foreground block text-xs">Export Website to Word</span>
+                    <p className="text-[10px] text-text-muted mt-1 leading-relaxed">
+                      Download the entire live website (all existing &amp; newly added data) in a uniformly structured Word (.doc) file.
+                    </p>
+                  </div>
+                  <button
+                    onClick={async () => {
+                      const data = exportSiteBackup();
+                      await exportWebsiteToWord(data, "aazhi_website_content", repoRecords);
+                      toast.success("Website exported to Word (.doc) successfully!");
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-teal-500 text-teal-950 text-3xs font-bold uppercase tracking-wider transition cursor-pointer select-none"
+                  >
+                    <FileText className="h-3.5 w-3.5" /> Export Word (.doc)
+                  </button>
+                </div>
+
                 {/* Export Card */}
                 <div className="p-4 rounded-lg bg-secondary/20 border border-border flex flex-col justify-between gap-3 text-center">
                   <div>
