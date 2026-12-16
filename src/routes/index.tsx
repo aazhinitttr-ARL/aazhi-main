@@ -1439,87 +1439,12 @@ function Home() {
       </section>
       )}
 
-<<<<<<< Updated upstream
-      {/* 3. VISION & MISSION SECTION */}
-      <section className="bg-secondary/40 border-y border-border py-16" id="vision-mission">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <span className="h-0.5 w-6 bg-accent"></span>
-              <span className="text-xs font-bold uppercase tracking-widest text-accent">
-                Our Foundations
-              </span>
-              <span className="h-0.5 w-6 bg-accent"></span>
-            </div>
-            <h2 className="text-3xl font-bold text-foreground tracking-tight">
-              Vision & Mission
-            </h2>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-12 items-stretch">
-            {/* Vision Card */}
-            <div className="lg:col-span-5 rounded-2xl border border-border bg-card p-6 relative overflow-hidden shadow-sm flex flex-col justify-center">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-accent/5 rounded-full blur-xl pointer-events-none"></div>
-              <h3 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-accent"></span>
-                <span>Vision</span>
-              </h3>
-              <p className="text-xs md:text-sm text-text-secondary leading-relaxed italic border-l-2 border-accent pl-4">
-                &ldquo;{settings.visionText || "To be recognized globally as an institutional center of excellence in ocean technologies and underwater acoustics. We pioneer sustainable engineering models, foster interdisciplinary marine studies, and empower technical educators."}&rdquo;
-              </p>
-            </div>
-
-            {/* Mission Card */}
-            <div className="lg:col-span-7 rounded-2xl border border-border bg-card p-6 relative overflow-hidden shadow-sm flex flex-col justify-center">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-accent-secondary/5 rounded-full blur-xl pointer-events-none"></div>
-              <h3 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-accent-secondary"></span>
-                <span>Mission</span>
-              </h3>
-              <p className="text-xs md:text-sm text-text-secondary leading-relaxed border-l-2 border-accent-secondary pl-4 whitespace-pre-line">
-                {settings.missionText || `Publish high-impact research in digital signal processing, coral diagnostics, and subsea automation.\n\nDeliver specialized technical courses for educators, scholars, and international delegations.\n\nPrototype subsea platforms (ORCA ROV), sensor arrays, and seawater green energy converters.`}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. RESEARCH FOCUS AREAS SECTION */}
-      <section className="relative mx-auto max-w-6xl px-6 py-16 bg-linear-to-b from-transparent via-sky-500/5 to-transparent dark:via-sky-500/2" id="research-focus">
-        <div className="flex flex-wrap items-center justify-between border-b border-border pb-4 mb-8">
-          <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-3xs font-bold uppercase tracking-wider bg-sky-500/10 text-sky-500 border border-sky-500/20">
-                Core Domains
-              </span>
-            </div>
-            <h2 className="text-2xl font-bold text-foreground">
-              Research Focus Areas
-            </h2>
-            <div className="h-1 w-16 bg-sky-500 rounded-full mt-2"></div>
-          </div>
-          <Link
-            to="/research"
-            className="text-xs font-bold text-sky-500 hover:underline inline-flex items-center gap-1"
-          >
-            Explore Technical Framework &rarr;
-          </Link>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {sortedFocus.map((area) => (
-            <div
-              key={area.id}
-              className="holographic-card rounded-xl border border-border bg-card p-5 flex flex-col justify-between hover:border-sky-500/40 hover:shadow-md transition-all duration-300"
-            >
-=======
       {/* 3 & 4. RESEARCH FOCUS AREAS (LEFT 2x2) & VISION / MISSION (RIGHT STACKED) */}
       <section className="relative mx-auto max-w-6xl px-6 py-16" id="research-focus">
         <div className="grid gap-10 lg:grid-cols-2 items-stretch">
           {/* RESEARCH FOCUS AREAS (2x2) - RIGHT ON DESKTOP */}
           <div className="lg:order-2 lg:border-l lg:border-border lg:pl-10 flex flex-col">
             <div className="flex flex-wrap items-center justify-between border-b border-border pb-4 mb-6">
->>>>>>> Stashed changes
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-3xs font-bold uppercase tracking-wider bg-sky-500/10 text-sky-500 border border-sky-500/20">
@@ -1630,11 +1555,7 @@ function Home() {
             {stats.map((stat, idx) => (
               <div
                 key={idx}
-<<<<<<< Updated upstream
-                className="rounded-xl border border-border bg-card p-4 hover:border-cyan-500/40 hover:shadow-xs transition duration-300 text-center flex flex-col justify-between min-h-36.25 w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-18px)] lg:w-[calc(16.666%-20px)] min-w-35 max-w-45"
-=======
                 className="p-2 text-center flex flex-col items-center justify-center"
->>>>>>> Stashed changes
               >
                 <div className="flex flex-col items-center">
                   <div className="rounded-full bg-cyan-500/10 p-2.5 text-cyan-500 w-fit mx-auto mb-2.5 dark:bg-cyan-500/20">
@@ -1652,64 +1573,6 @@ function Home() {
           </div>
         </div>
       </section>
-<<<<<<< Updated upstream
-
-      {/* 10. QUICK ACCESS CARDS SECTION */}
-      <section className="mx-auto max-w-6xl px-6 py-16" id="quick-access">
-        <div className="border-b border-border pb-3 mb-8">
-          <h2 className="text-xl font-bold tracking-tight text-foreground">
-            Quick Access Sections
-          </h2>
-          <p className="text-xs text-text-muted mt-1">
-            Navigate through consolidated research portals, publications, courses, and highlights.
-          </p>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {sortedQuickAccess.map((item, idx) => {
-            // Map color classes
-            const colorClasses: Record<string, { border: string; bg: string; text: string }> = {
-              sky: { border: "hover:border-sky-400/50", bg: "bg-sky-500/10 text-sky-500 group-hover:bg-sky-500", text: "group-hover:text-sky-500" },
-              teal: { border: "hover:border-teal-400/50", bg: "bg-teal-500/10 text-teal-500 group-hover:bg-teal-500", text: "group-hover:text-teal-500" },
-              indigo: { border: "hover:border-indigo-400/50", bg: "bg-indigo-500/10 text-indigo-500 group-hover:bg-indigo-500", text: "group-hover:text-indigo-500" },
-              violet: { border: "hover:border-violet-400/50", bg: "bg-violet-500/10 text-violet-500 group-hover:bg-violet-500", text: "group-hover:text-violet-500" },
-              amber: { border: "hover:border-amber-400/50", bg: "bg-amber-500/10 text-amber-500 group-hover:bg-amber-500", text: "group-hover:text-amber-500" },
-              cyan: { border: "hover:border-cyan-400/50", bg: "bg-cyan-500/10 text-cyan-500 group-hover:bg-cyan-500", text: "group-hover:text-cyan-500" },
-              emerald: { border: "hover:border-emerald-400/50", bg: "bg-emerald-500/10 text-emerald-500 group-hover:bg-emerald-500", text: "group-hover:text-emerald-500" },
-            };
-            const theme = colorClasses[item.color || "sky"] || colorClasses.sky;
-
-            return (
-              <Link
-                key={idx}
-                to={item.to || "/"}
-                className={`group flex flex-col justify-between rounded-xl border border-border p-4 min-h-31.25 transition-all duration-300 bg-card ${theme.border} hover:bg-card-hover hover:shadow-xs`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className={`rounded-lg p-2 transition duration-300 w-fit shrink-0 ${theme.bg} group-hover:text-white`}>
-                    <LucideIcon name={item.icon || "Compass"} className="h-4.5 w-4.5" />
-                  </div>
-                  <h3 className={`text-xs font-bold text-foreground transition-colors duration-300 ${theme.text}`}>
-                    {item.label}
-                  </h3>
-                </div>
-                <div className="flex items-center justify-between border-t border-border/40 pt-2.5 mt-3">
-                  <p className="text-4xs text-text-muted leading-tight line-clamp-1 pr-2">
-                    {item.description}
-                  </p>
-                  <div className={`flex items-center gap-0.5 text-4xs font-bold shrink-0 ${theme.text} hover:underline`}>
-                    Go <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-
-=======
->>>>>>> Stashed changes
     </div>
   );
 }
