@@ -11,4 +11,9 @@ export default defineConfig({
     TanStackRouterVite(),
     react(),
   ],
+  server: {
+    proxy: {
+      "/api": "http://localhost:8000",
+    },
+  },
 });
