@@ -41,7 +41,7 @@ import {
   LogOut
 } from "lucide-react";
 import { toast } from "sonner";
-import { exportWebsiteToWord } from "@/lib/export-helper";
+import { exportWebsiteToWord, exportProfileCvToWord } from "@/lib/export-helper";
 import {
   getSettings,
   saveSettings,
@@ -5481,20 +5481,40 @@ function Admin() {
                 {/* Export Word Card */}
                 <div className="p-4 rounded-lg bg-secondary/20 border border-border flex flex-col justify-between gap-3 text-center">
                   <div>
-                    <span className="font-bold text-foreground block text-xs">Export Website to Word</span>
+                    <span className="font-bold text-foreground block text-xs">Export Website to PDF</span>
                     <p className="text-[10px] text-text-muted mt-1 leading-relaxed">
-                      Download the entire live website (all existing &amp; newly added data) in a uniformly structured Word (.doc) file.
+                      Download the entire live website (all existing &amp; newly added data) in a uniformly structured PDF file.
                     </p>
                   </div>
                   <button
                     onClick={async () => {
                       const data = exportSiteBackup();
-                      await exportWebsiteToWord(data, "aazhi_website_content", repoRecords);
-                      toast.success("Website exported to Word (.doc) successfully!");
+                      await exportWebsiteToWord(data, "aazhi_website_content", repoRecords as unknown as Record<string, unknown>[]);
+                      toast.success("Website exported to PDF successfully!");
                     }}
                     className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-teal-500 text-teal-950 text-3xs font-bold uppercase tracking-wider transition cursor-pointer select-none"
                   >
-                    <FileText className="h-3.5 w-3.5" /> Export Word (.doc)
+                    <FileText className="h-3.5 w-3.5" /> Export Website (.pdf)
+                  </button>
+                </div>
+
+                {/* Export CV / Resume Card */}
+                <div className="p-4 rounded-lg bg-secondary/20 border border-border flex flex-col justify-between gap-3 text-center">
+                  <div>
+                    <span className="font-bold text-foreground block text-xs">Export CV / Resume</span>
+                    <p className="text-[10px] text-text-muted mt-1 leading-relaxed">
+                      Download a clean personal Academic CV / Resume (.doc) with projects, awards, publications, and activities.
+                    </p>
+                  </div>
+                  <button
+                    onClick={async () => {
+                      const data = exportSiteBackup();
+                      await exportProfileCvToWord(data, "sakthivel_murugan_cv", repoRecords as unknown as Record<string, unknown>[]);
+                      toast.success("Academic CV / Resume (.pdf) exported successfully!");
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-teal-500 text-teal-950 text-3xs font-bold uppercase tracking-wider transition cursor-pointer select-none"
+                  >
+                    <FileText className="h-3.5 w-3.5" /> Export CV (.pdf)
                   </button>
                 </div>
 
