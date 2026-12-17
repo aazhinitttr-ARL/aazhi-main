@@ -1301,29 +1301,29 @@ function Home() {
               || "Dr. S. Sakthivel Murugan"}
           </h1>
           {(settings.heroDesignation || settings.heroDepartment || settings.heroInstitution) && (
-            <div className="space-y-1.5 mb-2 text-black">
+            <div className="space-y-1.5 mb-2 text-white">
               {settings.heroDesignation && (
-                <p className="text-lg sm:text-xl md:text-2xl font-semibold text-black tracking-wide">
+                <p className="text-lg sm:text-xl md:text-2xl font-semibold text-white tracking-wide">
                   {settings.heroDesignation}
                 </p>
               )}
               {settings.heroDepartment && (
-                <p className="text-base sm:text-lg md:text-xl text-black tracking-wide">
+                <p className="text-base sm:text-lg md:text-xl text-white tracking-wide">
                   {settings.heroDepartment}
                 </p>
               )}
               {settings.heroInstitution && (
-                <p className="text-base sm:text-lg md:text-xl font-medium text-black tracking-wide">
+                <p className="text-base sm:text-lg md:text-xl font-medium text-white tracking-wide">
                   {settings.heroInstitution}
                 </p>
               )}
             </div>
           )}
-          <div className="mt-8 w-full max-w-3xl border-t border-slate-200 pt-6 text-center text-black">
-            <p className="text-base md:text-lg text-black leading-relaxed font-semibold whitespace-pre-line text-justify">
+          <div className="mt-8 w-full max-w-3xl border-t border-white/30 pt-6 text-center text-white">
+            <p className="text-base md:text-lg text-white leading-relaxed font-semibold whitespace-pre-line text-justify">
               {settings.heroSubtitle || `Aazhi Research Laboratory, National Institute of Technical Teachers Training and Research (NITTTR), Chennai.\nA Pioneering Center for Ocean Engineering, Underwater Acoustics & Marine Technology`}
             </p>
-            <p className="mt-5 text-base md:text-lg text-black leading-relaxed max-w-3xl mx-auto font-semibold whitespace-pre-line text-justify">
+            <p className="mt-5 text-base md:text-lg text-white leading-relaxed max-w-3xl mx-auto font-semibold whitespace-pre-line text-justify">
               {typeof settings.heroDescription === "object" ? settings.heroDescription.en || "" : settings.heroDescription || "The Aazhi Research Laboratory (ARL) at NITTTR Chennai is dedicated to advancing underwater acoustics, ocean engineering, marine sensing technologies, and subsea exploration systems through research, innovation, technical training, and field validation."}
             </p>
 
