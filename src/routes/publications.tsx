@@ -96,23 +96,22 @@ function PublicationTable({
   return (
     <div
       id={id}
-      className={`scroll-mt-28 rounded-xl border border-border bg-card p-6 shadow-sm hover:${borderClass} transition-all duration-300`}
+      className="scroll-mt-28 rounded-xl border border-zinc-300 dark:border-zinc-800 border-t-4 border-t-black dark:border-t-white bg-white dark:bg-zinc-950 p-6 shadow-sm transition-all duration-300"
     >
-      <div
-        className={`border-b ${borderClass} pb-3 flex items-center justify-between flex-wrap gap-2`}
-      >
-        <div className="flex items-center gap-2">
-          <Icon className={`h-5 w-5 ${accentClass}`} />
-          <h2 className="text-xl font-bold tracking-tight text-foreground">
-            {title}
-          </h2>
+      <div className="border-b border-zinc-200 dark:border-zinc-800 pb-4 flex items-center justify-between flex-wrap gap-3">
+        <div className="flex items-center gap-3">
+          <div>
+            <h2 className="text-xl font-extrabold tracking-tight text-black dark:text-white">
+              {title}
+            </h2>
+          </div>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
             {onExportExcel && (
               <button
                 onClick={onExportExcel}
-                className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground hover:bg-accent hover:text-teal-500 transition-colors cursor-pointer select-none"
+                className="inline-flex items-center gap-1 rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer select-none"
               >
                 <Download className="h-3 w-3" /> Excel
               </button>
@@ -120,35 +119,34 @@ function PublicationTable({
             {onExportPdf && (
               <button
                 onClick={onExportPdf}
-                className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground hover:bg-accent hover:text-teal-500 transition-colors cursor-pointer select-none"
+                className="inline-flex items-center gap-1 rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer select-none"
               >
                 <FileText className="h-3 w-3" /> PDF
               </button>
             )}
           </div>
-          <span
-            className={`text-xs font-semibold px-2 py-0.5 rounded bg-secondary/80 ${accentClass} font-mono border ${borderClass}`}
-          >
+          <span className="text-xs font-bold px-2.5 py-1 rounded bg-black text-white dark:bg-white dark:text-black font-mono">
             {items.length} records
           </span>
         </div>
       </div>
 
-      <div className="mt-4 orl-table-container">
-        <table className="orl-table">
+      <div className="mt-4 overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
+        <table className="w-full text-left border-collapse">
           <thead>
-            <tr>
+            <tr className="bg-zinc-950 text-white dark:bg-zinc-900 border-b border-zinc-800">
               {headers.map((h) => (
-                <th key={h}>
+                <th key={h} className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-white">
                   {h}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
+          <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
             {pagedItems.map((item) => (
               <tr
                 key={item.id}
+                className="hover:bg-zinc-100/80 dark:hover:bg-zinc-900/60 transition-colors"
               >
                 {renderRow(item)}
               </tr>
@@ -157,7 +155,7 @@ function PublicationTable({
               <tr>
                 <td
                   colSpan={headers.length}
-                  className="px-4 py-10 text-center text-xs text-text-muted"
+                  className="px-4 py-10 text-center text-xs text-zinc-500 dark:text-zinc-400"
                 >
                   No publications match the current filters.
                 </td>
@@ -198,9 +196,8 @@ function PublicationTable({
   );
 }
 
-function PublicationCarouselCard({ group }: { group: any }) {
+function CarouselViewport({ items, groupName }: { items: any[]; groupName: string }) {
   const [activeIdx, setActiveIdx] = useState(0);
-  const items = group.items || [];
 
   useEffect(() => {
     if (items.length <= 1) return;
@@ -213,6 +210,83 @@ function PublicationCarouselCard({ group }: { group: any }) {
   if (items.length === 0) return null;
 
   return (
+    <div className="relative rounded-lg overflow-hidden aspect-video bg-black/10 border border-border/40 select-none">
+      {items.map((item: any, idx: number) => (
+        <div
+          key={item.id || idx}
+          className={`absolute inset-0 transition-opacity duration-700 ${
+            idx === activeIdx ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          }`}
+        >
+          <img
+            src={resolveAssetUrl(item.image)}
+            alt={item.altText || item.caption || groupName}
+            className="w-full h-full object-cover"
+          />
+
+          {/* Caption overlays */}
+          {(item.caption || item.description) && (
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2 text-white text-left font-sans">
+              {item.caption && (
+                <p className="text-[10px] md:text-xs font-bold leading-tight line-clamp-1">{item.caption}</p>
+              )}
+              {item.description && (
+                <p className="text-[9px] md:text-[10px] text-slate-300 leading-normal line-clamp-1 mt-0.5">{item.description}</p>
+              )}
+            </div>
+          )}
+        </div>
+      ))}
+
+      {/* Carousel controls - arrows */}
+      {items.length > 1 && (
+        <>
+          <button
+            onClick={() => setActiveIdx((prev) => (prev - 1 + items.length) % items.length)}
+            className="absolute left-1.5 top-1/2 -translate-y-1/2 h-5 w-5 flex items-center justify-center rounded-full bg-black/60 text-white text-[10px] hover:bg-black/80 transition cursor-pointer select-none z-10"
+            aria-label="Previous image"
+          >
+            ◀
+          </button>
+          <button
+            onClick={() => setActiveIdx((prev) => (prev + 1) % items.length)}
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 h-5 w-5 flex items-center justify-center rounded-full bg-black/60 text-white text-[10px] hover:bg-black/80 transition cursor-pointer select-none z-10"
+            aria-label="Next image"
+          >
+            ▶
+          </button>
+        </>
+      )}
+
+      {/* Carousel indicator dots */}
+      {items.length > 1 && (
+        <div className="absolute bottom-2 right-2 flex gap-1 z-10">
+          {items.map((_: any, idx: number) => (
+            <button
+              key={idx}
+              onClick={() => setActiveIdx(idx)}
+              className={`h-1 w-1 rounded-full transition-all ${
+                idx === activeIdx ? "w-2.5 bg-white" : "w-1 bg-white/50 hover:bg-white"
+              }`}
+              aria-label={`Go to slide ${idx + 1}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PublicationCarouselCard({ group, splitDual = false }: { group: any; splitDual?: boolean }) {
+  const items = group.items || [];
+
+  if (items.length === 0) return null;
+
+  const mid = Math.ceil(items.length / 2);
+  const firstHalf = splitDual ? items.slice(0, mid) : items;
+  const secondHalf = splitDual ? items.slice(mid) : [];
+
+  return (
     <div className="flex flex-col h-full rounded-xl border border-border bg-card p-4 shadow-sm hover:border-indigo-500/35 transition-all duration-300">
       <div className="border-b border-border/40 pb-2 mb-3">
         <h3 className="font-bold text-xs md:text-sm tracking-tight text-foreground line-clamp-1">{group.name}</h3>
@@ -221,69 +295,10 @@ function PublicationCarouselCard({ group }: { group: any }) {
         )}
       </div>
 
-      {/* Carousel display area */}
-      <div className="relative rounded-lg overflow-hidden aspect-video bg-black/10 border border-border/40 select-none">
-        {items.map((item: any, idx: number) => (
-          <div
-            key={item.id}
-            className={`absolute inset-0 transition-opacity duration-700 ${
-              idx === activeIdx ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-            }`}
-          >
-            <img
-              src={resolveAssetUrl(item.image)}
-              alt={item.altText || item.caption || group.name}
-              className="w-full h-full object-cover"
-            />
-            
-            {/* Caption overlays */}
-            {(item.caption || item.description) && (
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2 text-white text-left font-sans">
-                {item.caption && (
-                  <p className="text-[10px] md:text-xs font-bold leading-tight line-clamp-1">{item.caption}</p>
-                )}
-                {item.description && (
-                  <p className="text-[9px] md:text-[10px] text-slate-300 leading-normal line-clamp-1 mt-0.5">{item.description}</p>
-                )}
-              </div>
-            )}
-          </div>
-        ))}
-
-        {/* Carousel controls - arrows */}
-        {items.length > 1 && (
-          <>
-            <button
-              onClick={() => setActiveIdx((prev) => (prev - 1 + items.length) % items.length)}
-              className="absolute left-1.5 top-1/2 -translate-y-1/2 h-5 w-5 flex items-center justify-center rounded-full bg-black/60 text-white text-[10px] hover:bg-black/80 transition cursor-pointer select-none z-10"
-              aria-label="Previous image"
-            >
-              ◀
-            </button>
-            <button
-              onClick={() => setActiveIdx((prev) => (prev + 1) % items.length)}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 h-5 w-5 flex items-center justify-center rounded-full bg-black/60 text-white text-[10px] hover:bg-black/80 transition cursor-pointer select-none z-10"
-              aria-label="Next image"
-            >
-              ▶
-            </button>
-          </>
-        )}
-        
-        {/* Carousel indicator dots */}
-        {items.length > 1 && (
-          <div className="absolute bottom-2 right-2 flex gap-1 z-10">
-            {items.map((_: any, idx: number) => (
-              <button
-                key={idx}
-                onClick={() => setActiveIdx(idx)}
-                className={`h-1 w-1 rounded-full transition-all ${
-                  idx === activeIdx ? "w-2.5 bg-white" : "w-1 bg-white/50 hover:bg-white"
-                }`}
-                aria-label={`Go to slide ${idx + 1}`}
-              />
-            ))}
-          </div>
+      <div className="flex flex-col gap-3 flex-1 justify-between">
+        <CarouselViewport items={firstHalf} groupName={group.name} />
+        {secondHalf.length > 0 && (
+          <CarouselViewport items={secondHalf} groupName={group.name} />
         )}
       </div>
     </div>
@@ -320,6 +335,7 @@ function PublicationsPage() {
 
   const [q, setQ] = useState("");
   const [sortDesc, setSortDesc] = useState(true);
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   useEffect(() => {
     if (tab) {
@@ -380,14 +396,7 @@ function PublicationsPage() {
   const handleScroll = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      const offset = 158;
-      const elementPosition = el.getBoundingClientRect().top + window.scrollY;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
@@ -430,46 +439,177 @@ function PublicationsPage() {
         overlayOpacity={settings.publicationsHero?.overlayOpacity !== undefined ? settings.publicationsHero.overlayOpacity : 60}
       />
 
-      <StickySectionNav items={navItems} />
-
-      {/* Main Content Area */}
-      <div className="mx-auto max-w-6xl px-6 mt-10 space-y-10">
-        
-        {/* Dynamic Publications Carousels */}
-        {carouselData.length > 0 && (
-          <div className="grid gap-6 md:grid-cols-3 w-full">
-            {carouselData.map(group => (
-              <PublicationCarouselCard key={group.id} group={group} />
-            ))}
+      {/* Main Content Area with Publications Hub Sidebar */}
+      <div className="mx-auto max-w-7xl px-6 mt-10 flex flex-col lg:flex-row gap-8 items-start">
+        {/* Left Sidebar: Publications Hub */}
+        <aside className="w-full lg:w-72 shrink-0 lg:sticky lg:top-24 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 shadow-sm space-y-5">
+          <div className="flex items-center gap-2.5 border-b border-zinc-200 dark:border-zinc-800 pb-3.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-black text-white dark:bg-white dark:text-black">
+              <BookOpen className="h-4 w-4" />
+            </div>
+            <h2 className="text-sm font-extrabold tracking-tight text-foreground">
+              Publications Hub
+            </h2>
           </div>
-        )}
 
-        {/* Global Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-border bg-secondary/20 max-w-6xl mx-auto">
-          <label className="relative w-full max-w-md">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              type="text"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Filter publications by title, author, journal or publisher..."
-              className="w-full rounded border border-input bg-background py-2 pl-9 pr-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/30 transition-all"
-            />
-          </label>
-          <div className="flex items-center gap-2">
+          {/* Category Filters */}
+          <div className="space-y-1.5">
             <button
-              onClick={() => setSortDesc((s) => !s)}
-              className="inline-flex items-center gap-1.5 rounded border border-border bg-background px-3 py-2 text-xs font-semibold text-foreground hover:bg-accent transition-colors cursor-pointer select-none"
+              onClick={() => setSelectedCategory("all")}
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                selectedCategory === "all"
+                  ? "bg-black text-white dark:bg-white dark:text-black"
+                  : "text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-900"
+              }`}
             >
-              <ArrowUpDown className="h-3.5 w-3.5" />
-              Sort by Date ({sortDesc ? "Newest first" : "Oldest first"})
+              <span>All Research</span>
+              <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-zinc-200/80 dark:bg-zinc-800 text-foreground">
+                {rawPublications.length}
+              </span>
             </button>
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const subtypeKey =
+                item.label === "Journals"
+                  ? "Journal"
+                  : item.label === "Conferences"
+                    ? "Conference"
+                    : item.label === "Books / Book Chapters"
+                      ? "Book"
+                      : item.id;
+              const isActive = selectedCategory === subtypeKey;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    setSelectedCategory("all");
+                    setTimeout(() => handleScroll(item.id), 50);
+                  }}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    isActive
+                      ? "bg-black text-white dark:bg-white dark:text-black"
+                      : "text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-900"
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <Icon className="h-3.5 w-3.5 opacity-80" />
+                    {item.label === "Books / Book Chapters" ? "Books & Chapters" : item.label}
+                  </span>
+                  <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-zinc-200/80 dark:bg-zinc-800 text-foreground">
+                    {item.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
-        </div>
 
-        {/* Sections */}
-        <div className="space-y-12">
-          {subtypes.map((subtype) => {
+          {/* Sidebar Search */}
+          <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800">
+            <label className="relative block">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="text"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Filter by title, author, journal..."
+                className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-background py-2 pl-8 pr-3 text-xs outline-none focus:border-black dark:focus:border-white transition-all"
+              />
+            </label>
+          </div>
+
+          {/* Topic Tags */}
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {[
+              "Field Trials",
+              "Robotics",
+              "Acoustics",
+              "Optical Comms",
+              "IEEE Papers",
+              "Deep Sea",
+              "Subsea Sensors",
+              "Marine Acoustics",
+            ].map((tag) => {
+              const active = q.toLowerCase() === tag.toLowerCase();
+              return (
+                <button
+                  key={tag}
+                  onClick={() => setQ(active ? "" : tag)}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors cursor-pointer ${
+                    active
+                      ? "bg-black text-white border-black dark:bg-white dark:text-black dark:border-white"
+                      : "border-zinc-200 dark:border-zinc-800 text-muted-foreground hover:border-zinc-400 dark:hover:border-zinc-600"
+                  }`}
+                >
+                  {tag}
+                </button>
+              );
+            })}
+          </div>
+        </aside>
+
+        {/* Right Main Content */}
+        <div className="flex-1 min-w-0 space-y-10">
+          {/* Featured Publication Carousels: Left Dual-Carousel (National) + Right Stacked (International & Participated) */}
+          {carouselData.length > 0 && (() => {
+            const nationalGroup =
+              carouselData.find((g) => /national/i.test(g.name) && !/international/i.test(g.name)) ||
+              carouselData[0];
+            const internationalGroup =
+              carouselData.find((g) => /international/i.test(g.name)) ||
+              carouselData.find((g) => g !== nationalGroup);
+            const participatedGroup =
+              carouselData.find((g) => /participat/i.test(g.name)) ||
+              carouselData.find((g) => g !== nationalGroup && g !== internationalGroup);
+            const rightGroups = [internationalGroup, participatedGroup].filter(Boolean);
+
+            return (
+              <div className="grid gap-6 lg:grid-cols-12 items-stretch">
+                {nationalGroup && (
+                  <div className="lg:col-span-6 flex flex-col">
+                    <PublicationCarouselCard group={nationalGroup} splitDual />
+                  </div>
+                )}
+                {rightGroups.length > 0 && (
+                  <div className="lg:col-span-6 flex flex-col gap-6 justify-between">
+                    {rightGroups.map((group) => (
+                      <div key={group.id} className="flex-1">
+                        <PublicationCarouselCard group={group} />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
+
+          {/* Global Controls */}
+          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-border bg-secondary/20">
+            <label className="relative w-full max-w-md">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="text"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Filter publications by title, author, journal or publisher..."
+                className="w-full rounded border border-input bg-background py-2 pl-9 pr-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/30 transition-all"
+              />
+            </label>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setSortDesc((s) => !s)}
+                className="inline-flex items-center gap-1.5 rounded border border-border bg-background px-3 py-2 text-xs font-semibold text-foreground hover:bg-accent transition-colors cursor-pointer select-none"
+              >
+                <ArrowUpDown className="h-3.5 w-3.5" />
+                Sort by Date ({sortDesc ? "Newest first" : "Oldest first"})
+              </button>
+            </div>
+          </div>
+
+          {/* Sections */}
+          <div className="space-y-12">
+            {subtypes
+              .filter((subtype) => selectedCategory === "all" || subtype === selectedCategory)
+              .map((subtype) => {
             const items = filteredPublications.filter((r) => (r.subtype || "Other") === subtype);
             const id = subtype.toLowerCase().replace(/[^a-z0-9]/g, "-");
             
@@ -477,17 +617,13 @@ function PublicationsPage() {
             if (subtype === "Book") label = "Books / Book Chapters";
             
             let icon = BookOpen;
-            let accentClass = "text-sky-600 dark:text-sky-400";
-            let borderClass = "border-sky-500/20";
+            const accentClass = "text-black dark:text-white";
+            const borderClass = "border-zinc-300 dark:border-zinc-700";
             
             if (subtype === "Conference") {
               icon = Presentation;
-              accentClass = "text-indigo-600 dark:text-indigo-400";
-              borderClass = "border-indigo-500/20";
             } else if (subtype === "Book") {
               icon = Book;
-              accentClass = "text-teal-600 dark:text-teal-400";
-              borderClass = "border-teal-500/20";
             }
 
             let headers = ["Year", "Title of the Paper", "Authors", "Journal/Publisher/Venue", "DOI"];
@@ -589,7 +725,7 @@ function PublicationsPage() {
                             }
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-0.5 text-sky-600 hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300 hover:underline"
+                            className="inline-flex items-center gap-1 rounded bg-black px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 transition-colors"
                           >
                             DOI Link <ExternalLink className="h-3 w-3 inline" />
                           </a>
@@ -603,6 +739,7 @@ function PublicationsPage() {
               />
             );
           })}
+          </div>
         </div>
       </div>
     </div>
