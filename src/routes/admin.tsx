@@ -1313,16 +1313,28 @@ function Admin() {
                       onChange={(val) => saveSettings({ ...settings, navCornerLogo: val })}
                       category="branding"
                     />
-                    <label className="block space-y-1">
-                      <span className="text-4xs font-bold text-text-muted uppercase">Navbar Left Corner Title</span>
-                      <input
-                        type="text"
-                        value={settings.navCornerTitle || ""}
-                        onChange={(e) => saveSettings({ ...settings, navCornerTitle: e.target.value })}
-                        placeholder="e.g., Aazhi Research Lab"
-                        className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-teal-500"
-                      />
-                    </label>
+                    <div className="space-y-3">
+                      <label className="block space-y-1">
+                        <span className="text-4xs font-bold text-text-muted uppercase">Navbar Left Corner Title</span>
+                        <input
+                          type="text"
+                          value={settings.navCornerTitle || ""}
+                          onChange={(e) => saveSettings({ ...settings, navCornerTitle: e.target.value })}
+                          placeholder="e.g., NITTTR"
+                          className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-teal-500"
+                        />
+                      </label>
+                      <label className="block space-y-1">
+                        <span className="text-4xs font-bold text-text-muted uppercase">Navbar Left Corner Sub-Text</span>
+                        <input
+                          type="text"
+                          value={settings.navCornerSubtitle || ""}
+                          onChange={(e) => saveSettings({ ...settings, navCornerSubtitle: e.target.value })}
+                          placeholder="e.g., Aazhi Research Lab"
+                          className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-teal-500"
+                        />
+                      </label>
+                    </div>
                   </div>
                 </div>
 

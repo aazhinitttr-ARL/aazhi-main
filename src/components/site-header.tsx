@@ -92,10 +92,19 @@ function MainNav() {
               className="h-7 w-7 rounded object-cover"
             />
           )}
-          {settings.navCornerTitle && (
-            <span className="text-xs font-bold tracking-wide text-foreground whitespace-nowrap">
-              {settings.navCornerTitle}
-            </span>
+          {(settings.navCornerTitle || settings.navCornerSubtitle) && (
+            <div className="flex flex-col leading-tight">
+              {settings.navCornerTitle && (
+                <span className="text-xs font-bold tracking-wide text-foreground whitespace-nowrap">
+                  {settings.navCornerTitle}
+                </span>
+              )}
+              {settings.navCornerSubtitle && (
+                <span className="text-[10px] font-medium text-muted-foreground whitespace-nowrap">
+                  {settings.navCornerSubtitle}
+                </span>
+              )}
+            </div>
           )}
         </Link>
       )}

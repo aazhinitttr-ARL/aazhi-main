@@ -44,6 +44,7 @@ export interface PeopleStatSetting {
 export interface SiteSettings {
   navCornerLogo?: string;
   navCornerTitle?: string;
+  navCornerSubtitle?: string;
   siteName: string;
   siteDescription: string;
   contactEmail: string;
