@@ -850,7 +850,7 @@ function Admin() {
     writeAuditLog("Logout Successful", "auth", currentUser?.auth_user_id || currentUser?.id || "unknown", `User logged out: ${currentUser?.email}`);
     clearAuthToken();
     toast.success("Successfully logged out.");
-    window.location.href = "/login";
+    window.location.href = "/";
   };
 
   useEffect(() => {
@@ -873,7 +873,7 @@ function Admin() {
         const { data: user, error } = await apiFetch<AuthUser>("/api/auth/me");
         if (error || !user) {
           clearAuthToken();
-          window.location.href = "/login";
+          window.location.href = "/";
           return;
         }
         if (user.status !== "active") {
@@ -884,7 +884,7 @@ function Admin() {
         setCurrentUser(user);
         await fetchUsersAndLogs(user.role);
       } catch {
-        window.location.href = "/login";
+        window.location.href = "/";
       } finally {
         setCheckingAuth(false);
       }
