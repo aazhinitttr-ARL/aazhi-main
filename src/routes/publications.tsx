@@ -516,35 +516,6 @@ function PublicationsPage() {
               />
             </label>
           </div>
-
-          {/* Topic Tags */}
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {[
-              "Field Trials",
-              "Robotics",
-              "Acoustics",
-              "Optical Comms",
-              "IEEE Papers",
-              "Deep Sea",
-              "Subsea Sensors",
-              "Marine Acoustics",
-            ].map((tag) => {
-              const active = q.toLowerCase() === tag.toLowerCase();
-              return (
-                <button
-                  key={tag}
-                  onClick={() => setQ(active ? "" : tag)}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors cursor-pointer ${
-                    active
-                      ? "bg-black text-white border-black dark:bg-white dark:text-black dark:border-white"
-                      : "border-zinc-200 dark:border-zinc-800 text-muted-foreground hover:border-zinc-400 dark:hover:border-zinc-600"
-                  }`}
-                >
-                  {tag}
-                </button>
-              );
-            })}
-          </div>
         </aside>
 
         {/* Right Main Content */}
