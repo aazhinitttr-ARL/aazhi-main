@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, useMemo } from "react";
-import { useSiteSettings, useDatasetRecords } from "@/lib/admin-store";
+import { useSiteSettings, useDatasetRecords, exportSiteBackup } from "@/lib/admin-store";
+import { exportWebsiteToWord } from "@/lib/export-helper";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { isValidLogo } from "@/lib/asset-validation";
 
@@ -32,6 +33,7 @@ import {
   Camera,
   HelpCircle,
   Lock,
+  Download,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -882,6 +884,12 @@ function HeroCanvas() {
       }
       c.fillStyle = rockColor;
       c.fill();
+
+      // Mirror at the top edge for all-corners border design
+      c.beginPath();
+      c.ellipse(x, 0, rx, ry, 0, 0, Math.PI);
+      c.closePath();
+      c.fill();
       c.restore();
     };
 
@@ -1239,11 +1247,13 @@ function Home() {
   }, [settings.homepageStats]);
 
   return (
-    <div className="bg-background text-foreground min-h-screen transition-colors duration-300">
+    <div
+      className="bg-white text-foreground min-h-screen transition-colors duration-300 font-semibold"
+    >
       {/* 1. HERO SECTION */}
       <section 
-        className="relative overflow-hidden border-b border-border bg-[#020712] text-white pt-20 md:pt-16 pb-24 md:pb-32 px-6"
-        style={heroBg ? { backgroundImage: `linear-gradient(to bottom, rgba(2, 7, 18, 0.75), rgba(10, 25, 47, 0.95)), url(${heroBg})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}}
+        className="relative overflow-hidden border-b border-border bg-[#F2F3F5] text-slate-900 pt-20 md:pt-16 pb-24 md:pb-32 px-6"
+        style={heroBg ? { backgroundImage: `linear-gradient(to bottom, rgba(242, 243, 245, 0.85), rgba(242, 243, 245, 0.95)), url(${heroBg})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}}
       >
 
         {heroVid && (
@@ -1283,37 +1293,37 @@ function Home() {
             />
           </div>
         )}
-        <div className="relative mx-auto max-w-6xl flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 z-10">
+        <div className="relative mx-auto max-w-[1200px] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 z-10">
           <div className="flex-1 text-center flex flex-col items-center">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl leading-tight drop-shadow-md mb-3">
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl leading-tight mb-3">
             {settings.heroName
               || (typeof settings.heroTitle === "object" ? settings.heroTitle.en : settings.heroTitle)
               || "Dr. S. Sakthivel Murugan"}
           </h1>
           {(settings.heroDesignation || settings.heroDepartment || settings.heroInstitution) && (
-            <div className="space-y-1.5 mb-2">
+            <div className="space-y-1.5 mb-2 text-black">
               {settings.heroDesignation && (
-                <p className="text-lg sm:text-xl md:text-2xl font-semibold text-white tracking-wide">
+                <p className="text-lg sm:text-xl md:text-2xl font-semibold text-black tracking-wide">
                   {settings.heroDesignation}
                 </p>
               )}
               {settings.heroDepartment && (
-                <p className="text-base sm:text-lg md:text-xl text-slate-100 tracking-wide">
+                <p className="text-base sm:text-lg md:text-xl text-black tracking-wide">
                   {settings.heroDepartment}
                 </p>
               )}
               {settings.heroInstitution && (
-                <p className="text-base sm:text-lg md:text-xl font-medium text-slate-100 tracking-wide">
+                <p className="text-base sm:text-lg md:text-xl font-medium text-black tracking-wide">
                   {settings.heroInstitution}
                 </p>
               )}
             </div>
           )}
-          <div className="mt-8 w-full max-w-3xl border-t border-sky-900/40 pt-6 text-center">
-            <p className="text-base md:text-lg text-slate-300 leading-relaxed font-normal whitespace-pre-line text-justify">
+          <div className="mt-8 w-full max-w-3xl border-t border-slate-200 pt-6 text-center text-black">
+            <p className="text-base md:text-lg text-black leading-relaxed font-semibold whitespace-pre-line text-justify">
               {settings.heroSubtitle || `Aazhi Research Laboratory, National Institute of Technical Teachers Training and Research (NITTTR), Chennai.\nA Pioneering Center for Ocean Engineering, Underwater Acoustics & Marine Technology`}
             </p>
-            <p className="mt-5 text-base md:text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto font-normal whitespace-pre-line text-justify">
+            <p className="mt-5 text-base md:text-lg text-black leading-relaxed max-w-3xl mx-auto font-semibold whitespace-pre-line text-justify">
               {typeof settings.heroDescription === "object" ? settings.heroDescription.en || "" : settings.heroDescription || "The Aazhi Research Laboratory (ARL) at NITTTR Chennai is dedicated to advancing underwater acoustics, ocean engineering, marine sensing technologies, and subsea exploration systems through research, innovation, technical training, and field validation."}
             </p>
 
@@ -1332,7 +1342,7 @@ function Home() {
                 {settings.heroPrimaryBtnText && (
                   <Link
                     to={settings.heroPrimaryBtnLink || "/research"}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-slate-950 font-bold text-xs uppercase px-5 py-3 transition duration-300 shadow-md cursor-pointer select-none"
+                    className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0B2545] hover:bg-[#0B2545]/90 text-white font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
                   >
                     {settings.heroPrimaryBtnText} <ArrowRight className="h-4 w-4" />
                   </Link>
@@ -1340,18 +1350,28 @@ function Home() {
                 {settings.heroSecondaryBtnText && (
                   <Link
                     to={settings.heroSecondaryBtnLink || "/contact"}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold text-xs uppercase px-5 py-3 transition duration-300 shadow-md cursor-pointer select-none"
+                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-slate-50 text-[#0F172A] font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
                   >
                     {settings.heroSecondaryBtnText}
                   </Link>
                 )}
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const data = exportSiteBackup();
+                    await exportWebsiteToWord(data, "Dr_S_Sakthivel_Murugan_CV");
+                  }}
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-slate-50 text-[#0F172A] font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
+                >
+                  <Download className="h-4 w-4" /> Download CV
+                </button>
               </div>
             )}
 
             <div className="mt-4 flex justify-center">
               <Link
                 to="/admin"
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg text-slate-300 hover:text-white font-semibold text-xs uppercase tracking-wide px-4 py-2 transition duration-300 cursor-pointer select-none"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg text-slate-600 hover:text-slate-900 font-semibold text-xs uppercase tracking-wide px-4 py-2 transition duration-300 cursor-pointer select-none"
               >
                 <Lock className="h-3.5 w-3.5" /> Admin Login
               </Link>
@@ -1439,15 +1459,131 @@ function Home() {
       </section>
       )}
 
+      {/* 2B. COMPREHENSIVE ACADEMIC BIODATA & DOSSIER */}
+      <section
+        className="bg-white py-14 px-6 border-b border-border"
+        id="biodata-dossier"
+       
+      >
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center mb-8">
+            <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-wider text-slate-900">
+              Dossier
+            </h2>
+            <div className="mx-auto mt-2 h-0.5 w-12 bg-amber-600/60 rounded-full" />
+          </div>
+
+          <div className="overflow-x-auto rounded-[2px] border border-[#E2E8F0] bg-[#FFFFFF]">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm bg-[#FFFFFF]">
+              <thead>
+                <tr className="bg-[#F8FAFC] text-[#0F172A] border-b border-[#E2E8F0]">
+                  <th className="py-4 px-6 font-bold w-48 sm:w-64 border-r border-[#E2E8F0]">Profile Section</th>
+                  <th className="py-4 px-6 font-bold">Detailed Information</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 text-black">
+                <tr className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Full Name</td>
+                  <td className="py-3.5 px-5">Dr. S. Sakthivel Murugan (Sakthivel Murugan Santhanam)</td>
+                </tr>
+                <tr className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Current Role &amp; Designation</td>
+                  <td className="py-3.5 px-5">
+                    Professor &amp; Dean (Academics), Department of Electronics and Communication Engineering (ECE){" "}
+                    <Link to="/" className="text-sky-700 hover:underline font-medium">[Official Home Page ↗]</Link>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Current Institution</td>
+                  <td className="py-3.5 px-5">
+                    National Institute of Technical Teachers Training and Research (NITTTR), Taramani, Chennai (Professor since September 2024){" "}
+                    <a href="https://www.nitttrc.ac.in" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[Official Website ↗]</a>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Career History &amp; Background</td>
+                  <td className="py-3.5 px-5">
+                    Over 25 years in teaching, research, and faculty development; previously at Dept. of ECE, SSN College of Engineering, Chennai (June 2001 – Sept 2024). B.E. in ECE (Madras University, 1999), M.E./M.Tech in ECE (Pondicherry University, 2001), Ph.D. in ECE (Anna University, 2015){" "}
+                    <Link to="/" className="text-sky-700 hover:underline font-medium">[Official Home Page ↗]</Link>{" "}
+                    <Link to="/people" className="text-sky-700 hover:underline font-medium">[UWARL-SSN Profile ↗]</Link>{" "}
+                    <a href="https://www.researchgate.net" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[ResearchGate Profile ↗]</a>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Laboratory &amp; Vision</td>
+                  <td className="py-3.5 px-5">
+                    Founder &amp; Principal Investigator, Aazhi Research Laboratory (ARL); focused on indigenous underwater acoustics, subsea systems, marine sensing, and sustainable Blue Economy development{" "}
+                    <a href="#vision-mission" className="text-sky-700 hover:underline font-medium">[ARL Laboratory ↗]</a>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Core Research Domains</td>
+                  <td className="py-3.5 px-5">
+                    Underwater Acoustics; Acoustic Signal Processing; Underwater Image Processing; Subsea Robotics, Multi-Carrier Telemetry (MIMO), Energy Harvesting &amp; AUV/ROV Control Systems{" "}
+                    <Link to="/research" className="text-sky-700 hover:underline font-medium">[Research Focus ↗]</Link>{" "}
+                    <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[Google Scholar ↗]</a>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Research &amp; Facilities</td>
+                  <td className="py-3.5 px-5">
+                    Indoor transparent test tanks, ROVITO-4 ROV, ORCA Remotely Operated Vehicle, SOFAR Trident drone, side-scan sonar, SV profilers, and hydrophone calibration testbed{" "}
+                    <Link to="/research" className="text-sky-700 hover:underline font-medium">[Facilities Page ↗]</Link>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Funded Projects &amp; Grants</td>
+                  <td className="py-3.5 px-5">
+                    Completed and ongoing research projects funded by MoES, DST-SSTP, TNSCST, NIOT, and SSN Trust (exceeding 200+ Lakhs total){" "}
+                    <Link to="/research" className="text-sky-700 hover:underline font-medium">[Projects &amp; Grants ↗]</Link>{" "}
+                    <a href="https://www.researchgate.net" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[ResearchGate Profile ↗]</a>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Publications &amp; Books</td>
+                  <td className="py-3.5 px-5">
+                    169 Publications: 62 Peer-Reviewed International Journal Articles, 97 Conference Papers, and 10 Book Chapters{" "}
+                    <Link to="/publications" className="text-sky-700 hover:underline font-medium">[Publications Catalog ↗]</Link>{" "}
+                    <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[Google Scholar ↗]</a>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Awards &amp; Memberships</td>
+                  <td className="py-3.5 px-5">
+                    Young Researcher Award (2015), Best Teacher Awards (2), Best Paper Awards (8); Member: LMISTE, LMOSI, M ASA (Acoustical Society of America){" "}
+                    <Link to="/awards" className="text-sky-700 hover:underline font-medium">[Awards &amp; Recognition ↗]</Link>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Quick Navigation Links</td>
+                  <td className="py-3.5 px-5 flex flex-wrap gap-x-3 gap-y-1">
+                    <Link to="/" className="text-sky-700 hover:underline font-medium">[Home ↗]</Link>
+                    <Link to="/research" className="text-sky-700 hover:underline font-medium">[Research &amp; Facilities ↗]</Link>
+                    <Link to="/publications" className="text-sky-700 hover:underline font-medium">[Publications ↗]</Link>
+                    <Link to="/technical-training" className="text-sky-700 hover:underline font-medium">[Technical Training ↗]</Link>
+                    <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[Google Scholar ↗]</a>
+                    <a href="https://www.researchgate.net" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[ResearchGate ↗]</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* 3 & 4. RESEARCH FOCUS AREAS (LEFT 2x2) & VISION / MISSION (RIGHT STACKED) */}
-      <section className="relative mx-auto max-w-6xl px-6 py-16" id="research-focus">
+      <section
+        className="relative mx-auto max-w-6xl px-6 py-16"
+        id="research-focus"
+       
+      >
         <div className="grid gap-10 lg:grid-cols-2 items-stretch">
           {/* RESEARCH FOCUS AREAS (2x2) - RIGHT ON DESKTOP */}
           <div className="lg:order-2 lg:border-l lg:border-border lg:pl-10 flex flex-col">
             <div className="flex flex-wrap items-center justify-between border-b border-border pb-4 mb-6">
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-3xs font-bold uppercase tracking-wider bg-sky-500/10 text-sky-500 border border-sky-500/20">
+                  <span className="inline-flex items-center text-xl font-black uppercase tracking-wider text-[#0A192F]">
                     Core Domains
                   </span>
                 </div>
@@ -1468,7 +1604,7 @@ function Home() {
               {sortedFocus.map((area) => (
                 <div
                   key={area.id}
-                  className="holographic-card rounded-xl border border-border bg-card p-3.5 flex flex-col justify-between hover:border-sky-500/40 hover:shadow-md transition-all duration-300"
+                  className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-4 flex flex-col justify-between hover:border-[#0284C7] transition-colors"
                 >
                   <div>
                     <div className="rounded-lg bg-sky-500/10 p-2 w-fit text-sky-500 mb-2 dark:bg-sky-500/20">
@@ -1477,7 +1613,7 @@ function Home() {
                     <h3 className="text-xs font-bold text-foreground mb-1">
                       {area.title}
                     </h3>
-                    <p className="text-3xs text-text-secondary leading-snug line-clamp-3">
+                    <p className="text-3xs text-black leading-snug line-clamp-3">
                       {area.description}
                     </p>
                   </div>
@@ -1509,25 +1645,25 @@ function Home() {
 
             <div className="flex flex-col gap-6">
               {/* Vision Card */}
-              <div className="rounded-2xl border border-border bg-card p-6 relative overflow-hidden shadow-sm flex flex-col justify-center">
+              <div className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6 flex flex-col justify-center">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-accent/5 rounded-full blur-xl pointer-events-none"></div>
                 <h3 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-accent"></span>
                   <span>Vision</span>
                 </h3>
-                <p className="text-xs md:text-sm text-text-secondary leading-relaxed italic border-l-2 border-accent pl-4">
+                <p className="text-xs md:text-sm text-black leading-relaxed border-l-2 border-accent pl-4">
                   &ldquo;{settings.visionText || "To be recognized globally as an institutional center of excellence in ocean technologies and underwater acoustics. We pioneer sustainable engineering models, foster interdisciplinary marine studies, and empower technical educators."}&rdquo;
                 </p>
               </div>
 
               {/* Mission Card */}
-              <div className="rounded-2xl border border-border bg-card p-6 relative overflow-hidden shadow-sm flex flex-col justify-center">
+              <div className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-6 flex flex-col justify-center">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-accent-secondary/5 rounded-full blur-xl pointer-events-none"></div>
                 <h3 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-accent-secondary"></span>
                   <span>Mission</span>
                 </h3>
-                <p className="text-xs md:text-sm text-text-secondary leading-relaxed border-l-2 border-accent-secondary pl-4 whitespace-pre-line">
+                <p className="text-xs md:text-sm text-black leading-relaxed border-l-2 border-accent-secondary pl-4 whitespace-pre-line">
                   {settings.missionText || `Publish high-impact research in digital signal processing, coral diagnostics, and subsea automation.\n\nDeliver specialized technical courses for educators, scholars, and international delegations.\n\nPrototype subsea platforms (ORCA ROV), sensor arrays, and seawater green energy converters.`}
                 </p>
               </div>
@@ -1537,11 +1673,11 @@ function Home() {
       </section>
 
       {/* 5. LABORATORY HIGHLIGHTS SECTION */}
-      <section className="bg-linear-to-b from-transparent via-cyan-500/5 to-transparent dark:via-cyan-500/2 border-y border-border py-16" id="highlights">
+      <section className="bg-white border-y border-border py-16" id="highlights">
         <div className="mx-auto max-w-6xl px-6">
           <div className="border-b border-border pb-4 mb-8">
             <div className="flex items-center gap-2 mb-1.5">
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-3xs font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-500 border border-cyan-500/20">
+              <span className="inline-flex items-center text-xl font-black uppercase tracking-wider text-[#0A192F]">
                 Scientific Metrics
               </span>
             </div>
@@ -1558,10 +1694,7 @@ function Home() {
                 className="p-2 text-center flex flex-col items-center justify-center"
               >
                 <div className="flex flex-col items-center">
-                  <div className="rounded-full bg-cyan-500/10 p-2.5 text-cyan-500 w-fit mx-auto mb-2.5 dark:bg-cyan-500/20">
-                    <LucideIcon name={stat.icon || "FileText"} className="h-5 w-5" />
-                  </div>
-                  <div className="font-extrabold text-4xl md:text-5xl text-cyan-500 mb-1.5">
+                  <div className="font-bold text-4xl md:text-5xl text-[#0B2545] mb-2 tabular-nums">
                     <AnimatedCounter value={stat.value || "0"} />
                   </div>
                   <div className="text-sm md:text-base font-bold text-foreground uppercase tracking-wider">

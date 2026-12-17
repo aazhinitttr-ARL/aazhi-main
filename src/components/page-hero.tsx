@@ -162,7 +162,7 @@ export function PageHero({
 
       {/* Media Col */}
       <div className={`w-full md:w-1/2 shrink-0 relative z-10 ${isLeft ? "md:order-1" : "md:order-2"}`}>
-        <div className="relative rounded-2xl overflow-hidden border border-border/40 shadow-2xl aspect-video bg-black/40 flex items-center justify-center">
+        <div className="relative rounded-md overflow-hidden border border-[#E2E8F0] aspect-video bg-black/40 flex items-center justify-center">
           {isVideo ? (
             <video
               src={resolvedMedia}

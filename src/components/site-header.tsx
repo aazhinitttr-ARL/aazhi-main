@@ -11,15 +11,15 @@ type NavItem = {
 
 const NAV_ROW_1: NavItem[] = [
   { label: "Home", to: "/" },
-  { label: "Research & Facilities", to: "/research" },
+  { label: "Research", to: "/research" },
   { label: "Publications", to: "/publications" },
-  { label: "Awards & Recognitions", to: "/awards" },
-  { label: "Technical Training", to: "/technical-training" },
+  { label: "Awards", to: "/awards" },
+  { label: "Training", to: "/technical-training" },
 ];
 
 const NAV_ROW_2: NavItem[] = [
-  { label: "Academic Activities", to: "/academic-activities" },
-  { label: "Collaborations & Consultancy", to: "/collaborations-consultancy" },
+  { label: "Academics", to: "/academic-activities" },
+  { label: "Collaborations", to: "/collaborations-consultancy" },
   { label: "People", to: "/people" },
   { label: "Gallery", to: "/gallery" },
   { label: "Contact", to: "/contact" },
@@ -28,9 +28,9 @@ const NAV_ROW_2: NavItem[] = [
 const ALL_NAV: NavItem[] = [...NAV_ROW_1, ...NAV_ROW_2];
 
 const NAV_LINK_CLASS =
-  "shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-gray-800 transition-colors hover:bg-black/10 hover:text-gray-900";
+  "shrink-0 whitespace-nowrap border-b-2 border-transparent px-3 py-4 text-xs font-semibold uppercase tracking-wide text-[#0F172A] transition-colors hover:text-[#0284C7]";
 const NAV_LINK_ACTIVE_CLASS =
-  "shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-primary-foreground bg-amber-500/80";
+  "shrink-0 whitespace-nowrap border-b-2 border-[#0284C7] px-3 py-4 text-xs font-semibold uppercase tracking-wide text-[#0284C7]";
 // Single-line navigation that scrolls horizontally when the links overflow the
 // available width (on both mobile and desktop). Clickable left/right arrows
 // appear whenever there is more to scroll in that direction; the native
@@ -79,26 +79,6 @@ function MainNav() {
 
   return (
     <div className="relative flex min-w-0 flex-1 items-center">
-      {/* Left scroll arrow */}
-      {canLeft && (
-        <button
-          type="button"
-          aria-label="Scroll navigation left"
-          onClick={() => scrollByAmount(-1)}
-          className={`${arrowClass} left-0`}
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-      )}
-
-      {/* Edge fades */}
-      <div
-        className={`pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-primary to-transparent transition-opacity duration-200 ${canLeft ? "opacity-100" : "opacity-0"}`}
-      />
-      <div
-        className={`pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-primary to-transparent transition-opacity duration-200 ${canRight ? "opacity-100" : "opacity-0"}`}
-      />
-
       {/* Scrollable link row */}
       <div
         ref={scrollRef}
@@ -118,30 +98,15 @@ function MainNav() {
           </Link>
         ))}
       </div>
-
-      {/* Right scroll arrow */}
-      {canRight && (
-        <button
-          type="button"
-          aria-label="Scroll navigation right"
-          onClick={() => scrollByAmount(1)}
-          className={`${arrowClass} right-0`}
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
-      )}
     </div>
   );
 }
 
 export function SiteHeader() {
   return (
-   <header className="sticky top-0 z-40 border-b border-gray-400 bg-[#B7C9C0] text-gray-800 shadow-md transition-colors duration-300">
-      {/* Animated Ocean Current line at the bottom of the sticky header */}
-      <div className="nav-current-line" />
-      <div className="mx-auto flex min-h-[72px] max-w-6xl items-center px-4 py-3 md:px-6">
-        {/* Single-line horizontally-scrollable navigation starts at the left */}
-        <nav className="flex min-w-0 flex-1">
+    <header className="sticky top-0 z-[1000] border-b border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]">
+      <div className="mx-auto flex max-w-[1200px] items-center px-6">
+        <nav aria-label="Main navigation" className="flex min-w-0 flex-1">
           <MainNav />
         </nav>
       </div>

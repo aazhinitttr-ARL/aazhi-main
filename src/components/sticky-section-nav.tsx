@@ -162,7 +162,7 @@ export function StickySectionNav({
   return (
     <div
       ref={navRef}
-      className="sticky top-[72px] z-30 w-full border-b border-border bg-background/85 backdrop-blur-md py-3 shadow-sm transition-all duration-300 relative"
+      className="sticky top-[72px] z-30 w-full border-b border-[#E2E8F0] bg-[#FFFFFF] py-3 relative"
     >
       {/* Absolute scroll fade indicators */}
       <div className="absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-background to-transparent pointer-events-none z-10" />
