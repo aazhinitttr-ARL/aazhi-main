@@ -1293,9 +1293,15 @@ function Home() {
             />
           </div>
         )}
+<<<<<<< Updated upstream
         <div className="relative mx-auto max-w-[1200px] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 z-10">
           <div className="flex-1 text-center flex flex-col items-center">
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl leading-tight mb-3">
+=======
+        <div className="relative mx-auto max-w-4xl flex flex-col items-center justify-center gap-8 z-10">
+          <div className="max-w-2xl text-center flex flex-col items-center">
+          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl leading-tight drop-shadow-md mb-3">
+>>>>>>> Stashed changes
             {settings.heroName
               || (typeof settings.heroTitle === "object" ? settings.heroTitle.en : settings.heroTitle)
               || "Dr. S. Sakthivel Murugan"}
