@@ -1368,15 +1368,7 @@ function Home() {
               </div>
             )}
 
-            <div className="mt-4 flex justify-center">
-              <Link
-                to="/admin"
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg text-slate-600 hover:text-slate-900 font-semibold text-xs uppercase tracking-wide px-4 py-2 transition duration-300 cursor-pointer select-none"
-              >
-                <Lock className="h-3.5 w-3.5" /> Admin Login
-              </Link>
             </div>
-          </div>
           </div>
           {settings.heroPhoto && (
             <div className="shrink-0">

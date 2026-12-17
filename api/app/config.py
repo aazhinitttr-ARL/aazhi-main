@@ -7,7 +7,7 @@ ENV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".env"
 
 
 class Settings(BaseSettings):
-    database_url: str = "postgresql+psycopg2://postgres:postgres@localhost:5432/postgres"
+    database_url: str = "sqlite:///./local.db"
     secret_key: str = "change-me-to-a-random-secret-key"
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 1440

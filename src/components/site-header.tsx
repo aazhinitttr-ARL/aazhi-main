@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useSiteSettings } from "@/lib/admin-store";
 import { hasContent } from "@/lib/utils";
 
@@ -105,10 +105,16 @@ function MainNav() {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-[1000] border-b border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]">
-      <div className="mx-auto flex max-w-[1200px] items-center px-6">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-6">
         <nav aria-label="Main navigation" className="flex min-w-0 flex-1">
           <MainNav />
         </nav>
+        <Link
+          to="/admin"
+          className="shrink-0 inline-flex items-center gap-1.5 rounded-md bg-[#0B2545] hover:bg-[#0B2545]/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white transition-colors whitespace-nowrap"
+        >
+          <Lock className="h-3.5 w-3.5" /> Admin Login
+        </Link>
       </div>
     </header>
   );
@@ -252,7 +258,9 @@ export function SiteFooter() {
           </div>
 
           {/* Card 2: Contact Info */}
-          {(hasContent(settings.footerContactEmail) || hasContent(settings.footerContactPhone) || hasContent(settings.footerContactAddress)) && (
+          {(hasContent(settings.footerContactEmail) ||
+            hasContent(settings.footerContactPhone) ||
+            hasContent(settings.footerContactAddress)) && (
             <div>
               <div className="font-bold text-white text-base tracking-wide">
                 {settings.footerContactTitle || "Contact Information"}
@@ -277,7 +285,9 @@ export function SiteFooter() {
                 )}
                 {hasContent(settings.footerContactAddress) && (
                   <span className="block">
-                    <span className="font-semibold text-slate-300">Address:</span>{" "}
+                    <span className="font-semibold text-slate-300">
+                      Address:
+                    </span>{" "}
                     {settings.footerContactAddress}
                   </span>
                 )}
@@ -294,7 +304,10 @@ export function SiteFooter() {
               <ul className="mt-2.5 space-y-1.5 font-sans">
                 {(settings.footerLinks || []).map((link, lIdx) => (
                   <li key={lIdx}>
-                    <Link to={link.url} className="text-sky-400 hover:text-sky-300 hover:underline">
+                    <Link
+                      to={link.url}
+                      className="text-sky-400 hover:text-sky-300 hover:underline"
+                    >
                       {link.label}
                     </Link>
                   </li>
@@ -330,7 +343,8 @@ export function SiteFooter() {
         {/* Card 5: Footer Bottom copyright & links */}
         <div className="mt-10 border-t border-slate-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 font-sans">
           <div>
-            {settings.footerCopyright || `© ${new Date().getFullYear()} Aazhi Research Laboratory, NITTTR Chennai. All rights reserved.`}
+            {settings.footerCopyright ||
+              `© ${new Date().getFullYear()} Aazhi Research Laboratory, NITTTR Chennai. All rights reserved.`}
           </div>
           <div className="mt-2 sm:mt-0 flex gap-4">
             <Link to="/" className="hover:text-slate-400 transition-colors">
