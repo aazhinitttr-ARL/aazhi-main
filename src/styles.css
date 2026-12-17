@@ -500,26 +500,26 @@
   line-height: 1.25rem;
 }
 
-/* 3. Sticky Table Header Cell (Deep Navy / Marine Teal) */
+/* 3. Sticky Table Header Cell (Monochrome Black & White) */
 .orl-table th {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: #0a192f !important; /* Deep Navy Header background */
+  background-color: #09090b !important; /* zinc-950 */
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; /* font-mono */
-  font-size: 0.625rem; /* text-[10px] */
+  font-size: 0.6875rem; /* 11px */
   font-weight: 700; /* font-bold */
   text-transform: uppercase;
   letter-spacing: 0.05em; /* tracking-wider */
-  color: #f8fafc !important; /* Pearl White text */
-  border-bottom: 1px solid var(--color-border);
+  color: #ffffff !important;
+  border-bottom: 1px solid #27272a;
   padding: 0.75rem 1rem; /* px-4 py-3 */
   white-space: nowrap;
 }
 
 .dark .orl-table th {
-  background-color: #020712 !important; /* Dark mode deep navy background */
-  color: #f8fafc !important;
+  background-color: #18181b !important; /* zinc-900 */
+  color: #ffffff !important;
 }
 /* Board of Studies & Research Meetings — centered, larger headers */
 #bos .orl-table th,
@@ -537,33 +537,33 @@
 .orl-table tbody tr:last-child {
   border-bottom: none;
 }
-/* --- Standardized University Table Style --- */
+/* --- Standardized Monochrome Table Style --- */
 /* Light Mode Row Alternating Colors */
 .orl-table tbody tr:nth-child(odd) {
   background-color: #ffffff !important;
   color: inherit !important;
 }
 .orl-table tbody tr:nth-child(even) {
-  background-color: #f5f8fc !important;
+  background-color: #fafafa !important;
   color: inherit !important;
 }
 
 /* Dark Mode Row Alternating Colors */
 .dark .orl-table tbody tr:nth-child(odd) {
-  background-color: #060d1e !important;
+  background-color: #09090b !important;
   color: inherit !important;
 }
 .dark .orl-table tbody tr:nth-child(even) {
-  background-color: #0b132b !important;
+  background-color: #18181b !important;
   color: inherit !important;
 }
 
 /* Row Hover Highlight */
 .orl-table tbody tr:hover {
-  background-color: #e6f0fa !important;
+  background-color: #f4f4f5 !important;
 }
 .dark .orl-table tbody tr:hover {
-  background-color: #0e2a5c !important;
+  background-color: #27272a !important;
 }
 
 

@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from "react";
+import { Layers, X } from "lucide-react";
 
 export interface StickySectionNavItem {
   label: string;
@@ -66,9 +67,18 @@ export function StickySectionNav({
   onItemClick,
 }: StickySectionNavProps) {
   const [activeId, setActiveId] = useState<string>("");
+  const [isOpen, setIsOpen] = useState<boolean>(false);
   const navRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isOverflowing, setIsOverflowing] = useState(false);
+
+  useEffect(() => {
+    const handleWindowScroll = () => {
+      setIsOpen(false);
+    };
+    window.addEventListener("scroll", handleWindowScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleWindowScroll);
+  }, []);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -160,42 +170,98 @@ export function StickySectionNav({
   }, [activeId]);
 
   return (
-    <div
-      ref={navRef}
-      className="sticky top-[72px] z-30 w-full border-b border-[#E2E8F0] bg-[#FFFFFF] py-3 relative"
-    >
-      {/* Absolute scroll fade indicators */}
-      <div className="absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-background to-transparent pointer-events-none z-10" />
-      <div className="absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-background to-transparent pointer-events-none z-10" />
-
+    <>
+      {/* Desktop Quick Ball + Expandable Sections Menu */}
       <div
-        ref={containerRef}
-        className={`mx-auto max-w-6xl w-full px-6 overflow-x-auto flex-nowrap scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex ${
-          isOverflowing ? "justify-start" : "justify-center"
-        }`}
+        ref={navRef}
+        className="hidden xl:block fixed left-5 top-[22rem] z-40"
       >
-        <div className="flex items-center gap-3 py-1 shrink-0">
-          {items.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeId === item.id;
-            const themeClasses = getThemeClasses(item.theme, isActive);
-            return (
-              <button
-                key={item.id}
-                data-nav-id={item.id}
-                onClick={() => handleScroll(item.id)}
-                className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md border transition duration-300 cursor-pointer select-none ${themeClasses}`}
-              >
-                {Icon && <Icon className="h-3.5 w-3.5" />}
-                {item.label}
-                {item.count !== undefined && (
-                  <span className="text-[10px] opacity-75 font-mono">({item.count})</span>
-                )}
-              </button>
-            );
-          })}
+        <button
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-label={isOpen ? "Close sections menu" : "Open sections menu"}
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-black text-white dark:bg-white dark:text-black shadow-lg border border-zinc-200 dark:border-zinc-800 hover:scale-105 transition-transform cursor-pointer select-none"
+        >
+          {isOpen ? <X className="h-5 w-5" /> : <Layers className="h-5 w-5" />}
+        </button>
+
+        {isOpen && (
+          <aside className="mt-3 w-64 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 shadow-xl space-y-1.5 max-h-[calc(100vh-11rem)] overflow-y-auto">
+            <div className="px-2 pb-2 mb-1 border-b border-zinc-200 dark:border-zinc-800">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-foreground">
+                Sections
+              </span>
+            </div>
+            {items.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  data-nav-id={item.id}
+                  onClick={() => {
+                    handleScroll(item.id);
+                    setIsOpen(false);
+                  }}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer select-none ${
+                    isActive
+                      ? "bg-black text-white dark:bg-white dark:text-black"
+                      : "text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-900"
+                  }`}
+                >
+                  <span className="flex items-center gap-2 truncate">
+                    {Icon && <Icon className="h-3.5 w-3.5 shrink-0 opacity-80" />}
+                    <span className="truncate">{item.label}</span>
+                  </span>
+                  {item.count !== undefined && (
+                    <span
+                      className={`font-mono text-[11px] px-2 py-0.5 rounded-full shrink-0 ${
+                        isActive
+                          ? "bg-white/20 text-white dark:bg-black/20 dark:text-black"
+                          : "bg-zinc-200/80 dark:bg-zinc-800 text-foreground"
+                      }`}
+                    >
+                      {item.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </aside>
+        )}
+      </div>
+
+      {/* Mobile / Tablet Compact Monochrome Bar */}
+      <div className="xl:hidden sticky top-[72px] z-30 w-full border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 py-2.5">
+        <div
+          ref={containerRef}
+          className="mx-auto max-w-6xl w-full px-4 overflow-x-auto flex-nowrap scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex justify-start"
+        >
+          <div className="flex items-center gap-2 shrink-0">
+            {items.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  data-nav-id={item.id}
+                  onClick={() => handleScroll(item.id)}
+                  className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer select-none ${
+                    isActive
+                      ? "bg-black text-white dark:bg-white dark:text-black"
+                      : "bg-zinc-100 dark:bg-zinc-900 text-foreground hover:bg-zinc-200 dark:hover:bg-zinc-800"
+                  }`}
+                >
+                  {Icon && <Icon className="h-3.5 w-3.5" />}
+                  {item.label}
+                  {item.count !== undefined && (
+                    <span className="text-[10px] opacity-75 font-mono">({item.count})</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

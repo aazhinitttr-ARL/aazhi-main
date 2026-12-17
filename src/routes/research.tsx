@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { getDatasetRecords, DATA_SEEDS, useDatasetRecords, useSiteSettings } from "@/lib/admin-store";
 import { StickySectionNav } from "@/components/sticky-section-nav";
+import { FieldActivitiesConsole } from "@/components/field-activities-console";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { PageHero } from "@/components/page-hero";
 import { isValidImage, hasContent } from "@/lib/utils";
@@ -836,6 +837,7 @@ function ResearchPage() {
   const [projectSearch, setProjectSearch] = useState("");
   const [projectAgency, setProjectAgency] = useState("All");
   const [projectStatus, setProjectStatus] = useState("All");
+  const [showAllFunded, setShowAllFunded] = useState(false);
 
   const [facilitiesSearch, setFacilitiesSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("underwater-platforms");
@@ -1064,81 +1066,17 @@ function ResearchPage() {
         </section>
       )}
 
-      {/* About the Laboratory + Key Laboratory Facts */}
-      <section className="mx-auto max-w-5xl px-6 mt-12">
-        <div className="grid gap-12 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="h-0.5 w-8 bg-accent"></span>
-              <span className="text-xs font-bold uppercase tracking-widest text-accent">
-                About the Laboratory
-              </span>
-            </div>
-            <h2 className="text-3xl font-bold text-foreground tracking-tight mb-5">
-              {settings.aboutLabTitle || "Advancing Deep-Ocean Exploration"}
-            </h2>
-            <div className="space-y-4 text-sm md:text-base text-text-secondary leading-relaxed">
-              <p className="whitespace-pre-line">
-                {settings.aboutLabDesc || "The Aazhi Research Laboratory (ARL) is a multidisciplinary research facility focused on underwater acoustics, ocean observation, subsea systems, marine instrumentation, and technical education."}
-              </p>
-              {!settings.aboutLabDesc && (
-                <ul className="space-y-2.5 text-xs md:text-sm text-text-secondary pl-1 mt-4">
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-accent text-sm mt-0.5">•</span>
-                    <span>Supports capacity building, educators' training, and defense consultancies.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-accent text-sm mt-0.5">•</span>
-                    <span>Fosters post-graduate academic research and mechanical deployment trials.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-accent text-sm mt-0.5">•</span>
-                    <span>Established in 2015 and currently operating in the ECE Department at NITTTR Chennai.</span>
-                  </li>
-                </ul>
-              )}
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 flex">
-            <div className="w-full rounded-2xl border border-border bg-card p-6 relative overflow-hidden shadow-sm flex flex-col justify-between">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-2xl pointer-events-none"></div>
-              <div>
-                <div className="flex items-center gap-3 border-b border-border pb-3 mb-4">
-                  <Info className="h-5 w-5 text-accent" />
-                  <h3 className="text-sm font-bold text-foreground tracking-wide">
-                    Key Laboratory Facts
-                  </h3>
-                </div>
-                <div className="mb-3 flex items-start gap-2.5 rounded-lg border-l-2 border-sky-500 bg-sky-500/5 px-3 py-2.5">
-                  <Waves className="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
-                  <p className="text-xs font-normal leading-relaxed text-sky-900 dark:text-sky-200">
-                    Towards achieving excellence in Sustainable Development Goals (SDG), particularly Life Below Water.
-                  </p>
-                </div>
-                <div className="mb-4 border-b border-border"></div>
-                <div className="space-y-3">
-                  {sortedFacts.map((fact: any, fIdx: number) => (
-                    <div key={fact.id || fIdx} className={`flex justify-between items-start ${fIdx < sortedFacts.length - 1 ? 'border-b border-border/40 pb-2' : ''} text-xs`}>
-                      <span className="text-text-muted font-semibold">{fact.title}</span>
-                      <span className="font-bold text-foreground text-right ml-2">{fact.value}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <div className="mx-auto max-w-5xl px-6 mt-12 space-y-16">
 
 
         {/* 3. Research Projects */}
         <section id="projects" className="space-y-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border/40 pb-4">
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight text-foreground mt-0.5 font-sans">Research Projects</h2>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2">
+            <div className="flex items-center gap-2.5">
+              <h2 className="text-2xl font-bold tracking-tight text-foreground font-sans">Research Projects</h2>
+              <span className="inline-flex items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 text-xs font-semibold text-zinc-600 dark:text-zinc-300">
+                {filteredProjects.filter(p => p.type === "external" || p.type === "internal").length}
+              </span>
             </div>
 
             {/* Simple Filters */}
@@ -1178,65 +1116,77 @@ function ResearchPage() {
 
           <div className="space-y-4">
             {/* Subsection: Funded Projects (External + Internal combined) */}
-            <div id="external-projects-header" className="rounded-xl border border-border bg-card/40 overflow-hidden">
-              <button
-                onClick={() => toggleProjectSection("external")}
-                className="w-full flex items-center justify-between p-4 bg-secondary/15 hover:bg-secondary/30 transition text-left cursor-pointer select-none border-b border-border/40"
-              >
-                <div className="flex items-center gap-2">
-                  <FlaskConical className="h-4 w-4 text-cyan-500" />
-                  <span className="text-sm font-bold text-foreground uppercase tracking-wider">Funded Projects</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-5xs font-mono font-bold bg-cyan-500/10 text-cyan-500 px-2 py-0.5 rounded border border-cyan-500/25">
-                    {filteredProjects.filter(p => p.type === "external" || p.type === "internal").length} Listed
-                  </span>
-                  {expandedProjects.external ? <ChevronUp className="h-4 w-4 text-text-muted" /> : <ChevronDown className="h-4 w-4 text-text-muted" />}
-                </div>
-              </button>
-              {expandedProjects.external && (
-                <div className="p-4 grid gap-4 md:grid-cols-2">
-                  {filteredProjects.filter(p => p.type === "external" || p.type === "internal").map((proj) => (
-                    <div
-                      key={proj.id}
-                      onClick={() => openDetail(proj, "project")}
-                      className="p-5 rounded-2xl border border-border bg-card hover:border-cyan-500/35 shadow-xs hover:shadow-md hover:translate-y-[-4px] hover:scale-[1.015] transition-all duration-300 flex flex-col justify-between cursor-pointer group"
-                    >
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-5xs font-mono font-bold uppercase text-text-secondary bg-secondary px-2 py-0.5 rounded border border-border/25">
-                            {proj.fundingAgency ? (proj.fundingAgency.split("(")[0].trim() || proj.fundingAgency) : "SSN Funding"}
-                          </span>
-                          {proj.status && (
-                            <span className={`text-5xs font-bold uppercase tracking-wide border px-2 py-0.5 rounded-sm ${
-                              proj.status === "Ongoing" ? "bg-amber-500/10 text-amber-500 border-amber-500/20" : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
-                            }`}>
-                              {proj.status}
-                            </span>
-                          )}
+            {(() => {
+              const fundedList = filteredProjects.filter(p => p.type === "external" || p.type === "internal");
+              const visibleFunded = showAllFunded ? fundedList : fundedList.slice(0, 5);
+              return (
+                <div id="external-projects-header" className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden shadow-xs">
+                  <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                    {visibleFunded.map((proj) => {
+                      const isOngoing = proj.status === "Ongoing";
+                      return (
+                        <div
+                          key={proj.id}
+                          onClick={() => openDetail(proj, "project")}
+                          className={`p-5 hover:bg-zinc-50 dark:hover:bg-zinc-900/60 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                            isOngoing ? "border-l-2 border-l-teal-700 dark:border-l-teal-400" : ""
+                          }`}
+                        >
+                          <div className="space-y-1 min-w-0 flex-1">
+                            <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                              {proj.fundingAgency ? (proj.fundingAgency.split("(")[0].trim() || proj.fundingAgency) : "SSNCE INTERNAL FUNDING"}
+                            </p>
+                            {proj.title && (
+                              <h4 className="font-bold text-zinc-900 dark:text-zinc-100 text-sm leading-snug">
+                                {proj.title}
+                              </h4>
+                            )}
+                            {(proj.description || proj.objectives) && (
+                              <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1">
+                                {proj.description || proj.objectives}
+                              </p>
+                            )}
+                          </div>
+                          <div className="sm:text-right shrink-0 space-y-0.5">
+                            {proj.amount && (
+                              <div className="text-sm font-bold text-zinc-900 dark:text-zinc-100 tabular-nums">
+                                {proj.amount}
+                              </div>
+                            )}
+                            {proj.duration && (
+                              <div className="text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
+                                {proj.duration}
+                              </div>
+                            )}
+                            {proj.status && (
+                              <div className={`text-xs font-medium inline-flex items-center gap-1.5 sm:justify-end ${
+                                isOngoing ? "text-amber-600 dark:text-amber-400" : "text-zinc-500 dark:text-zinc-400"
+                              }`}>
+                                <span className={`h-1.5 w-1.5 rounded-full ${isOngoing ? "bg-amber-500" : "bg-zinc-400"}`} />
+                                {proj.status}
+                              </div>
+                            )}
+                          </div>
                         </div>
-                        {proj.title && (
-                          <h4 className="font-bold text-foreground text-xs leading-snug group-hover:text-cyan-500 transition-colors">
-                            {proj.title}
-                          </h4>
-                        )}
+                      );
+                    })}
+                    {fundedList.length === 0 && (
+                      <div className="text-center text-zinc-500 dark:text-zinc-400 text-xs py-8">
+                        {PROJECTS_DATABASE.filter(p => p.type === "external" || p.type === "internal").length === 0 ? "No records available." : "No funded projects match the active filters."}
                       </div>
-                      {(proj.amount || proj.duration) && (
-                        <div className="mt-4 border-t border-border/20 pt-3 flex items-center justify-between text-5xs font-mono text-text-muted">
-                          {proj.amount ? <span>Grant: <strong className="text-foreground">{proj.amount}</strong></span> : <span />}
-                          {proj.duration ? <span>Period: <strong className="text-foreground">{proj.duration}</strong></span> : <span />}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                  {filteredProjects.filter(p => p.type === "external" || p.type === "internal").length === 0 && (
-                    <div className="col-span-2 text-center text-text-muted text-xs py-6">
-                      {PROJECTS_DATABASE.filter(p => p.type === "external" || p.type === "internal").length === 0 ? "No records available." : "No funded projects match the active filters."}
-                    </div>
+                    )}
+                  </div>
+                  {fundedList.length > 5 && (
+                    <button
+                      onClick={() => setShowAllFunded((prev) => !prev)}
+                      className="w-full py-3 border-t border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
+                    >
+                      {showAllFunded ? "Show less ↑" : `Show ${fundedList.length - 5} more projects ↓`}
+                    </button>
                   )}
                 </div>
-              )}
-            </div>
+              );
+            })()}
 
             {/* Subsection: PhD Research */}
             <div id="phd-projects-header" className="rounded-xl border border-border bg-card/40 overflow-hidden">
@@ -1567,115 +1517,30 @@ function ResearchPage() {
         </section>
 
         {/* 6. Data Collection & Field Activities */}
-        <section id="field-activities" className="space-y-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border/40 pb-4">
-            <div>
-              <span className="text-5xs font-mono font-bold uppercase tracking-wider text-cyan-500">Ocean Validation</span>
-              <h2 className="text-2xl font-bold tracking-tight text-foreground mt-0.5 font-sans">Data Collection & Field Activities</h2>
-            </div>
-
-            {/* Dropdown Filters */}
-            <div className="flex gap-2">
-              <div className="relative">
-                <Search className="absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-text-muted" />
-                <input
-                  type="text"
-                  placeholder="Search location/gear..."
-                  value={activitiesSearch}
-                  onChange={(e) => setActivitiesSearch(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-border bg-card/50 outline-none w-44 transition focus:border-cyan-500/50"
-                />
-              </div>
-              <select
-                value={activitiesYear}
-                onChange={(e) => setActivitiesYear(e.target.value)}
-                className="text-xs bg-card/50 border border-border rounded-lg px-2.5 py-1.5 outline-none focus:border-cyan-500/50 cursor-pointer"
-              >
-                <option value="All">All Years</option>
-                {years.filter(y => y !== "All").map(y => (
-                  <option key={y} value={y}>{y}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {/* Timeline Vertical Layout */}
-          <div className="space-y-8 relative pl-6 border-l border-border/80 ml-2 py-4">
-            {groupedActivities.sortedYears.map((yr) => (
-              <div key={yr} className="space-y-4 relative">
-                {/* Year Marker */}
-                <div className="absolute -left-[38px] top-0.5 font-mono font-black text-xs bg-background text-cyan-500 border border-cyan-500/30 px-2 py-0.5 rounded shadow-sm z-10 select-none">
-                  {yr}
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2 pl-2">
-                  {groupedActivities.groups[yr].map((activity) => {
-                    return (
-                      <div
-                        key={activity.id}
-                        onClick={() => openDetail(activity, "activity")}
-                        className="p-5 rounded-lg border border-border bg-card hover:border-cyan-500/30 transition duration-300 flex flex-col justify-between cursor-pointer group"
-                      >
-                        <div className="space-y-3">
-                          {activity.images && activity.images.length > 0 && (
-                            <CardImageCarousel
-                              images={activity.images as string[]}
-                              title={activity.title}
-                              activeColorClass="bg-cyan-500"
-                            />
-                          )}
-                          
-                          <h4 className="font-bold text-foreground text-xs leading-snug group-hover:text-cyan-500 transition-colors line-clamp-2">
-                            {activity.title}
-                          </h4>
-
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-5xs text-text-secondary">
-                            <span className="inline-flex items-center text-5xs font-bold uppercase tracking-wider text-cyan-500 bg-cyan-500/5 px-2 py-0.5 rounded border border-cyan-500/20">
-                              {activity.activityType}
-                            </span>
-                            <span className="font-mono text-text-muted">{activity.date}</span>
-                            <span className="flex items-center gap-1 truncate font-sans">
-                              <MapPin className="h-3 w-3 text-text-muted shrink-0" />
-                              <span className="truncate">{activity.location}</span>
-                            </span>
-                          </div>
-
-                          {activity.description && (
-                            <p className="text-4xs text-text-secondary leading-relaxed font-sans line-clamp-2 pt-0.5">
-                              {activity.description}
-                            </p>
-                          )}
-                        </div>
-                        {(() => {
-                          const tagsArray = Array.isArray(activity.equipmentTags)
-                            ? activity.equipmentTags
-                            : typeof activity.equipmentTags === "string"
-                            ? (activity.equipmentTags as string).split(",").map((t: string) => t.trim()).filter(Boolean)
-                            : [];
-                          if (tagsArray.length === 0) return null;
-                          return (
-                            <div className="mt-4 border-t border-border/20 pt-3 flex flex-wrap gap-1.5">
-                              {tagsArray.map((tag: string, tIdx: number) => (
-                                <span key={tIdx} className="text-5xs font-mono bg-secondary px-2.5 py-0.5 rounded border border-border/20 text-text-secondary">
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                          );
-                        })()}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-            {groupedActivities.sortedYears.length === 0 && (
-              <div className="text-center text-text-muted text-xs py-8">
-                {FIELD_ACTIVITIES_DATABASE.length === 0 ? "No records available." : "No oceanographic campaigns or surveys found matching your query."}
-              </div>
-            )}
-          </div>
-        </section>
+        <FieldActivitiesConsole
+          activities={FIELD_ACTIVITIES_DATABASE.map((fa: any) => ({
+            id: fa.id,
+            year: fa.year || (fa.date?.match(/\b\d{4}\b/)?.[0] ?? "Undated"),
+            date: fa.date || "",
+            category: fa.activityType || fa.category || "Survey",
+            title: fa.title || "",
+            location: fa.location || "",
+            coordinates: fa.coordinates || "",
+            description: fa.description || "",
+            gear: Array.isArray(fa.equipmentTags)
+              ? fa.equipmentTags
+              : typeof fa.equipmentTags === "string"
+              ? fa.equipmentTags.split(",").map((t: string) => t.trim()).filter(Boolean)
+              : Array.isArray(fa.gear)
+              ? fa.gear
+              : [],
+            images: fa.images || [],
+          }))}
+          onOpenDetail={(item) => {
+            const raw = FIELD_ACTIVITIES_DATABASE.find((f: any) => f.id === item.id) || item;
+            openDetail(raw, "activity");
+          }}
+        />
 
         {/* 7. Research Outputs Connection */}
         <section id="outputs" className="pt-6 border-t border-border">
