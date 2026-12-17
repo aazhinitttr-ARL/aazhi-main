@@ -284,7 +284,7 @@ async function renderProfessionalSection(title: string, rows: Record<string, unk
 export async function exportWebsiteToWord(
   backupJson: string,
   filename = "aazhi_website_content",
-  externalRecords?: Record<string, unknown>[]
+  externalRecords?: object[]
 ) {
   const parsed = JSON.parse(backupJson) as {
     settings?: Record<string, unknown>;
@@ -294,11 +294,12 @@ export async function exportWebsiteToWord(
   };
 
   const settings = parsed.settings || {};
-  const records = Array.isArray(externalRecords) && externalRecords.length > 0
-    ? externalRecords
-    : Array.isArray(parsed.records)
-      ? parsed.records
-      : [];
+  const records: Record<string, unknown>[] =
+    Array.isArray(externalRecords) && externalRecords.length > 0
+      ? (externalRecords as Record<string, unknown>[])
+      : Array.isArray(parsed.records)
+        ? parsed.records
+        : [];
   const datasets = parsed.datasets || {};
   const exportedAt = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" }) : new Date().toLocaleDateString();
 
