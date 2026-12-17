@@ -42,6 +42,8 @@ export interface PeopleStatSetting {
 
 // ----------------- LIGHTWEIGHT SETTINGS SCHEMA -----------------
 export interface SiteSettings {
+  navCornerLogo?: string;
+  navCornerTitle?: string;
   siteName: string;
   siteDescription: string;
   contactEmail: string;

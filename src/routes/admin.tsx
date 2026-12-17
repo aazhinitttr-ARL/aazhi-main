@@ -1302,6 +1302,30 @@ function Admin() {
             <div className="p-5 rounded-xl border border-border bg-card space-y-4">
               <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">Website Branding Logos</h3>
               <div className="grid gap-6 sm:grid-cols-2">
+                {/* Navbar Left Corner Photo & Title */}
+                <div className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3 sm:col-span-2">
+                  <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Navbar Left Corner (Photo &amp; Title)</span>
+                  <div className="grid gap-4 sm:grid-cols-2 items-start">
+                    <AssetUploadInput
+                      label="Navbar Left Corner Photo"
+                      value={settings.navCornerLogo || ""}
+                      type="image"
+                      onChange={(val) => saveSettings({ ...settings, navCornerLogo: val })}
+                      category="branding"
+                    />
+                    <label className="block space-y-1">
+                      <span className="text-4xs font-bold text-text-muted uppercase">Navbar Left Corner Title</span>
+                      <input
+                        type="text"
+                        value={settings.navCornerTitle || ""}
+                        onChange={(e) => saveSettings({ ...settings, navCornerTitle: e.target.value })}
+                        placeholder="e.g., Aazhi Research Lab"
+                        className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-teal-500"
+                      />
+                    </label>
+                  </div>
+                </div>
+
                 {/* Left Logo (NITTTR) */}
                 <div className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3">
                   <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Left Logo (NITTTR Logo)</span>

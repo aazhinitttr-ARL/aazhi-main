@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Lock } from "lucide-react";
 import { useSiteSettings } from "@/lib/admin-store";
+import { resolveAssetUrl } from "@/lib/storage-service";
 import { hasContent } from "@/lib/utils";
 
 type NavItem = {
@@ -77,8 +78,27 @@ function MainNav() {
   const arrowClass =
     "absolute top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md ring-1 ring-white/25 transition-colors hover:bg-white/20";
 
+  const settings = useSiteSettings();
+  const cornerLogoUrl = settings.navCornerLogo ? resolveAssetUrl(settings.navCornerLogo, "image") : "";
+
   return (
     <div className="relative flex min-w-0 flex-1 items-center">
+      {(cornerLogoUrl || settings.navCornerTitle) && (
+        <Link to="/" className="mr-3 flex shrink-0 items-center gap-2 pr-2 border-r border-border/50">
+          {cornerLogoUrl && (
+            <img
+              src={cornerLogoUrl}
+              alt={settings.navCornerTitle || "Logo"}
+              className="h-7 w-7 rounded object-cover"
+            />
+          )}
+          {settings.navCornerTitle && (
+            <span className="text-xs font-bold tracking-wide text-foreground whitespace-nowrap">
+              {settings.navCornerTitle}
+            </span>
+          )}
+        </Link>
+      )}
       {/* Scrollable link row */}
       <div
         ref={scrollRef}
