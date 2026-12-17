@@ -679,7 +679,23 @@ export async function exportProfileCvToWord(
   const sortByDateDesc = (items: Record<string, unknown>[]) =>
     [...items].sort((a, b) => String(b.date || b.year || "").localeCompare(String(a.date || a.year || "")));
 
-  const personName = String(settings.heroTitle || "Dr. S. Sakthivel Murugan");
+  const rawHeroTitle = settings.heroTitle as unknown;
+  let personName =
+    typeof settings.heroName === "string" && settings.heroName.trim()
+      ? settings.heroName.trim()
+      : typeof rawHeroTitle === "string" && rawHeroTitle.trim()
+        ? rawHeroTitle.trim()
+        : rawHeroTitle && typeof rawHeroTitle === "object"
+          ? String(
+              (rawHeroTitle as Record<string, unknown>).name ||
+                (rawHeroTitle as Record<string, unknown>).title ||
+                (rawHeroTitle as Record<string, unknown>).text ||
+                "Dr. S. Sakthivel Murugan"
+            )
+          : "Dr. S. Sakthivel Murugan";
+  if (!personName || personName.includes("[object")) {
+    personName = "Dr. S. Sakthivel Murugan";
+  }
   const personRole = String(settings.heroSubtitle || "Professor, Department of Electronics and Communication Engineering, NITTTR Chennai");
   const address = String(settings.contactAddress || "Taramani, Chennai, Tamil Nadu – 600113, India");
   const email = String(settings.contactEmail || "orl@nitttrc.ac.in");
