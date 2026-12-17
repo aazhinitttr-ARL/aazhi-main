@@ -1141,9 +1141,9 @@ function ResearchPage() {
                                 {proj.title}
                               </h4>
                             )}
-                            {(proj.description || proj.objectives) && (
+                            {(proj.description || (proj as { objectives?: string }).objectives) && (
                               <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1">
-                                {proj.description || proj.objectives}
+                                {proj.description || (proj as { objectives?: string }).objectives}
                               </p>
                             )}
                           </div>

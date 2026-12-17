@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useSiteSettings, useDatasetRecords, exportSiteBackup } from "@/lib/admin-store";
-import { exportWebsiteToWord } from "@/lib/export-helper";
+import { exportProfileCvToWord } from "@/lib/export-helper";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { isValidLogo } from "@/lib/asset-validation";
 
@@ -1293,8 +1293,8 @@ function Home() {
             />
           </div>
         )}
-        <div className="relative mx-auto max-w-4xl flex flex-col items-center justify-center gap-8 z-10">
-          <div className="max-w-2xl text-center flex flex-col items-center">
+        <div className="relative mx-auto max-w-[1200px] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 z-10">
+          <div className="order-1 flex-1 max-w-2xl text-center flex flex-col items-center">
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl leading-tight drop-shadow-md mb-3">
             {settings.heroName
               || (typeof settings.heroTitle === "object" ? settings.heroTitle.en : settings.heroTitle)
@@ -1359,7 +1359,7 @@ function Home() {
                   type="button"
                   onClick={async () => {
                     const data = exportSiteBackup();
-                    await exportWebsiteToWord(data, "Dr_S_Sakthivel_Murugan_CV");
+                    await exportProfileCvToWord(data, "sakthivel_murugan_cv");
                   }}
                   className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-slate-50 text-[#0F172A] font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
                 >
@@ -1371,11 +1371,11 @@ function Home() {
             </div>
           </div>
           {settings.heroPhoto && (
-            <div className="shrink-0">
+            <div className="order-2 shrink-0">
               <img
                 src={resolveAssetUrl(settings.heroPhoto)}
                 alt={settings.heroPhotoAlt || settings.heroName || "Profile photo"}
-                className="h-44 w-44 sm:h-52 sm:w-52 lg:h-64 lg:w-64 rounded-2xl border-2 border-sky-500/30 object-cover shadow-2xl"
+                className="h-36 w-36 sm:h-44 sm:w-44 lg:h-60 lg:w-60 rounded-md border border-[#E2E8F0] object-cover"
               />
             </div>
           )}

@@ -523,15 +523,17 @@ function PublicationsPage() {
           {/* Featured Publication Carousels: Left Dual-Carousel (National) + Right Stacked (International & Participated) */}
           {carouselData.length > 0 && (() => {
             const nationalGroup =
-              carouselData.find((g) => /national/i.test(g.name) && !/international/i.test(g.name)) ||
+              carouselData.find((g) => /national/i.test(g.title) && !/international/i.test(g.title)) ||
               carouselData[0];
             const internationalGroup =
-              carouselData.find((g) => /international/i.test(g.name)) ||
+              carouselData.find((g) => /international/i.test(g.title)) ||
               carouselData.find((g) => g !== nationalGroup);
             const participatedGroup =
-              carouselData.find((g) => /participat/i.test(g.name)) ||
+              carouselData.find((g) => /participat/i.test(g.title)) ||
               carouselData.find((g) => g !== nationalGroup && g !== internationalGroup);
-            const rightGroups = [internationalGroup, participatedGroup].filter(Boolean);
+            const rightGroups = [internationalGroup, participatedGroup].filter(
+              (g): g is NonNullable<typeof g> => Boolean(g),
+            );
 
             return (
               <div className="grid gap-6 lg:grid-cols-12 items-stretch">

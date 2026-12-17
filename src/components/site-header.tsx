@@ -133,32 +133,9 @@ function MainNav() {
 }
 
 export function SiteHeader() {
-  const settings = useSiteSettings();
-  const hasLogo = isValidLogo(settings.institutionLogo);
-
   return (
     <header className="sticky top-0 z-[1000] border-b border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]">
       <div className="flex w-full items-center justify-between gap-4 px-6">
-        <Link
-          to="/"
-          className="shrink-0 flex items-center gap-2.5 py-2 pr-2"
-        >
-          {hasLogo && (
-            <img
-              src={resolveAssetUrl(settings.institutionLogo)}
-              alt={settings.institutionLogoAlt || "NITTTR Chennai Logo"}
-              className="h-9 w-auto object-contain"
-            />
-          )}
-          <div className="flex flex-col leading-tight">
-            <span className="text-sm font-bold tracking-tight text-[#0B2545]">
-              NITTTR Chennai
-            </span>
-            <span className="text-[11px] font-medium text-[#475569]">
-              Aazhi Research Laboratory
-            </span>
-          </div>
-        </Link>
         <nav aria-label="Main navigation" className="flex min-w-0 flex-1">
           <MainNav />
         </nav>
@@ -314,39 +291,39 @@ export function SiteFooter() {
           {(hasContent(settings.footerContactEmail) ||
             hasContent(settings.footerContactPhone) ||
             hasContent(settings.footerContactAddress)) && (
-            <div>
-              <div className="font-bold text-white text-base tracking-wide">
-                {settings.footerContactTitle || "Contact Information"}
+              <div>
+                <div className="font-bold text-white text-base tracking-wide">
+                  {settings.footerContactTitle || "Contact Information"}
+                </div>
+                <p className="mt-2.5 text-slate-400 leading-relaxed font-sans space-y-1">
+                  {hasContent(settings.footerContactEmail) && (
+                    <span className="block">
+                      <span className="font-semibold text-slate-300">Email:</span>{" "}
+                      <a
+                        className="text-sky-400 hover:text-sky-300 hover:underline"
+                        href={`mailto:${settings.footerContactEmail}`}
+                      >
+                        {settings.footerContactEmail}
+                      </a>
+                    </span>
+                  )}
+                  {hasContent(settings.footerContactPhone) && (
+                    <span className="block">
+                      <span className="font-semibold text-slate-300">Phone:</span>{" "}
+                      {settings.footerContactPhone}
+                    </span>
+                  )}
+                  {hasContent(settings.footerContactAddress) && (
+                    <span className="block">
+                      <span className="font-semibold text-slate-300">
+                        Address:
+                      </span>{" "}
+                      {settings.footerContactAddress}
+                    </span>
+                  )}
+                </p>
               </div>
-              <p className="mt-2.5 text-slate-400 leading-relaxed font-sans space-y-1">
-                {hasContent(settings.footerContactEmail) && (
-                  <span className="block">
-                    <span className="font-semibold text-slate-300">Email:</span>{" "}
-                    <a
-                      className="text-sky-400 hover:text-sky-300 hover:underline"
-                      href={`mailto:${settings.footerContactEmail}`}
-                    >
-                      {settings.footerContactEmail}
-                    </a>
-                  </span>
-                )}
-                {hasContent(settings.footerContactPhone) && (
-                  <span className="block">
-                    <span className="font-semibold text-slate-300">Phone:</span>{" "}
-                    {settings.footerContactPhone}
-                  </span>
-                )}
-                {hasContent(settings.footerContactAddress) && (
-                  <span className="block">
-                    <span className="font-semibold text-slate-300">
-                      Address:
-                    </span>{" "}
-                    {settings.footerContactAddress}
-                  </span>
-                )}
-              </p>
-            </div>
-          )}
+            )}
 
           {/* Card 3: Quick Navigation links */}
           {(settings.footerLinks || []).length > 0 && (
