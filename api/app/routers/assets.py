@@ -145,7 +145,7 @@ async def upload_asset(
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Upload error ({type(exc).__name__}): {exc}",
+            detail=f"Upload error ({exc.__class__.__name__}): {exc}",
         )
 
 
