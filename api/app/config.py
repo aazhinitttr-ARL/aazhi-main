@@ -29,4 +29,9 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    s = Settings()
+    if not s.supabase_url:
+        s.supabase_url = os.getenv("NEXT_PUBLIC_SUPABASE_URL", "")
+    if not s.supabase_service_role_key:
+        s.supabase_service_role_key = os.getenv("SUPABASE_SECRET_KEY", "")
+    return s
