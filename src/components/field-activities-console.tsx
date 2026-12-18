@@ -1,6 +1,6 @@
 import { useMemo, useState, useEffect } from "react";
+import { resolveAssetUrl } from "@/lib/storage-service";
 import {
-  Anchor,
   Calendar,
   ChevronLeft,
   ChevronRight,
@@ -249,7 +249,7 @@ export function FieldActivitiesConsole({ activities, onOpenDetail }: FieldActivi
 
         {/* Main Body */}
         {viewMode === "map" ? (
-          <div className="grid lg:grid-cols-2 lg:h-[520px]">
+          <div className="grid lg:grid-cols-2 items-stretch">
             {/* B. Left Pane: Interactive Tamil Nadu Coastal Map + Horizontal Year Scrubber */}
             <div className="relative bg-slate-50 dark:bg-zinc-900/60 border-b lg:border-b-0 lg:border-r border-zinc-200 dark:border-zinc-800 flex flex-col justify-between overflow-hidden min-h-[380px]">
               {/* Floating Active Date/Location Badge */}
@@ -267,57 +267,197 @@ export function FieldActivitiesConsole({ activities, onOpenDetail }: FieldActivi
               {/* Real OpenStreetMap 3x3 Square Tile Grid (1:1 aspect ratio so pins align exactly) */}
               <div className="flex-1 relative overflow-hidden bg-slate-100 dark:bg-zinc-900 flex items-center justify-center p-2">
                 <div className="relative w-full max-w-[490px] aspect-square rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-xs">
-                  <div className="absolute inset-0 grid grid-cols-3 grid-rows-3">
-                    {[59, 60, 61].map((ty) =>
-                      [91, 92, 93].map((tx) => (
-                        <img
-                          key={`${tx}-${ty}`}
-                          src={`https://tile.openstreetmap.org/7/${tx}/${ty}.png`}
-                          alt=""
-                          draggable={false}
-                          className="w-full h-full block select-none pointer-events-none"
-                        />
-                      ))
-                    )}
-                  </div>
-
-                  {/* Deployment Pins */}
-                  {pins.map(({ fa, idx, coords, leftPct, topPct }) => {
-                    const isActive = idx === activeIndex;
+                  {(() => {
+                    const isAllMode = yearNode === "All";
+                    const activePin = !isAllMode ? pins[activeIndex] : null;
+                    const zoomOrigin = activePin
+                      ? `${activePin.leftPct}% ${activePin.topPct}%`
+                      : "50% 50%";
                     return (
-                      <button
-                        key={fa.id || idx}
-                        type="button"
-                        onClick={() => setActiveIndex(idx)}
-                        style={{ left: `${leftPct}%`, top: `${topPct}%` }}
-                        className="absolute -translate-x-1/2 -translate-y-1/2 z-10 group cursor-pointer focus:outline-none"
-                        aria-label={`${coords.label}: ${fa.title || "Expedition"}`}
+                      <div
+                        className="absolute inset-0 transition-transform duration-500 ease-out"
+                        style={{
+                          transform: activePin ? "scale(3.2)" : "scale(1.25)",
+                          transformOrigin: activePin ? zoomOrigin : "55% 45%",
+                        }}
                       >
-                        <span
-                          className={`relative block rounded-full border-2 border-white shadow-sm transition-transform ${
-                            isActive
-                              ? "h-4 w-4 bg-zinc-900 ring-4 ring-teal-500/30 dark:bg-teal-400"
-                              : "h-2.5 w-2.5 bg-teal-600/90 hover:scale-125"
-                          }`}
-                        />
-                        {isActive && (
-                          <span className="absolute left-5 top-1/2 -translate-y-1/2 whitespace-nowrap rounded bg-zinc-900/90 dark:bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-white dark:text-zinc-900 shadow-sm pointer-events-none">
-                            {coords.label}
-                          </span>
+                        <div className="absolute inset-0 grid grid-cols-3 grid-rows-3">
+                          {[59, 60, 61].map((ty) =>
+                            [91, 92, 93].map((tx) => (
+                              <img
+                                key={`${tx}-${ty}`}
+                                src={`https://tile.openstreetmap.org/7/${tx}/${ty}.png`}
+                                alt=""
+                                draggable={false}
+                                className="w-full h-full block select-none pointer-events-none"
+                              />
+                            ))
+                          )}
+                        </div>
+
+                        {isAllMode ? (
+                          /* All Mode: show all expedition places as black dots */
+                          pins.map(({ fa, idx, coords, leftPct, topPct }) => (
+                            <button
+                              key={fa.id || idx}
+                              type="button"
+                              onClick={() => {
+                                const yr = YEAR_NODES.find(
+                                  (n) => n.key !== "All" && matchesYearNode(fa, n.key)
+                                );
+                                if (yr) {
+                                  setYearNode(yr.key);
+                                  setActiveIndex(0);
+                                }
+                              }}
+                              style={{ left: `${leftPct}%`, top: `${topPct}%` }}
+                              title={`${coords.label} — ${fa.title || ""}`}
+                              className="absolute -translate-x-1/2 -translate-y-1/2 z-10 cursor-pointer focus:outline-none"
+                              aria-label={`${coords.label}: ${fa.title || "Expedition"}`}
+                            >
+                              <span className="relative block h-1.5 w-1.5 rounded-full border border-white/80 bg-black shadow-xs hover:scale-150 transition-transform" />
+                            </button>
+                          ))
+                        ) : (
+                          /* Specific Year Mode: show all year's locations as black dots, and current expedition with red pointer */
+                          pins.map(({ fa, idx, coords, leftPct, topPct }) => {
+                            const isActive = idx === activeIndex;
+                            return (
+                              <button
+                                key={fa.id || idx}
+                                type="button"
+                                onClick={() => setActiveIndex(idx)}
+                                style={{ left: `${leftPct}%`, top: `${topPct}%` }}
+                                title={`${coords.label} — ${fa.title || ""}`}
+                                className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer focus:outline-none ${
+                                  isActive ? "z-20" : "z-10"
+                                }`}
+                                aria-label={`${coords.label}: ${fa.title || "Expedition"}`}
+                              >
+                                <span className="relative block h-1.5 w-1.5 rounded-full border border-white/80 bg-black shadow-xs hover:scale-150 transition-transform" />
+                                {isActive && (
+                                  <>
+                                    <span
+                                      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full text-2xl leading-none drop-shadow-md select-none pointer-events-none"
+                                      style={{ transform: "scale(0.7)" }}
+                                    >
+                                      📍
+                                    </span>
+                                    <span
+                                      className="absolute left-3.5 -top-1 whitespace-nowrap rounded bg-zinc-900/90 dark:bg-white/95 px-1.5 py-0.5 text-[7px] font-semibold text-white dark:text-zinc-900 shadow-sm pointer-events-none"
+                                    >
+                                      {coords.label}
+                                    </span>
+                                  </>
+                                )}
+                              </button>
+                            );
+                          })
                         )}
-                      </button>
+                      </div>
                     );
-                  })}
+                  })()}
                 </div>
               </div>
             </div>
 
-            {/* C. Right Pane: Active Expedition Dossier + Quick-Switch Strip */}
-            <div className="flex flex-col justify-between p-5 overflow-hidden">
-              {activeItem ? (
-                <>
-                  {/* Top Area: Active Expedition Dossier */}
-                  <div className="space-y-4 overflow-y-auto pr-1">
+            {/* C. Right Pane: Overview in "All" mode, or Active Expedition Dossier in Year mode */}
+            <div className="flex flex-col justify-start p-5">
+              {yearNode === "All" ? (
+                (() => {
+                  const uniqueLocations = Array.from(
+                    new Set(pins.map((p) => p.coords.label))
+                  );
+                  const uniqueGear = Array.from(
+                    new Set(filtered.flatMap((f) => f.gear || []))
+                  );
+                  const categoryCounts = filtered.reduce<Record<string, number>>((acc, f) => {
+                    const cat = f.category || "Expedition";
+                    acc[cat] = (acc[cat] || 0) + 1;
+                    return acc;
+                  }, {});
+
+                  return (
+                    <div className="space-y-5">
+                      <div>
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+                          Expeditions Overview
+                        </span>
+                        <h3 className="text-xl font-bold text-foreground mt-0.5">
+                          Oceanographic &amp; Subsea Operations
+                        </h3>
+                        <p className="text-xs text-muted-foreground mt-1">
+                          Select a year in the timeline or click any black dot on the map to inspect individual expeditions and photos.
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-3">
+                        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-3.5">
+                          <div className="text-2xl font-extrabold text-foreground tabular-nums">
+                            {filtered.length}
+                          </div>
+                          <div className="text-[11px] font-semibold text-muted-foreground mt-0.5">
+                            Total Expeditions
+                          </div>
+                        </div>
+                        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-3.5">
+                          <div className="text-2xl font-extrabold text-foreground tabular-nums">
+                            {uniqueLocations.length}
+                          </div>
+                          <div className="text-[11px] font-semibold text-muted-foreground mt-0.5">
+                            Coastal Sites
+                          </div>
+                        </div>
+                        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-3.5">
+                          <div className="text-2xl font-extrabold text-foreground tabular-nums">
+                            {uniqueGear.length}
+                          </div>
+                          <div className="text-[11px] font-semibold text-muted-foreground mt-0.5">
+                            Instruments Used
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                          By Category
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {Object.entries(categoryCounts).map(([cat, count]) => (
+                            <span
+                              key={cat}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-2.5 py-1 text-xs font-semibold text-foreground"
+                            >
+                              {cat}
+                              <span className="font-mono text-[11px] text-teal-700 dark:text-teal-400">
+                                {count}
+                              </span>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                          Deployment Locations
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {uniqueLocations.map((loc) => (
+                            <span
+                              key={loc}
+                              className="inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-2 py-1 text-[11px] font-medium text-foreground"
+                            >
+                              <MapPin className="h-3 w-3 text-teal-600" />
+                              {loc}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()
+              ) : activeItem ? (
+                <div className="space-y-4">
                     {/* Header Row */}
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
@@ -386,6 +526,43 @@ export function FieldActivitiesConsole({ activities, onOpenDetail }: FieldActivi
                       )}
                     </div>
 
+                    {/* Expedition Images (Full-width showcase) */}
+                    {activeItem.images && activeItem.images.length > 0 && (
+                      <div className="space-y-2">
+                        <div
+                          onClick={() => onOpenDetail?.(activeItem)}
+                          className="w-full rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 cursor-pointer"
+                        >
+                          <img
+                            src={resolveAssetUrl(
+                              typeof activeItem.images[0] === "string"
+                                ? activeItem.images[0]
+                                : activeItem.images[0]?.url || activeItem.images[0]?.image
+                            )}
+                            alt={activeItem.title || "Expedition photo"}
+                            className="w-full h-auto max-h-80 object-cover"
+                          />
+                        </div>
+                        {activeItem.images.length > 1 && (
+                          <div className="grid grid-cols-3 gap-2">
+                            {activeItem.images.slice(1).map((img: any, imgIdx: number) => (
+                              <div
+                                key={imgIdx}
+                                onClick={() => onOpenDetail?.(activeItem)}
+                                className="h-20 rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 cursor-pointer hover:opacity-90 transition-opacity"
+                              >
+                                <img
+                                  src={resolveAssetUrl(typeof img === "string" ? img : img?.url || img?.image)}
+                                  alt={`${activeItem.title || "Expedition"} photo ${imgIdx + 2}`}
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     {/* Equipment Footer */}
                     {activeItem.gear && activeItem.gear.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 pt-1">
@@ -400,43 +577,7 @@ export function FieldActivitiesConsole({ activities, onOpenDetail }: FieldActivi
                         ))}
                       </div>
                     )}
-                  </div>
-
-                  {/* Bottom Area: Compact Horizontal Thumbnail Strip */}
-                  <div className="pt-4 mt-4 border-t border-zinc-200 dark:border-zinc-800">
-                    <div className="flex gap-2.5 overflow-x-auto pb-1 [scrollbar-width:thin]">
-                      {filtered.map((item, idx) => {
-                        const isSelected = idx === activeIndex;
-                        return (
-                          <button
-                            key={item.id || idx}
-                            onClick={() => setActiveIndex(idx)}
-                            className={`shrink-0 w-44 text-left rounded-xl border p-2.5 transition-all duration-200 cursor-pointer flex items-center gap-2.5 ${
-                              isSelected
-                                ? "border-teal-600 bg-teal-50/70 dark:bg-teal-950/30 shadow-xs"
-                                : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:border-zinc-300 dark:hover:border-zinc-700"
-                            }`}
-                          >
-                            <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-teal-500/20 to-sky-500/20 border border-teal-500/20 flex items-center justify-center shrink-0">
-                              <Layers className="h-4 w-4 text-teal-700 dark:text-teal-300" />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="text-[10px] font-semibold text-teal-700 dark:text-teal-300 truncate">
-                                {item.date || item.year || "Undated"}
-                              </div>
-                              <div className="text-[11px] font-bold text-foreground truncate">
-                                {item.title}
-                              </div>
-                              <div className="text-[10px] text-muted-foreground truncate">
-                                {item.location || "Coastal Site"}
-                              </div>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </>
+                </div>
               ) : (
                 <div className="flex-1 flex items-center justify-center text-xs text-muted-foreground py-12">
                   No field activities match the current filters.
