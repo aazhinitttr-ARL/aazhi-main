@@ -511,7 +511,7 @@ function GalleryPage() {
 
       {/* Featured M.S. Swaminathan Carousel (Research-page banner format) */}
       {(() => {
-        const swamiItems = allGalleryItems.filter((item: any) =>
+        const swamiItems = GALLERY_RECORDS.filter((item: any) =>
           /swaminathan|viswanathan/i.test(`${item.title || ""} ${item.description || ""} ${item.caption || ""}`)
         );
         const swamiImages: string[] = [];
