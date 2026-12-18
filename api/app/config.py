@@ -30,6 +30,10 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     s = Settings()
+    if s.database_url.startswith("sqlite"):
+        pg_url = os.getenv("POSTGRES_URL") or os.getenv("POSTGRES_URL_NON_POOLING") or ""
+        if pg_url:
+            s.database_url = pg_url
     if not s.supabase_url:
         s.supabase_url = os.getenv("NEXT_PUBLIC_SUPABASE_URL", "")
     if not s.supabase_service_role_key:
