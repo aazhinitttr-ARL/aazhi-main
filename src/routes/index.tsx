@@ -1502,21 +1502,6 @@ function Home() {
                   </td>
                 </tr>
                 <tr className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Laboratory &amp; Vision</td>
-                  <td className="py-3.5 px-5">
-                    Founder &amp; Principal Investigator, Aazhi Research Laboratory (ARL); focused on indigenous underwater acoustics, subsea systems, marine sensing, and sustainable Blue Economy development{" "}
-                    <a href="#vision-mission" className="text-sky-700 hover:underline font-medium">[ARL Laboratory ↗]</a>
-                  </td>
-                </tr>
-                <tr className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Core Research Domains</td>
-                  <td className="py-3.5 px-5">
-                    Underwater Acoustics; Acoustic Signal Processing; Underwater Image Processing; Subsea Robotics, Multi-Carrier Telemetry (MIMO), Energy Harvesting &amp; AUV/ROV Control Systems{" "}
-                    <Link to="/research" className="text-sky-700 hover:underline font-medium">[Research Focus ↗]</Link>{" "}
-                    <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[Google Scholar ↗]</a>
-                  </td>
-                </tr>
-                <tr className="hover:bg-slate-50/70 transition-colors">
                   <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Research &amp; Facilities</td>
                   <td className="py-3.5 px-5">
                     Indoor transparent test tanks, ROVITO-4 ROV, ORCA Remotely Operated Vehicle, SOFAR Trident drone, side-scan sonar, SV profilers, and hydrophone calibration testbed{" "}
@@ -1544,6 +1529,21 @@ function Home() {
                   <td className="py-3.5 px-5">
                     Young Researcher Award (2015), Best Teacher Awards (2), Best Paper Awards (8); Member: LMISTE, LMOSI, M ASA (Acoustical Society of America){" "}
                     <Link to="/awards" className="text-sky-700 hover:underline font-medium">[Awards &amp; Recognition ↗]</Link>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Laboratory &amp; Vision</td>
+                  <td className="py-3.5 px-5">
+                    Founder &amp; Principal Investigator, Aazhi Research Laboratory (ARL); focused on indigenous underwater acoustics, subsea systems, marine sensing, and sustainable Blue Economy development{" "}
+                    <a href="#vision-mission" className="text-sky-700 hover:underline font-medium">[ARL Laboratory ↗]</a>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Core Research Domains</td>
+                  <td className="py-3.5 px-5">
+                    Underwater Acoustics; Acoustic Signal Processing; Underwater Image Processing; Subsea Robotics, Multi-Carrier Telemetry (MIMO), Energy Harvesting &amp; AUV/ROV Control Systems{" "}
+                    <Link to="/research" className="text-sky-700 hover:underline font-medium">[Research Focus ↗]</Link>{" "}
+                    <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[Google Scholar ↗]</a>
                   </td>
                 </tr>
                 <tr className="hover:bg-slate-50/70 transition-colors">
@@ -1582,11 +1582,11 @@ function Home() {
                 <h2 className="text-2xl font-bold text-foreground">
                   Research Focus Areas
                 </h2>
-                <div className="h-1 w-16 bg-sky-500 rounded-full mt-2"></div>
+                <div className="h-1 w-16 bg-black rounded-full mt-2"></div>
               </div>
               <Link
                 to="/research"
-                className="text-xs font-bold text-sky-500 hover:underline inline-flex items-center gap-1"
+                className="text-xs font-bold text-black hover:underline inline-flex items-center gap-1"
               >
                 Explore Technical Framework &rarr;
               </Link>
@@ -1599,7 +1599,7 @@ function Home() {
                   className="rounded-md border border-[#E2E8F0] bg-[#FFFFFF] p-4 flex flex-col justify-between hover:border-[#0284C7] transition-colors"
                 >
                   <div>
-                    <div className="rounded-lg bg-sky-500/10 p-2 w-fit text-sky-500 mb-2 dark:bg-sky-500/20">
+                    <div className="rounded-lg bg-black/10 p-2 w-fit text-black mb-2 dark:bg-black/20">
                       <LucideIcon name={area.icon || "Compass"} className="h-5 w-5" />
                     </div>
                     <h3 className="text-xs font-bold text-foreground mb-1">
@@ -1611,7 +1611,7 @@ function Home() {
                   </div>
                   <Link
                     to="/research"
-                    className="mt-2.5 text-3xs font-semibold text-sky-500 hover:underline w-fit inline-flex items-center gap-1 group"
+                    className="mt-2.5 text-3xs font-semibold text-black hover:underline w-fit inline-flex items-center gap-1 group"
                   >
                     Learn more <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
                   </Link>
