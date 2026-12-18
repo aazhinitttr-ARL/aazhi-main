@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { getDatasetRecords, DATA_SEEDS, useDatasetRecords, useSiteSettings } from "@/lib/admin-store";
 import { StickySectionNav } from "@/components/sticky-section-nav";
 import { FieldActivitiesConsole } from "@/components/field-activities-console";
+import { ScientificColloquiaSection } from "@/components/scientific-colloquia-section";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { PageHero } from "@/components/page-hero";
 import { isValidImage, hasContent } from "@/lib/utils";
@@ -1067,7 +1068,31 @@ function ResearchPage() {
       )}
 
       <div className="mx-auto max-w-5xl px-6 mt-12 space-y-16">
-
+        {/* Data Collection & Field Activities */}
+        <FieldActivitiesConsole
+          activities={FIELD_ACTIVITIES_DATABASE.map((fa: any) => ({
+            id: fa.id,
+            year: fa.year || (fa.date?.match(/\b\d{4}\b/)?.[0] ?? "Undated"),
+            date: fa.date || "",
+            category: fa.activityType || fa.category || "Survey",
+            title: fa.title || "",
+            location: fa.location || "",
+            coordinates: fa.coordinates || "",
+            description: fa.description || "",
+            gear: Array.isArray(fa.equipmentTags)
+              ? fa.equipmentTags
+              : typeof fa.equipmentTags === "string"
+              ? fa.equipmentTags.split(",").map((t: string) => t.trim()).filter(Boolean)
+              : Array.isArray(fa.gear)
+              ? fa.gear
+              : [],
+            images: fa.images || [],
+          }))}
+          onOpenDetail={(item) => {
+            const raw = FIELD_ACTIVITIES_DATABASE.find((f: any) => f.id === item.id) || item;
+            openDetail(raw, "activity");
+          }}
+        />
 
         {/* 3. Research Projects */}
         <section id="projects" className="space-y-6">
@@ -1438,6 +1463,9 @@ function ResearchPage() {
           </div>
         </section>
 
+        {/* Scientific Colloquia / Technical Discussions (moved from People page) */}
+        <ScientificColloquiaSection onOpenDetail={(disc) => openDetail(disc, "activity")} />
+
         {/* 4. Research Groups & Equipment */}
         <section id="facilities" className="space-y-12">
           <div>
@@ -1515,32 +1543,6 @@ function ResearchPage() {
             })}
           </div>
         </section>
-
-        {/* 6. Data Collection & Field Activities */}
-        <FieldActivitiesConsole
-          activities={FIELD_ACTIVITIES_DATABASE.map((fa: any) => ({
-            id: fa.id,
-            year: fa.year || (fa.date?.match(/\b\d{4}\b/)?.[0] ?? "Undated"),
-            date: fa.date || "",
-            category: fa.activityType || fa.category || "Survey",
-            title: fa.title || "",
-            location: fa.location || "",
-            coordinates: fa.coordinates || "",
-            description: fa.description || "",
-            gear: Array.isArray(fa.equipmentTags)
-              ? fa.equipmentTags
-              : typeof fa.equipmentTags === "string"
-              ? fa.equipmentTags.split(",").map((t: string) => t.trim()).filter(Boolean)
-              : Array.isArray(fa.gear)
-              ? fa.gear
-              : [],
-            images: fa.images || [],
-          }))}
-          onOpenDetail={(item) => {
-            const raw = FIELD_ACTIVITIES_DATABASE.find((f: any) => f.id === item.id) || item;
-            openDetail(raw, "activity");
-          }}
-        />
 
         {/* 7. Research Outputs Connection */}
         <section id="outputs" className="pt-6 border-t border-border">

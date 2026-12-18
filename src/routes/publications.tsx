@@ -601,7 +601,7 @@ function PublicationsPage() {
 
             let headers = ["Year", "Title of the Paper", "Authors", "Journal/Publisher/Venue", "DOI"];
             if (subtype === "Book") {
-              headers = ["Year", "Book / Chapter Title", "Authors", "Publisher"];
+              headers = ["Year", "Book / Chapter Title", "Authors", "Edition"];
             } else if (subtype === "Conference") {
               headers = ["Year", "Title of the Paper", "Authors", "Conference Name"];
             }
