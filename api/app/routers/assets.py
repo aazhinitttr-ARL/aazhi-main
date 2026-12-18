@@ -99,46 +99,54 @@ async def upload_asset(
     content_type = file.content_type or "application/octet-stream"
     content = await file.read()
 
-    if settings.supabase_url and settings.supabase_service_role_key:
-        _ensure_bucket_exists()
-        upload_url = (
-            f"{settings.supabase_url.rstrip('/')}/storage/v1/object/"
-            f"{settings.supabase_bucket}/{quote(object_path, safe='/')}"
-        )
-        upload_response = requests.post(
-            upload_url,
-            headers={
-                **_storage_headers(settings.supabase_service_role_key),
-                "Content-Type": content_type,
-                "x-upsert": "true",
-            },
-            data=content,
-            timeout=60,
-        )
-        if upload_response.status_code >= 400:
-            raise HTTPException(
-                status_code=status.HTTP_502_BAD_GATEWAY,
-                detail=f"Supabase upload failed: {upload_response.text}",
+    try:
+        if settings.supabase_url and settings.supabase_service_role_key:
+            _ensure_bucket_exists()
+            upload_url = (
+                f"{settings.supabase_url.rstrip('/')}/storage/v1/object/"
+                f"{settings.supabase_bucket}/{quote(object_path, safe='/')}"
             )
-        public_url = _supabase_public_url(object_path)
-    else:
-        upload_dir = Path(settings.upload_dir)
-        upload_dir.mkdir(parents=True, exist_ok=True)
-        (upload_dir / object_path).write_bytes(content)
-        public_url = f"/api/assets/files/{object_path}"
+            upload_response = requests.post(
+                upload_url,
+                headers={
+                    **_storage_headers(settings.supabase_service_role_key),
+                    "Content-Type": content_type,
+                    "x-upsert": "true",
+                },
+                data=content,
+                timeout=60,
+            )
+            if upload_response.status_code >= 400:
+                raise HTTPException(
+                    status_code=status.HTTP_502_BAD_GATEWAY,
+                    detail=f"Supabase upload failed: {upload_response.text}",
+                )
+            public_url = _supabase_public_url(object_path)
+        else:
+            upload_dir = Path(settings.upload_dir)
+            upload_dir.mkdir(parents=True, exist_ok=True)
+            (upload_dir / object_path).write_bytes(content)
+            public_url = f"/api/assets/files/{object_path}"
 
-    asset = Asset(
-        id=asset_id,
-        url=public_url,
-        file_type=type,
-        file_name=file.filename or object_path,
-        alt_text=altText,
-        category=category,
-    )
-    db.merge(asset)
-    db.commit()
+        asset = Asset(
+            id=asset_id,
+            url=public_url,
+            file_type=type,
+            file_name=file.filename or object_path,
+            alt_text=altText,
+            category=category,
+        )
+        db.merge(asset)
+        db.commit()
 
-    return {"url": public_url, "public_url": public_url}
+        return {"url": public_url, "public_url": public_url}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Upload error ({type(exc).__name__}): {exc}",
+        )
 
 
 @router.get("/files/{file_name}")
