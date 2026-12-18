@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { getDatasetRecords, DATA_SEEDS, useDatasetRecords, useSiteSettings } from "@/lib/admin-store";
 import { StickySectionNav } from "@/components/sticky-section-nav";
+import { CardImageCarousel } from "@/components/card-image-carousel";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { PageHero } from "@/components/page-hero";
 import { parseDateSafe } from "@/lib/utils";
@@ -97,6 +98,7 @@ function ElegantPlaceholder({ category, title }: PlaceholderProps) {
 export function cleanCaptionOrText(text: string | undefined, sectionName: string, sectionId?: string): string {
   if (!text) return "";
   let cleaned = text.trim();
+  cleaned = cleaned.replace(/\bmou\s+(?:with\s+)?(?=.*viswanathan)/i, "");
   
   const bases = [
     sectionName,
@@ -506,9 +508,41 @@ function GalleryPage() {
       />
 
       <StickySectionNav items={navItems} />
+
+      {/* Featured M.S. Swaminathan Carousel (Research-page banner format) */}
+      {(() => {
+        const swamiItems = GALLERY_RECORDS.filter((item: any) =>
+          /swaminathan|viswanathan/i.test(`${item.title || ""} ${item.description || ""} ${item.caption || ""}`)
+        );
+        const swamiImages: string[] = [];
+        const swamiCaptions: string[] = [];
+        swamiItems.forEach((item: any) => {
+          const imgs = Array.isArray(item.images) && item.images.length > 0
+            ? item.images
+            : item.image
+            ? [item.image]
+            : [];
+          const cap = cleanCaptionOrText(item.title || item.caption || "", "Dr. M.S. Swaminathan", item.sectionId);
+          imgs.forEach((img: string) => {
+            swamiImages.push(img);
+            swamiCaptions.push(cap);
+          });
+        });
+        if (swamiImages.length === 0) return null;
+        return (
+          <section className="mx-auto max-w-5xl px-6 mt-10 mb-6">
+            <CardImageCarousel
+              images={swamiImages}
+              captions={swamiCaptions}
+              title="Dr. M.S. Swaminathan Research Center"
+              activeColorClass="bg-cyan-500"
+            />
+          </section>
+        );
+      })()}
  
       {/* 3. Search & Filters Bar */}
-      <section className="sticky top-[120px] z-20 w-full border-b border-border bg-background/85 backdrop-blur-md px-6 py-4 shadow-xs">
+      <section className="w-full border-b border-border bg-background px-6 py-4">
         <div className="mx-auto max-w-5xl flex flex-col sm:flex-row items-center gap-4">
           
           {/* Global Search */}
