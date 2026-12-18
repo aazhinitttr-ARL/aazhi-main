@@ -34,8 +34,12 @@ def get_settings() -> Settings:
         pg_url = os.getenv("POSTGRES_URL") or os.getenv("POSTGRES_URL_NON_POOLING") or ""
         if pg_url:
             s.database_url = pg_url
-    if not s.supabase_url:
-        s.supabase_url = os.getenv("NEXT_PUBLIC_SUPABASE_URL", "")
+    if not s.supabase_url or "[PROJECT_REF]" in s.supabase_url:
+        candidate = os.getenv("NEXT_PUBLIC_SUPABASE_URL", "")
+        if candidate and "[PROJECT_REF]" not in candidate:
+            s.supabase_url = candidate
+        else:
+            s.supabase_url = "https://xikgruoxbzqpzazlamuk.supabase.co"
     if not s.supabase_service_role_key:
         s.supabase_service_role_key = os.getenv("SUPABASE_SECRET_KEY", "")
     return s
