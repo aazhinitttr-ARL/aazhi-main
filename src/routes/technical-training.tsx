@@ -63,6 +63,12 @@ function renderAttachments(r: RepoRecord) {
   );
 }
 
+const extractYear = (dateStr?: string): string => {
+  if (!dateStr) return "N/A";
+  const match = String(dateStr).match(/\b(19|20)\d{2}\b/);
+  return match ? match[0] : formatDate(dateStr);
+};
+
 function TrainingTable({
   title,
   id,
@@ -436,7 +442,7 @@ function TechnicalTrainingPage() {
  
 const exportCoordExcel = () => {
   const exportData = coordItems.map(r => ({
-    date: formatDate(r.date),
+    date: extractYear(r.date),
     title: r.title,
     code: r.code || "—",
     duration: formatDateRange(r.duration) || "—",
@@ -447,7 +453,7 @@ const exportCoordExcel = () => {
     mod.exportToExcel(
       exportData,
       [
-        { label: "Period", key: "date" },
+        { label: "Year", key: "date" },
         { label: "Programme Title", key: "title" },
         { label: "Code", key: "code" },
         { label: "Duration", key: "duration" },
@@ -460,7 +466,7 @@ const exportCoordExcel = () => {
 
 const exportCoordPdf = () => {
   const exportData = coordItems.map(r => ({
-    date: formatDate(r.date),
+    date: extractYear(r.date),
     title: r.title,
     code: r.code || "—",
     duration: formatDateRange(r.duration) || "—",
@@ -472,7 +478,7 @@ const exportCoordPdf = () => {
       "PDP as Coordinator",
       exportData,
       [
-        { label: "Period", key: "date" },
+        { label: "Year", key: "date" },
         { label: "Programme Title", key: "title" },
         { label: "Code", key: "code" },
         { label: "Duration", key: "duration" },
@@ -486,14 +492,14 @@ const exportCoordPdf = () => {
 
   const exportItecExcel = () => {
     const exportData = itecItems.map(r => ({
-      date: formatDate(r.date),
+      date: extractYear(r.date),
       title: r.title,
       duration: r.duration || "—",
       role: r.role || "—"
     }));
     import("@/lib/export-helper").then(mod => {
       mod.exportToExcel(exportData, [
-        { label: "Period", key: "date" },
+        { label: "Year", key: "date" },
         { label: "Programme Title", key: "title" },
         { label: "Duration", key: "duration" },
         { label: "Role", key: "role" }
@@ -503,14 +509,14 @@ const exportCoordPdf = () => {
 
   const exportItecPdf = () => {
     const exportData = itecItems.map(r => ({
-      date: formatDate(r.date),
+      date: extractYear(r.date),
       title: r.title,
       duration: r.duration || "—",
       role: r.role || "—"
     }));
     import("@/lib/export-helper").then(mod => {
       mod.exportToPdf("ITEC Programmes", exportData, [
-        { label: "Period", key: "date" },
+        { label: "Year", key: "date" },
         { label: "Programme Title", key: "title" },
         { label: "Duration", key: "duration" },
         { label: "Role", key: "role" }
@@ -520,14 +526,14 @@ const exportCoordPdf = () => {
 
   const exportItpExcel = () => {
     const exportData = itpItems.map(r => ({
-      date: formatDate(r.date),
+      date: extractYear(r.date),
       title: r.title,
       duration: r.duration || "—",
       role: r.role || "—"
     }));
     import("@/lib/export-helper").then(mod => {
       mod.exportToExcel(exportData, [
-        { label: "Period", key: "date" },
+        { label: "Year", key: "date" },
         { label: "Programme Title", key: "title" },
         { label: "Duration", key: "duration" },
         { label: "Role", key: "role" }
@@ -537,14 +543,14 @@ const exportCoordPdf = () => {
 
   const exportItpPdf = () => {
     const exportData = itpItems.map(r => ({
-      date: formatDate(r.date),
+      date: extractYear(r.date),
       title: r.title,
       duration: r.duration || "—",
       role: r.role || "—"
     }));
     import("@/lib/export-helper").then(mod => {
       mod.exportToPdf("ITP Programmes", exportData, [
-        { label: "Period", key: "date" },
+        { label: "Year", key: "date" },
         { label: "Programme Title", key: "title" },
         { label: "Duration", key: "duration" },
         { label: "Role", key: "role" }
@@ -554,7 +560,7 @@ const exportCoordPdf = () => {
 
   const exportHostExcel = () => {
     const exportData = hostItems.map(r => ({
-      date: formatDate(r.date),
+      date: extractYear(r.date),
       title: r.title,
       organization: r.organization || "—",
       duration: r.duration || "—",
@@ -562,7 +568,7 @@ const exportCoordPdf = () => {
     }));
     import("@/lib/export-helper").then(mod => {
       mod.exportToExcel(exportData, [
-        { label: "Period", key: "date" },
+        { label: "Year", key: "date" },
         { label: "Programme Title", key: "title" },
         { label: "Host Institution", key: "organization" },
         { label: "Duration", key: "duration" },
@@ -573,7 +579,7 @@ const exportCoordPdf = () => {
 
   const exportHostPdf = () => {
     const exportData = hostItems.map(r => ({
-      date: formatDate(r.date),
+      date: extractYear(r.date),
       title: r.title,
       organization: r.organization || "—",
       duration: r.duration || "—",
@@ -581,7 +587,7 @@ const exportCoordPdf = () => {
     }));
     import("@/lib/export-helper").then(mod => {
       mod.exportToPdf("Host Institution Sessions", exportData, [
-        { label: "Period", key: "date" },
+        { label: "Year", key: "date" },
         { label: "Programme Title", key: "title" },
         { label: "Host Institution", key: "organization" },
         { label: "Duration", key: "duration" },
@@ -592,7 +598,7 @@ const exportCoordPdf = () => {
 
   const exportPgExcel = () => {
     const exportData = pgItems.map(r => ({
-      date: formatDate(r.date),
+      date: extractYear(r.date),
       title: r.title,
       code: r.code || "—",
       organization: r.organization || "—",
@@ -613,7 +619,7 @@ const exportCoordPdf = () => {
 
   const exportPgPdf = () => {
     const exportData = pgItems.map(r => ({
-      date: formatDate(r.date),
+      date: extractYear(r.date),
       title: r.title,
       code: r.code || "—",
       organization: r.organization || "—",
@@ -695,13 +701,13 @@ const exportCoordPdf = () => {
             icon={Award}
             accentClass="text-teal-600 dark:text-teal-400"
             borderClass="border-teal-500/20"
-                   headers={["Period", "Programme Title", "Code", "Duration of Class Handled", "Mode"]}
+                   headers={["Year", "Programme Title", "Code", "Duration", "Mode"]}
             onExportExcel={exportCoordExcel}
             onExportPdf={exportCoordPdf}
             renderRow={(r) => (
               <>
                 <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
-                  {formatDate(r.date)}
+                  {extractYear(r.date)}
                 </td>
                 <td className="px-4 py-3 align-top text-xs font-medium text-foreground">
                   {r.title}
@@ -727,13 +733,13 @@ const exportCoordPdf = () => {
   icon={Library}
   accentClass="text-teal-600 dark:text-teal-400"
   borderClass="border-teal-500/20"
-  headers={["Period", "Programme Title", "Code", "Duration", "Mode"]}
+  headers={["Year", "Programme Title", "Code", "Duration", "Mode"]}
   onExportExcel={exportPgExcel}
   onExportPdf={exportPgPdf}
   renderRow={(r) => (
     <>
       <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
-       {formatDate(r.date)}
+       {extractYear(r.date)}
       </td>
       <td className="px-4 py-3 align-top text-xs font-medium text-foreground">
         {r.title}
@@ -762,13 +768,13 @@ const exportCoordPdf = () => {
             icon={Globe}
             accentClass="text-teal-600 dark:text-teal-400"
             borderClass="border-teal-500/20"
-            headers={["Period", "Programme Title", "Duration", "Role"]}
+            headers={["Year", "Programme Title", "Duration", "Role"]}
             onExportExcel={exportItecExcel}
             onExportPdf={exportItecPdf}
             renderRow={(r) => (
               <>
                 <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
-                  {formatDate(r.date)}
+                  {extractYear(r.date)}
                 </td>
                 <td className="px-4 py-3 align-top text-xs font-medium text-foreground">
                   {r.title}
@@ -792,13 +798,13 @@ const exportCoordPdf = () => {
             icon={Briefcase}
             accentClass="text-teal-600 dark:text-teal-400"
             borderClass="border-teal-500/20"
-            headers={["Period", "Programme Title", "Duration", "Role"]}
+            headers={["Year", "Programme Title", "Duration", "Role"]}
             onExportExcel={exportItpExcel}
             onExportPdf={exportItpPdf}
             renderRow={(r) => (
               <>
                 <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
-                  {formatDate(r.date)}
+                  {extractYear(r.date)}
                 </td>
                 <td className="px-4 py-3 align-top text-xs font-medium text-foreground">
                   {r.title}
@@ -823,7 +829,7 @@ const exportCoordPdf = () => {
             accentClass="text-teal-600 dark:text-teal-400"
             borderClass="border-teal-500/20"
             headers={[
-              "Period",
+              "Year",
               "Programme Title",
               "Host Institution",
               "Duration",
@@ -834,7 +840,7 @@ const exportCoordPdf = () => {
             renderRow={(r) => (
               <>
                 <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
-                  {formatDate(r.date)}
+                  {extractYear(r.date)}
                 </td>
                 <td className="px-4 py-3 align-top text-xs font-medium text-foreground">
                   {r.title}
@@ -899,7 +905,7 @@ const exportCoordPdf = () => {
             renderRow={(r) => (
               <>
                 <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
-                  {formatDate(r.date)}
+                  {extractYear(r.date)}
                 </td>
                 <td className="px-4 py-3 align-top text-xs font-semibold text-foreground">
                   {r.title}

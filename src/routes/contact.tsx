@@ -34,7 +34,7 @@ function ContactPage() {
       
       {/* 1. Hero Section */}
       <PageHero
-        title={settings.contactHero?.title || "Contact Details"}
+        title={settings.contactHero?.title || "Contact"}
         subtitle={settings.contactHero?.subtitle || "Aazhi Research Laboratory"}
         description={settings.contactHero?.description || "Reach out to the ARL team for academic collaborations, industrial consultancy, student internships, or technical facility usage requests."}
         mediaType={settings.contactHero?.mediaType || "none"}

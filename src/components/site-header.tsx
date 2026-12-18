@@ -21,9 +21,9 @@ const NAV_ROW_1: NavItem[] = [
 
 const NAV_ROW_2: NavItem[] = [
   { label: "Academics", to: "/academic-activities" },
-  { label: "Collaborations", to: "/collaborations-consultancy" },
   { label: "People", to: "/people" },
   { label: "Gallery", to: "/gallery" },
+  { label: "Collaborations", to: "/collaborations-consultancy" },
   { label: "Contact", to: "/contact" },
 ];
 
