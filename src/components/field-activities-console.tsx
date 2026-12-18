@@ -264,9 +264,9 @@ export function FieldActivitiesConsole({ activities, onOpenDetail }: FieldActivi
                 </div>
               )}
 
-              {/* Real OpenStreetMap 3x3 Square Tile Grid (1:1 aspect ratio so pins align exactly) */}
-              <div className="flex-1 relative overflow-hidden bg-slate-100 dark:bg-zinc-900 flex items-center justify-center p-2">
-                <div className="relative w-full max-w-[490px] aspect-square rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-xs">
+              {/* Real OpenStreetMap 3x3 Tile Grid filling full height */}
+              <div className="flex-1 relative overflow-hidden bg-slate-100 dark:bg-zinc-900 min-h-[380px]">
+                <div className="absolute inset-0 w-full h-full overflow-hidden">
                   {(() => {
                     const isAllMode = yearNode === "All";
                     const activePin = !isAllMode ? pins[activeIndex] : null;

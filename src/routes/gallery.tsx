@@ -528,12 +528,15 @@ function GalleryPage() {
             swamiCaptions.push(cap);
           });
         });
-        if (swamiImages.length === 0) return null;
+        const finalImages = swamiImages.length > 0 ? swamiImages : ["/images/placeholder-swaminathan.jpg"];
+        const finalCaptions = swamiCaptions.length > 0
+          ? swamiCaptions
+          : ["with Dr. M.S. Swaminathan, M.S. Swaminathan Research Center, Tharamani, Chennai on 28th Mar 2017."];
         return (
           <section className="mx-auto max-w-5xl px-6 mt-10 mb-6">
             <CardImageCarousel
-              images={swamiImages}
-              captions={swamiCaptions}
+              images={finalImages}
+              captions={finalCaptions}
               title="Dr. M.S. Swaminathan Research Center"
               activeColorClass="bg-cyan-500"
             />
