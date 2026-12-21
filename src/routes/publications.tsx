@@ -146,7 +146,7 @@ function PublicationTable({
         </div>
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
+      <div className="mt-4 w-full max-w-full overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-zinc-950 text-white dark:bg-zinc-900 border-b border-zinc-800">
@@ -553,14 +553,14 @@ function PublicationsPage() {
             return (
               <div className="grid gap-6 lg:grid-cols-12 items-stretch">
                 {nationalGroup && (
-                  <div className="lg:col-span-6 flex flex-col">
+                  <div className="lg:col-span-6 flex flex-col min-w-0">
                     <PublicationCarouselCard group={nationalGroup} splitDual />
                   </div>
                 )}
                 {rightGroups.length > 0 && (
-                  <div className="lg:col-span-6 flex flex-col gap-6 justify-between">
+                  <div className="lg:col-span-6 flex flex-col gap-6 justify-between min-w-0">
                     {rightGroups.map((group) => (
-                      <div key={group.id} className="flex-1">
+                      <div key={group.id} className="flex-1 min-w-0">
                         <PublicationCarouselCard group={group} />
                       </div>
                     ))}
