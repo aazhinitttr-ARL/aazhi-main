@@ -906,7 +906,15 @@ function ResearchPage() {
       const matchesStatus = projectStatus === "All" || p.status === projectStatus;
 
       return matchesSearch && matchesAgency && matchesStatus;
-    }).sort((a: any, b: any) => parseDateSafe(b.period || b.date || b.year || "") - parseDateSafe(a.period || a.date || a.year || ""));
+    }).sort((a: any, b: any) => {
+      const getLatestYear = (item: any) => {
+        const raw = String(item.duration || item.period || item.date || item.year || "");
+        const years = raw.match(/\b(?:19|20)\d{2}\b/g);
+        if (years && years.length > 0) return Math.max(...years.map(Number));
+        return parseDateSafe(raw);
+      };
+      return getLatestYear(b) - getLatestYear(a);
+    });
   }, [PROJECTS_DATABASE, projectSearch, projectAgency, projectStatus]);
 
   // Filtered equipment list
