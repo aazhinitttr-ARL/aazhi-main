@@ -1080,14 +1080,14 @@ const sectionRecs = filteredRecords
         {sectionRecs.map((rec) => (
           <div
             key={rec.id}
-            className={`rounded-xl border border-border bg-card p-4 transition duration-300 hover:scale-[1.02] hover:shadow-xs select-none group ${borderThemeClass}`}
+            className={`rounded-xl border-2 bg-card p-4 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/10 select-none group ${borderThemeClass}`}
           >
             <div className="relative mb-3 rounded-lg overflow-hidden border border-border bg-muted">
               {rec.thumbnail ? (
                 <img
                   src={resolveAssetUrl(rec.thumbnail)}
                   alt={rec.title}
-                  className="w-full h-44 object-cover"
+                  className="w-full h-44 object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                   loading="lazy"
                 />
               ) : (
