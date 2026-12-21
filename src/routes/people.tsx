@@ -16,7 +16,7 @@ import {
   Users,
   Briefcase,
   Award,
-  Sparkles,
+  Users,
   BookOpen,
   Calendar,
   Clock,
@@ -1436,7 +1436,7 @@ function PeoplePage() {
       { label: "PhD Graduates", count: PHD_GRADUATES.length + PHD_GRADUATES_PAST.length, icon: Award, theme: "emerald", id: "phd" },
       { label: "UG Alumni", count: UG_ALUMNI.length + UG_ALUMNI_PAST.length, icon: Users, theme: "blue", id: "ug-alumni" },
       { label: "PG Alumni", count: PG_ALUMNI.length + PG_ALUMNI_PAST.length, icon: Users, theme: "blue", id: "pg-alumni" },
-      { label: "Interns", count: INTERNSHIPS.length + INTERNSHIPS_PAST.length, icon: Sparkles, theme: "cyan", id: "interns" }
+      { label: "Interns", count: INTERNSHIPS.length + INTERNSHIPS_PAST.length, icon: Users, theme: "cyan", id: "interns" }
     ];
   }, [TEAM_MEMBERS, TEAM_MEMBERS_PAST, RESEARCH_SCHOLARS, RESEARCH_SCHOLARS_PAST, PROJECT_STAFF, PROJECT_STAFF_PAST, PHD_GRADUATES, PHD_GRADUATES_PAST, UG_ALUMNI, UG_ALUMNI_PAST, PG_ALUMNI, PG_ALUMNI_PAST, INTERNSHIPS, INTERNSHIPS_PAST]);
 

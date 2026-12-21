@@ -19,7 +19,6 @@ import {
   Anchor,
   Layers,
   FlaskConical,
-  Sparkles,
   BookOpen,
   Users,
   ArrowRight,
@@ -137,7 +136,7 @@ const FACILITIES_CATEGORIES: FacilityCategory[] = [
 
 function EquipmentModalContent({ item }: { item: any }) {
   const [activeImgIdx, setActiveImgIdx] = useState(0);
-  
+
   const specsArray = useMemo(() => {
     if (!item.specs) return [];
     if (Array.isArray(item.specs)) return item.specs;
@@ -168,7 +167,7 @@ function EquipmentModalContent({ item }: { item: any }) {
 
   const appsArray = useMemo(() => {
     if (!item.applications) return [];
-    
+
     let rawList: any[] = [];
     if (Array.isArray(item.applications)) {
       rawList = item.applications;
@@ -208,9 +207,8 @@ function EquipmentModalContent({ item }: { item: any }) {
             {galleryImages.map((img: string, idx: number) => (
               <div
                 key={idx}
-                className={`absolute inset-0 transition-opacity duration-500 ${
-                  idx === activeImgIdx ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-                }`}
+                className={`absolute inset-0 transition-opacity duration-500 ${idx === activeImgIdx ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+                  }`}
               >
                 <img
                   src={resolveAssetUrl(img)}
@@ -240,9 +238,8 @@ function EquipmentModalContent({ item }: { item: any }) {
                     <button
                       key={idx}
                       onClick={() => setActiveImgIdx(idx)}
-                      className={`h-1.5 rounded-full transition-all ${
-                        idx === activeImgIdx ? "w-4 bg-white" : "w-1.5 bg-white/50 hover:bg-white"
-                      }`}
+                      className={`h-1.5 rounded-full transition-all ${idx === activeImgIdx ? "w-4 bg-white" : "w-1.5 bg-white/50 hover:bg-white"
+                        }`}
                       aria-label={`Go to slide ${idx + 1}`}
                     />
                   ))}
@@ -250,7 +247,7 @@ function EquipmentModalContent({ item }: { item: any }) {
               </>
             )}
           </div>
-          
+
           {/* Thumbnails below main image */}
           {galleryImages.length > 1 && (
             <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -258,9 +255,8 @@ function EquipmentModalContent({ item }: { item: any }) {
                 <button
                   key={idx}
                   onClick={() => setActiveImgIdx(idx)}
-                  className={`relative h-12 w-20 shrink-0 rounded-lg overflow-hidden border transition-all ${
-                    idx === activeImgIdx ? "border-cyan-500 ring-2 ring-cyan-500/20" : "border-border/60 opacity-60 hover:opacity-100"
-                  }`}
+                  className={`relative h-12 w-20 shrink-0 rounded-lg overflow-hidden border transition-all ${idx === activeImgIdx ? "border-cyan-500 ring-2 ring-cyan-500/20" : "border-border/60 opacity-60 hover:opacity-100"
+                    }`}
                 >
                   <img src={resolveAssetUrl(img)} alt="thumbnail" className="h-full w-full object-cover" />
                 </button>
@@ -378,7 +374,7 @@ function DetailModal({ item, type, onClose }: DetailModalProps) {
     ? (item.fullDescription || item.description || "")
     : (item.description || "");
   const hasOverview = !!(modalDescription || item.purpose);
-  
+
   const hasProjectDetails = !!(
     item.fundingAgency ||
     item.amount ||
@@ -526,7 +522,7 @@ function DetailModal({ item, type, onClose }: DetailModalProps) {
                   <ul className="grid gap-2 sm:grid-cols-2">
                     {teamArray.map((member: string, mIdx: number) => (
                       <li key={mIdx} className="flex items-center gap-2 text-xs text-text-secondary bg-secondary/30 px-3 py-2 rounded-lg border border-border/10">
-                        
+
                         <span className="font-medium text-foreground">{member}</span>
                       </li>
                     ))}
@@ -647,7 +643,7 @@ function DetailModal({ item, type, onClose }: DetailModalProps) {
                   <ul className="grid gap-2 sm:grid-cols-2">
                     {teamArray.map((member: string, mIdx: number) => (
                       <li key={mIdx} className="flex items-center gap-2 text-xs text-text-secondary bg-secondary/30 px-3 py-2 rounded-lg border border-border/10">
-                        
+
                         <span className="font-medium text-foreground">{member}</span>
                       </li>
                     ))}
@@ -661,7 +657,6 @@ function DetailModal({ item, type, onClose }: DetailModalProps) {
                   <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#800020] font-mono">Publications</h4>
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-secondary/15 rounded-xl border border-border/30">
                     <div className="flex items-center gap-3">
-                      <Sparkles className="h-5 w-5 text-[#800020] animate-pulse" />
                       <div className="text-left">
                         <div className="text-base font-black text-[#800020] leading-none">{item.publicationCount}</div>
                         <span className="text-5xs font-bold text-text-secondary uppercase tracking-wider">Publications Produced</span>
@@ -930,8 +925,8 @@ function ResearchPage() {
       const tagsArray = Array.isArray(fa.equipmentTags)
         ? fa.equipmentTags
         : typeof fa.equipmentTags === "string"
-        ? fa.equipmentTags.split(",").map((t: string) => t.trim()).filter(Boolean)
-        : [];
+          ? fa.equipmentTags.split(",").map((t: string) => t.trim()).filter(Boolean)
+          : [];
 
       const matchesSearch =
         String(fa.title ?? "").toLowerCase().includes(q) ||
@@ -1021,7 +1016,7 @@ function ResearchPage() {
     } else if (id === "student-projects-header") {
       setExpandedProjects(prev => ({ ...prev, student: true }));
     }
-    
+
     setTimeout(() => {
       const el = document.getElementById(id);
       if (el) {
@@ -1078,10 +1073,10 @@ function ResearchPage() {
             gear: Array.isArray(fa.equipmentTags)
               ? fa.equipmentTags
               : typeof fa.equipmentTags === "string"
-              ? fa.equipmentTags.split(",").map((t: string) => t.trim()).filter(Boolean)
-              : Array.isArray(fa.gear)
-              ? fa.gear
-              : [],
+                ? fa.equipmentTags.split(",").map((t: string) => t.trim()).filter(Boolean)
+                : Array.isArray(fa.gear)
+                  ? fa.gear
+                  : [],
             images: fa.images || [],
           }))}
           onOpenDetail={(item) => {
@@ -1149,9 +1144,8 @@ function ResearchPage() {
                         <div
                           key={proj.id}
                           onClick={() => openDetail(proj, "project")}
-                          className={`p-5 hover:bg-zinc-50 dark:hover:bg-zinc-900/60 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                            isOngoing ? "border-l-2 border-l-teal-700 dark:border-l-teal-400" : ""
-                          }`}
+                          className={`p-5 hover:bg-zinc-50 dark:hover:bg-zinc-900/60 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${isOngoing ? "border-l-2 border-l-teal-700 dark:border-l-teal-400" : ""
+                            }`}
                         >
                           <div className="space-y-1 min-w-0 flex-1">
                             <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -1180,10 +1174,9 @@ function ResearchPage() {
                               </div>
                             )}
                             {proj.status && (
-                              <div className={`text-xs font-medium inline-flex items-center gap-1.5 sm:justify-end ${
-                                isOngoing ? "text-amber-600 dark:text-amber-400" : "text-zinc-500 dark:text-zinc-400"
-                              }`}>
-                                
+                              <div className={`text-xs font-medium inline-flex items-center gap-1.5 sm:justify-end ${isOngoing ? "text-amber-600 dark:text-amber-400" : "text-zinc-500 dark:text-zinc-400"
+                                }`}>
+
                                 {proj.status}
                               </div>
                             )}
@@ -1255,16 +1248,14 @@ function ResearchPage() {
                       return list.map((proj) => (
                         <div key={proj.id} className="relative group">
                           {/* Timeline Bullet */}
-                          <span className={`absolute -left-[31px] md:-left-[39px] top-1.5 h-4.5 w-4.5 rounded-full border bg-card flex items-center justify-center transition duration-300 ${
-                            proj.status === "Coursework Completed" ? "border-amber-500 ring-4 ring-amber-500/10" :
-                            proj.status === "Thesis Submitted" || proj.status === "Completed" ? "border-cyan-500 ring-4 ring-cyan-500/10" :
-                            "border-emerald-500 ring-4 ring-emerald-500/10"
-                          }`}>
-                            <span className={`h-2 w-2 rounded-full ${
-                              proj.status === "Coursework Completed" ? "bg-amber-500" :
-                              proj.status === "Thesis Submitted" || proj.status === "Completed" ? "bg-cyan-500" :
-                              "bg-emerald-500"
-                            }`} />
+                          <span className={`absolute -left-[31px] md:-left-[39px] top-1.5 h-4.5 w-4.5 rounded-full border bg-card flex items-center justify-center transition duration-300 ${proj.status === "Coursework Completed" ? "border-amber-500 ring-4 ring-amber-500/10" :
+                              proj.status === "Thesis Submitted" || proj.status === "Completed" ? "border-cyan-500 ring-4 ring-cyan-500/10" :
+                                "border-emerald-500 ring-4 ring-emerald-500/10"
+                            }`}>
+                            <span className={`h-2 w-2 rounded-full ${proj.status === "Coursework Completed" ? "bg-amber-500" :
+                                proj.status === "Thesis Submitted" || proj.status === "Completed" ? "bg-cyan-500" :
+                                  "bg-emerald-500"
+                              }`} />
                           </span>
                           <div
                             onClick={() => {
@@ -1284,7 +1275,7 @@ function ResearchPage() {
                                   </p>
                                 )}
                               </div>
-                              
+
                               {(proj.projectSummary || proj.description) && (
                                 <p className="text-4xs text-text-muted leading-relaxed font-sans line-clamp-3">
                                   {proj.projectSummary || proj.description}
@@ -1298,11 +1289,10 @@ function ResearchPage() {
                                   </span>
                                 )}
                                 {proj.status && (
-                                  <span className={`rounded-sm px-2 py-0.5 text-5xs font-semibold uppercase tracking-wide border ${
-                                    proj.status === "Coursework Completed" ? "bg-amber-500/10 text-amber-500 border-amber-500/20" :
-                                    proj.status === "Thesis Submitted" || proj.status === "Completed" ? "bg-cyan-500/10 text-[#800020] border-cyan-500/20" :
-                                    "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
-                                  }`}>
+                                  <span className={`rounded-sm px-2 py-0.5 text-5xs font-semibold uppercase tracking-wide border ${proj.status === "Coursework Completed" ? "bg-amber-500/10 text-amber-500 border-amber-500/20" :
+                                      proj.status === "Thesis Submitted" || proj.status === "Completed" ? "bg-cyan-500/10 text-[#800020] border-cyan-500/20" :
+                                        "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                                    }`}>
                                     {proj.status}
                                   </span>
                                 )}

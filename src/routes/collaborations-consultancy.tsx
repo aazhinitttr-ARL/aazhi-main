@@ -15,7 +15,7 @@ import {
   ChevronRight,
   ExternalLink,
   Info,
-  Sparkles,
+  Handshake,
   Wrench,
 } from "lucide-react";
 import { getDatasetRecords, DATA_SEEDS, useDatasetRecords, useSiteSettings } from "@/lib/admin-store";
@@ -345,7 +345,7 @@ function CollaborationsPage() {
   }, [searchQuery, consultancyInstitutions]);
 
   const navItems = [
-    { label: "Consortium Invitation", id: "invitation", icon: Sparkles, count: undefined, theme: "emerald" as const },
+    { label: "Consortium Invitation", id: "invitation", icon: Handshake, count: undefined, theme: "emerald" as const },
     { label: "MoUs", id: "mous", icon: Handshake, count: mouRecords.length, theme: "emerald" as const },
     { label: "Partner Institutions", id: "institutions", icon: Building2, count: filteredInstitutions.length, theme: "indigo" as const },
     { label: "Consultancy Activities", id: "activities", icon: Activity, count: consultancyActivities.length, theme: "cyan" as const }

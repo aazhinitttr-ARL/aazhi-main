@@ -7,7 +7,6 @@ import {
   Anchor,
   Layers,
   Calendar,
-  Sparkles,
   Search,
   X,
   ChevronLeft,
@@ -87,7 +86,6 @@ function ElegantPlaceholder({ category, title }: PlaceholderProps) {
   return (
     <div className={`w-full h-44 rounded-lg bg-gradient-to-br ${bgGradient} border flex flex-col items-center justify-center p-4 text-center select-none overflow-hidden relative group-hover:scale-[1.01] transition duration-300`}>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:10px_10px] opacity-40" />
-      <Sparkles className="h-6 w-6 mb-2 opacity-75 animate-pulse" />
       <span className="text-[10px] font-mono uppercase tracking-widest opacity-60">ARL Archive</span>
       <span className="text-[9px] font-semibold text-text-muted mt-1.5 leading-snug line-clamp-2 px-2">{cleanCaptionOrText(title, category)}</span>
     </div>
@@ -296,7 +294,6 @@ function MediaModal({ item, onClose }: MediaModalProps) {
           ) : (
             /* Image absent: Show themed elegant fallback inside lightbox */
             <div className="w-full h-full bg-gradient-to-br from-indigo-950/50 via-slate-900 to-indigo-950/50 flex flex-col items-center justify-center text-center p-6 select-none text-indigo-400">
-              <Sparkles className="h-10 w-10 mb-2 opacity-70 animate-pulse" />
               <span className="text-xs font-mono uppercase tracking-widest text-text-muted">No Media Uploaded</span>
               <p className="text-[10px] text-text-muted mt-2 max-w-xs leading-relaxed">
                 Images will appear here automatically once uploaded through the Admin Panel.
@@ -476,7 +473,7 @@ function GalleryPage() {
 
   // Dynamic navigation items based on sortedSections
   const navItems = useMemo(() => {
-    const icons = [ImageIcon, Anchor, Layers, Calendar, Sparkles];
+    const icons = [ImageIcon, Anchor, Layers, Calendar, ImageIcon];
     const themes = ["sky", "emerald", "teal", "cyan", "indigo"] as const;
     return sortedSections.map((sec, idx) => {
       const count = GALLERY_RECORDS.filter(r => r.sectionId === sec.id).length;
