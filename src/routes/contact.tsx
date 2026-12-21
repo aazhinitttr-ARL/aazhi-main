@@ -181,7 +181,7 @@ function ContactPage() {
           <div className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-teal-950/20 via-background to-background p-6 md:p-8 space-y-5">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_bottom_right,rgba(20,184,166,0.08),rgba(255,255,255,0))]" />
             <div className="relative z-10 space-y-4 text-center sm:text-left">
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-5xs font-bold bg-teal-500/10 text-teal-500 border border-teal-500/25 uppercase font-mono tracking-wider">
+              <span className="inline-flex items-center px-2 py-0.5 rounded text-5xs font-extrabold bg-[#800020]/10 text-[#800020] border border-[#800020]/25 uppercase font-mono tracking-wider">
                 Explore Laboratory Ecosystem
               </span>
               <h3 className="text-lg font-black text-foreground">
@@ -192,18 +192,23 @@ function ContactPage() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-3 pt-3">
-                <Link
-                  to="/collaborations-consultancy"
-                  className="inline-flex items-center justify-center gap-1.5 px-4.5 py-2.5 rounded-xl border border-border bg-card hover:bg-secondary hover:text-teal-500 transition cursor-pointer text-2xs font-bold uppercase tracking-wider"
-                >
-                  Collaborations & Consultancy <Briefcase className="h-3.5 w-3.5 text-teal-500 shrink-0" />
-                </Link>
-                <Link
-                  to="/research"
-                  className="inline-flex items-center justify-center gap-1.5 px-4.5 py-2.5 rounded-xl bg-teal-500 text-teal-950 hover:bg-teal-600 transition cursor-pointer text-2xs font-bold uppercase tracking-wider"
-                >
-                  Research & Facilities <GraduationCap className="h-3.5 w-3.5 shrink-0" />
-                </Link>
+                {settings.joinUsLink ? (
+                  <a
+                    href={settings.joinUsLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-xl bg-[#800020] text-white hover:bg-[#800020]/90 transition cursor-pointer text-2xs font-bold uppercase tracking-wider"
+                  >
+                    Join Us
+                  </a>
+                ) : (
+                  <Link
+                    to="/collaborations-consultancy"
+                    className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-xl bg-[#800020] text-white hover:bg-[#800020]/90 transition cursor-pointer text-2xs font-bold uppercase tracking-wider"
+                  >
+                    Join Us
+                  </Link>
+                )}
               </div>
             </div>
           </div>

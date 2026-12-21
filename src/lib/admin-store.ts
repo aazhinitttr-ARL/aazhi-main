@@ -80,6 +80,7 @@ export interface SiteSettings {
   longitude?: string;
   address?: string;
   additionalAddress?: string;
+  joinUsLink?: string;
 
   // Dynamic Page Heroes configurations
   researchHero?: PageHeroConfig;

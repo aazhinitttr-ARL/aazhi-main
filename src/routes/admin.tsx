@@ -5191,6 +5191,19 @@ function Admin() {
                       Shown as the second address card on the Contact page. Leave blank to mirror the Postal Address.
                     </span>
                   </div>
+                  <label className="block space-y-1">
+                    <span className="text-[10px] font-bold text-text-muted uppercase">Join Us Button Link (Internship Application URL)</span>
+                    <input
+                      type="url"
+                      placeholder="https://forms.google.com/..."
+                      value={settings.joinUsLink || ""}
+                      onChange={(e) => saveSettings({ ...settings, joinUsLink: e.target.value })}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    />
+                    <span className="text-[10px] text-text-muted leading-relaxed block mt-1">
+                      Redirecting link for the &quot;JOIN US&quot; button on the Contact page (e.g. internship application form). Leave blank to link to Collaborations &amp; Consultancy.
+                    </span>
+                  </label>
                 </div>
               </div>
 
