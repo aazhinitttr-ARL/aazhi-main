@@ -511,7 +511,13 @@ function GalleryPage() {
 
       {/* Featured M.S. Swaminathan Carousel (Research-page banner format) */}
       {(() => {
+        const swamiSectionIds = new Set(
+          (sections || [])
+            .filter((s: any) => /swaminathan|viswanathan/i.test(s.name || ""))
+            .map((s: any) => s.id)
+        );
         const swamiItems = GALLERY_RECORDS.filter((item: any) =>
+          swamiSectionIds.has(item.sectionId) ||
           /swaminathan|viswanathan/i.test(`${item.title || ""} ${item.description || ""} ${item.caption || ""}`)
         );
         const swamiImages: string[] = [];
@@ -528,15 +534,12 @@ function GalleryPage() {
             swamiCaptions.push(cap);
           });
         });
-        const finalImages = swamiImages.length > 0 ? swamiImages : ["/images/placeholder-swaminathan.jpg"];
-        const finalCaptions = swamiCaptions.length > 0
-          ? swamiCaptions
-          : ["with Dr. M.S. Swaminathan, M.S. Swaminathan Research Center, Tharamani, Chennai on 28th Mar 2017."];
+        if (swamiImages.length === 0) return null;
         return (
           <section className="mx-auto max-w-5xl px-6 mt-10 mb-6">
             <CardImageCarousel
-              images={finalImages}
-              captions={finalCaptions}
+              images={swamiImages}
+              captions={swamiCaptions}
               title="Dr. M.S. Swaminathan Research Center"
               activeColorClass="bg-cyan-500"
             />
