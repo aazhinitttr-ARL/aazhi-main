@@ -98,7 +98,7 @@ function ElegantPlaceholder({ category, title }: PlaceholderProps) {
 export function cleanCaptionOrText(text: string | undefined, sectionName: string, sectionId?: string): string {
   if (!text) return "";
   let cleaned = text.trim();
-  cleaned = cleaned.replace(/\bmou\s+(?:with\s+)?(?=.*viswanathan)/i, "");
+  cleaned = cleaned.replace(/\bmou\s+(?:with\s+)?(?=.*(?:viswanathan|swaminathan))/i, "");
   
   const bases = [
     sectionName,
@@ -1031,7 +1031,7 @@ const sectionRecs = filteredRecords
     >
       <div className="border-b border-border/25 pb-2 flex items-center justify-between">
         <h2 className="text-xl font-bold tracking-tight text-foreground font-sans">
-          {sec.name}
+          {sec.name.replace(/\bmou\s+(?:with\s+)?(?=.*(?:viswanathan|swaminathan))/i, "")}
         </h2>
 
         <span
