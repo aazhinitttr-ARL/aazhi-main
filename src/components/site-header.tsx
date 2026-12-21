@@ -226,7 +226,7 @@ function MainNav() {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-[1000] border-b border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-6">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-6 py-3">
         <nav aria-label="Main navigation" className="flex min-w-0 flex-1">
           <MainNav />
         </nav>
