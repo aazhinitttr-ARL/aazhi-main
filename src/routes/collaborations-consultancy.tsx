@@ -182,7 +182,7 @@ function UnifiedDetailModal({ item, themeColor, onClose }: DetailModalProps) {
 
         {/* Modal Header */}
         <div className="space-y-2 pr-8 font-sans">
-          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-5xs font-bold uppercase tracking-wider border ${currentTheme.bg} ${currentTheme.text} ${currentTheme.border}`}>
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-5xs font-bold uppercase tracking-wider bg-black text-white border border-black">
             {item.researchFocus ? "Memorandum of Understanding" : item.purpose ? "Consultancy Activity" : "Partner Institution"}
           </span>
           <h3 className="text-lg font-black leading-snug text-foreground">

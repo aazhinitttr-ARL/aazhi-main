@@ -742,11 +742,7 @@ function PersonDetailModal({ item, themeColor, onClose }: DetailModalProps) {
               </p>
             )}
             {item.status && item.roleCategory !== "scholar" && (
-              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-5xs font-bold uppercase tracking-wider border ${
-                item.status === "Completed" ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20" :
-                item.status === "Thesis Submitted" ? "bg-cyan-500/10 text-cyan-500 border-cyan-500/20" :
-                "bg-amber-500/10 text-amber-500 border-amber-500/20"
-              }`}>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-5xs font-bold uppercase tracking-wider bg-black text-white border border-black">
                 {item.status}
               </span>
             )}
@@ -947,7 +943,6 @@ function PersonDetailModal({ item, themeColor, onClose }: DetailModalProps) {
                     <ul className="space-y-1.5 mt-1">
                       {item.associatedProjects.map((proj: string, pIdx: number) => (
                         <li key={pIdx} className="flex items-start gap-2 text-text-secondary leading-snug">
-                          <span className={`h-1.5 w-1.5 rounded-full mt-1 shrink-0 bg-cyan-500`} />
                           <span className="font-medium">{proj}</span>
                         </li>
                       ))}
@@ -1676,33 +1671,62 @@ function PeoplePage() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
-            {filteredFaculty.map((member) => (
-              <PassportPersonCard
-                key={member.id}
-                name={member.name}
-                role={member.designation}
-                institution={member.institution}
-                description={member.department}
-                imageUrl={member.imageUrl}
-                link={member.link}
-                themeColor="indigo"
-                onClick={() => openDetail(member, "indigo")}
-              />
-            ))}
-            {filteredFaculty.length === 0 && (
-              <div className="col-span-4 text-center text-text-muted text-xs py-6">
-                {TEAM_MEMBERS.length === 0 ? "No records available." : "No active faculty members found."}
+          {(() => {
+            const leadFaculty = filteredFaculty.filter((m) => /sakthivel/i.test(m.name || ""));
+            const otherFaculty = filteredFaculty.filter((m) => !/sakthivel/i.test(m.name || ""));
+            return (
+              <div className="space-y-6">
+                {leadFaculty.length > 0 && (
+                  <div className="flex justify-center">
+                    <div className="w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(25%-0.75rem)]">
+                      {leadFaculty.slice(0, 1).map((member) => (
+                        <PassportPersonCard
+                          key={member.id}
+                          name={member.name}
+                          role={member.designation}
+                          institution={member.institution}
+                          description={member.department}
+                          imageUrl={member.imageUrl}
+                          link={member.link}
+                          themeColor="indigo"
+                          onClick={() => openDetail(member, "indigo")}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {(otherFaculty.length > 0 || leadFaculty.length > 1) && (
+                  <div className="flex flex-wrap justify-center gap-4 [&>*]:w-full [&>*]:sm:w-[calc(50%-0.5rem)] [&>*]:md:w-[calc(25%-0.75rem)]">
+                    {[...leadFaculty.slice(1), ...otherFaculty].map((member) => (
+                      <PassportPersonCard
+                        key={member.id}
+                        name={member.name}
+                        role={member.designation}
+                        institution={member.institution}
+                        description={member.department}
+                        imageUrl={member.imageUrl}
+                        link={member.link}
+                        themeColor="indigo"
+                        onClick={() => openDetail(member, "indigo")}
+                      />
+                    ))}
+                  </div>
+                )}
+                {filteredFaculty.length === 0 && (
+                  <div className="text-center text-text-muted text-xs py-6">
+                    {TEAM_MEMBERS.length === 0 ? "No records available." : "No active faculty members found."}
+                  </div>
+                )}
               </div>
-            )}
-          </div>
+            );
+          })()}
 
           {TEAM_MEMBERS_PAST.length > 0 && (
             <div className="mt-8 space-y-4 pt-6 border-t border-border/20">
               <h3 className="text-sm font-bold tracking-tight text-text-secondary font-sans">
                 Past Contributors (Faculty)
               </h3>
-              <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+              <div className="flex flex-wrap justify-center gap-4 [&>*]:w-full [&>*]:sm:w-[calc(50%-0.5rem)] [&>*]:md:w-[calc(25%-0.75rem)]">
                 {filteredFacultyPast.map((member) => (
                   <PassportPersonCard
                     key={member.id}
@@ -1757,7 +1781,7 @@ function PeoplePage() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+          <div className="flex flex-wrap justify-center gap-4 [&>*]:w-full [&>*]:sm:w-[calc(50%-0.5rem)] [&>*]:md:w-[calc(25%-0.75rem)]">
             {filteredScholars.map((scholar) => (
               <PassportPersonCard
                 key={scholar.id}
@@ -1788,7 +1812,7 @@ function PeoplePage() {
               <h3 className="text-sm font-bold tracking-tight text-text-secondary font-sans">
                 Past Contributors (Research Scholars)
               </h3>
-              <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+              <div className="flex flex-wrap justify-center gap-4 [&>*]:w-full [&>*]:sm:w-[calc(50%-0.5rem)] [&>*]:md:w-[calc(25%-0.75rem)]">
                 {filteredScholarsPast.map((scholar) => (
                   <PassportPersonCard
                     key={scholar.id}
@@ -1824,7 +1848,7 @@ function PeoplePage() {
             <h2 className="text-xl font-bold tracking-tight text-foreground mt-0.5 font-sans">Graduated Doctoral Scholars</h2>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+          <div className="flex flex-wrap justify-center gap-4 [&>*]:w-full [&>*]:sm:w-[calc(50%-0.5rem)] [&>*]:md:w-[calc(25%-0.75rem)]">
             {PHD_GRADUATES.map((grad) => (
               <PassportPersonCard
                 key={grad.id}
@@ -1855,7 +1879,7 @@ function PeoplePage() {
               <h3 className="text-sm font-bold tracking-tight text-text-secondary font-sans">
                 Past Contributors (PhD Graduates)
               </h3>
-              <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+              <div className="flex flex-wrap justify-center gap-4 [&>*]:w-full [&>*]:sm:w-[calc(50%-0.5rem)] [&>*]:md:w-[calc(25%-0.75rem)]">
                 {PHD_GRADUATES_PAST.map((grad) => (
                   <PassportPersonCard
                     key={grad.id}
@@ -1891,7 +1915,7 @@ function PeoplePage() {
             <h2 className="text-xl font-bold tracking-tight text-foreground mt-0.5 font-sans">Project Staff</h2>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+          <div className="flex flex-wrap justify-center gap-4 [&>*]:w-full [&>*]:sm:w-[calc(50%-0.5rem)] [&>*]:md:w-[calc(25%-0.75rem)]">
             {PROJECT_STAFF.map((staff) => (
               <PassportPersonCard
                 key={staff.id}
@@ -1916,7 +1940,7 @@ function PeoplePage() {
               <h3 className="text-sm font-bold tracking-tight text-text-secondary font-sans">
                 Past Contributors (Project Staff)
               </h3>
-              <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+              <div className="flex flex-wrap justify-center gap-4 [&>*]:w-full [&>*]:sm:w-[calc(50%-0.5rem)] [&>*]:md:w-[calc(25%-0.75rem)]">
                 {PROJECT_STAFF_PAST.map((staff) => (
                   <PassportPersonCard
                     key={staff.id}
