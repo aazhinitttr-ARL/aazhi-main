@@ -232,7 +232,7 @@ function AwardColumn({
         </select>
         <button
           type="button"
-          onClick={() => exportToPdf(filtered, EXPORT_FIELDS, title, `${exportName}.pdf`)}
+          onClick={() => exportToPdf(title, filtered, EXPORT_FIELDS, `${exportName}.pdf`)}
           className="inline-flex items-center gap-1 rounded-lg border border-border bg-card hover:bg-secondary px-2.5 py-1.5 text-xs font-medium text-foreground transition cursor-pointer"
         >
           <FileText className="h-3.5 w-3.5 text-[#800020]" /> PDF

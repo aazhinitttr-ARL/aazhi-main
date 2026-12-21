@@ -45,6 +45,9 @@ export interface SiteSettings {
   navCornerLogo?: string;
   navCornerTitle?: string;
   navCornerSubtitle?: string;
+  adminHeaderLogo?: string;
+  adminHeaderTitle?: string;
+  adminHeaderSubtitle?: string;
   siteName: string;
   siteDescription: string;
   contactEmail: string;
