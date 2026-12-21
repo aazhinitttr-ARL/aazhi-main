@@ -6,7 +6,7 @@ import { FieldActivitiesConsole } from "@/components/field-activities-console";
 import { ScientificColloquiaSection } from "@/components/scientific-colloquia-section";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { PageHero } from "@/components/page-hero";
-import { isValidImage, hasContent } from "@/lib/utils";
+import { isValidImage, hasContent, parseDateSafe } from "@/lib/utils";
 import { normalizeImages } from "@/lib/media-normalizer";
 import { ModalImageCarousel } from "@/components/modal-image-carousel";
 import { CardImageCarousel } from "@/components/card-image-carousel";
@@ -906,7 +906,7 @@ function ResearchPage() {
       const matchesStatus = projectStatus === "All" || p.status === projectStatus;
 
       return matchesSearch && matchesAgency && matchesStatus;
-    }).sort((a, b) => parseDateSafe(b.period || b.date || b.year || "") - parseDateSafe(a.period || a.date || a.year || ""));
+    }).sort((a: any, b: any) => parseDateSafe(b.period || b.date || b.year || "") - parseDateSafe(a.period || a.date || a.year || ""));
   }, [PROJECTS_DATABASE, projectSearch, projectAgency, projectStatus]);
 
   // Filtered equipment list
