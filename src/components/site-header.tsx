@@ -74,14 +74,7 @@ const NAV_ROW_2: NavItem[] = [
       { label: "UG & PG Alumni", hash: "alumni" },
     ],
   },
-  {
-    label: "Gallery",
-    to: "/gallery",
-    subItems: [
-      { label: "Dr. M.S. Swaminathan", hash: "top" },
-      { label: "Photo Archive", hash: "gallery" },
-    ],
-  },
+  { label: "Gallery", to: "/gallery" },
   {
     label: "Collaborations",
     to: "/collaborations-consultancy",
