@@ -402,15 +402,24 @@ function PublicationsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   useEffect(() => {
-    if (tab) {
-      const el = document.getElementById(tab);
-      if (el) {
-        const timer = setTimeout(() => {
-          el.scrollIntoView({ behavior: "smooth" });
-        }, 150);
-        return () => clearTimeout(timer);
+    const syncFromHashOrTab = () => {
+      const hash = typeof window !== "undefined" ? window.location.hash.replace(/^#/, "") : "";
+      const target = hash || tab || "";
+      if (target === "journal" || target === "conference" || target === "book" || target === "all") {
+        setSelectedCategory(target);
       }
-    }
+      if (target) {
+        const el = document.getElementById(target);
+        if (el) {
+          setTimeout(() => {
+            el.scrollIntoView({ behavior: "smooth" });
+          }, 150);
+        }
+      }
+    };
+    syncFromHashOrTab();
+    window.addEventListener("hashchange", syncFromHashOrTab);
+    return () => window.removeEventListener("hashchange", syncFromHashOrTab);
   }, [tab]);
 
   const rawPublications = useMemo(() => {
