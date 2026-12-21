@@ -6,7 +6,7 @@ import { FieldActivitiesConsole } from "@/components/field-activities-console";
 import { ScientificColloquiaSection } from "@/components/scientific-colloquia-section";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { PageHero } from "@/components/page-hero";
-import { isValidImage, hasContent } from "@/lib/utils";
+import { isValidImage, hasContent, parseDateSafe } from "@/lib/utils";
 import { normalizeImages } from "@/lib/media-normalizer";
 import { ModalImageCarousel } from "@/components/modal-image-carousel";
 import { CardImageCarousel } from "@/components/card-image-carousel";
@@ -906,6 +906,14 @@ function ResearchPage() {
       const matchesStatus = projectStatus === "All" || p.status === projectStatus;
 
       return matchesSearch && matchesAgency && matchesStatus;
+    }).sort((a: any, b: any) => {
+      const getStartYear = (item: any) => {
+        const raw = String(item.duration || item.period || item.date || item.year || "");
+        const years = raw.match(/\b(?:19|20)\d{2}\b/g);
+        if (years && years.length > 0) return Number(years[0]);
+        return parseDateSafe(raw);
+      };
+      return getStartYear(b) - getStartYear(a);
     });
   }, [PROJECTS_DATABASE, projectSearch, projectAgency, projectStatus]);
 

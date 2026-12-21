@@ -142,7 +142,50 @@ function AcademicTable({
   </div>
 </div>
 
-      <div className="mt-4 orl-table-container">
+      {/* Mobile Card View (fits 100% width, no horizontal scroll) */}
+      <div className="mt-4 space-y-3 md:hidden">
+        {pagedItems.map((item) => {
+          const venue = item.institution || item.venue || item.organization || item.department || "";
+          const roleOrType = item.role || item.type || item.category || "";
+          return (
+            <div
+              key={item.id}
+              className="rounded-lg border border-border bg-card p-3.5 space-y-1.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center rounded bg-zinc-950 text-white dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-bold tabular-nums">
+                  {item.date || item.year || "—"}
+                </span>
+                {roleOrType && (
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                    {roleOrType}
+                  </span>
+                )}
+              </div>
+              <h4 className="text-xs font-bold text-foreground leading-snug break-words">
+                {item.title || item.topic || item.name}
+              </h4>
+              {venue && (
+                <p className="text-[11px] text-text-secondary leading-snug break-words">
+                  {venue}
+                </p>
+              )}
+              {item.description && (
+                <p className="text-[11px] text-text-muted leading-snug break-words pt-1 border-t border-border/50">
+                  {item.description}
+                </p>
+              )}
+            </div>
+          );
+        })}
+        {pagedItems.length === 0 && (
+          <div className="rounded-lg border border-border bg-card px-4 py-10 text-center text-xs text-text-muted">
+            No records match the current filters.
+          </div>
+        )}
+      </div>
+
+      <div className="hidden md:block mt-4 orl-table-container">
         <table className="orl-table">
           <thead>
             <tr>
