@@ -154,7 +154,7 @@ function AssetUploadInput({
 
   return (
     <div className="p-3 bg-secondary/30 rounded-xl border border-border/60 space-y-2 font-sans text-xs">
-      <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">{label}</span>
+      <span className="text-[10px] font-bold text-black uppercase tracking-wider block">{label}</span>
       
       <div className="flex items-center gap-3">
         {type === "image" && resolvedUrl ? (
@@ -166,11 +166,11 @@ function AssetUploadInput({
             <video src={resolvedUrl} className="h-full w-full object-cover" muted playsInline />
           </div>
         ) : type === "document" && value ? (
-          <div className="flex items-center gap-1.5 bg-secondary px-2.5 py-1.5 rounded-lg border border-border text-4xs font-mono font-bold text-teal-500">
+          <div className="flex items-center gap-1.5 bg-secondary px-2.5 py-1.5 rounded-lg border border-border text-4xs font-mono font-bold text-black">
             <FileText className="h-3.5 w-3.5" /> PDF Reference
           </div>
         ) : (
-          <div className="h-10 w-10 rounded-lg border border-dashed border-border flex items-center justify-center text-text-muted shrink-0 text-3xs">
+          <div className="h-10 w-10 rounded-lg border border-dashed border-border flex items-center justify-center text-black shrink-0 text-black">
             None
           </div>
         )}
@@ -178,7 +178,7 @@ function AssetUploadInput({
         <div className="flex-1 space-y-1">
           <div className="flex gap-2">
             <label className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-4xs font-bold uppercase tracking-wider transition cursor-pointer select-none ${value ? "border-[#561C24] bg-[#561C24] hover:bg-[#43151B] text-white" : "border-border bg-card hover:bg-secondary text-foreground"}`}>
-              <Upload className={`h-3.5 w-3.5 ${value ? "text-white" : "text-teal-500"}`} />
+              <Upload className={`h-3.5 w-3.5 ${value ? "text-white" : "text-black"}`} />
               {loading ? "Uploading..." : value ? "Change File" : "Select File"}
               <input
                 ref={fileInputRef}
@@ -196,7 +196,7 @@ function AssetUploadInput({
                   onChange("");
                   if (fileInputRef.current) fileInputRef.current.value = "";
                 }}
-                className="px-2.5 py-1.5 text-4xs font-bold text-text-muted hover:text-destructive border border-border rounded-lg bg-card uppercase tracking-wider"
+                className="px-2.5 py-1.5 text-4xs font-bold text-black hover:text-black border border-border rounded-lg bg-card uppercase tracking-wider"
               >
                 Clear
               </button>
@@ -215,7 +215,7 @@ function AssetUploadInput({
         />
       )}
 
-      {value && <div className="text-[9px] text-text-muted font-mono truncate">{value}</div>}
+      {value && <div className="text-[9px] text-black font-mono truncate">{value}</div>}
     </div>
   );
 }
@@ -263,7 +263,7 @@ function MultiAssetUploadInput({
 
   return (
     <div className="p-3 bg-secondary/30 rounded-xl border border-border/60 space-y-3 font-sans text-xs">
-      <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">
+      <span className="text-[10px] font-bold text-black uppercase tracking-wider block">
         {label}
       </span>
 
@@ -284,13 +284,13 @@ function MultiAssetUploadInput({
                     />
                   </div>
                 ) : (
-                  <div className="flex items-center gap-1.5 bg-secondary px-2 py-1 rounded border border-border text-[9px] font-mono font-bold text-teal-500 shrink-0">
+                  <div className="flex items-center gap-1.5 bg-secondary px-2 py-1 rounded border border-border text-[9px] font-mono font-bold text-black shrink-0">
                     <FileText className="h-3 w-3" />
                     PDF
                   </div>
                 )}
 
-                <div className="text-[9px] text-text-muted font-mono truncate">
+                <div className="text-[9px] text-black font-mono truncate">
                   {val}
                 </div>
               </div>
@@ -322,7 +322,7 @@ function MultiAssetUploadInput({
                 <button
                   type="button"
                   onClick={() => handleRemoveAsset(idx)}
-                  className="p-1 rounded text-text-muted hover:text-destructive"
+                  className="p-1 rounded text-black hover:text-black"
                   aria-label="Remove asset"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -402,7 +402,7 @@ function ResizingTextarea({
         rows={4}
         className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs outline-none focus:border-teal-500 transition-all leading-relaxed"
       />
-      <div className="flex justify-between items-center text-[10px] text-text-muted font-mono">
+      <div className="flex justify-between items-center text-[10px] text-black font-mono">
         <span>Avoid markup - write in plain text.</span>
         <span>{value.length} / {maxLength} characters</span>
       </div>
@@ -460,14 +460,14 @@ function AttachmentsManager({
 
   return (
     <div className="p-3 bg-secondary/30 rounded-xl border border-border/60 space-y-3 font-sans text-xs">
-      <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">{label}</span>
+      <span className="text-[10px] font-bold text-black uppercase tracking-wider block">{label}</span>
       
       {attachments.length > 0 && (
         <div className="space-y-2">
           {attachments.map((att, idx) => (
             <div key={att.id} className="flex items-center gap-3 p-2 bg-card rounded-lg border border-border">
               <div className="flex items-center gap-2 min-w-0 flex-1">
-                <FileText className="h-4 w-4 text-teal-500 shrink-0" />
+                <FileText className="h-4 w-4 text-black shrink-0" />
                 <div className="min-w-0 flex-1 space-y-1">
                   <input
                     type="text"
@@ -475,13 +475,13 @@ function AttachmentsManager({
                     onChange={(e) => handleRename(idx, e.target.value)}
                     className="w-full bg-transparent border-b border-transparent hover:border-border focus:border-teal-500 px-1 py-0.5 outline-none font-bold text-xs"
                   />
-                  <div className="text-[9px] text-text-muted font-mono truncate">{att.url} ({att.size})</div>
+                  <div className="text-[9px] text-black font-mono truncate">{att.url} ({att.size})</div>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => handleRemove(idx)}
-                className="p-1 rounded text-text-muted hover:text-destructive shrink-0"
+                className="p-1 rounded text-black hover:text-black shrink-0"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -492,7 +492,7 @@ function AttachmentsManager({
 
       <div className="flex items-center gap-2">
         <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-card hover:bg-secondary text-foreground text-4xs font-bold uppercase tracking-wider transition cursor-pointer select-none">
-          <Upload className="h-3.5 w-3.5 text-teal-500" />
+          <Upload className="h-3.5 w-3.5 text-black" />
           {loading ? "Uploading..." : "Attach Document (PDF)"}
           <input
             ref={fileInputRef}
@@ -550,11 +550,11 @@ function PageHeroEditor({
         <div className="flex items-center gap-2.5">
           <div>
             <h4 className="text-xs font-extrabold text-foreground uppercase tracking-wider">{label} Banner Configuration</h4>
-            <p className="text-[10px] text-text-muted mt-0.5 font-normal normal-case">Customize title, subtitle, media, position, and overlay opacity</p>
+            <p className="text-[10px] text-black mt-0.5 font-normal normal-case">Customize title, subtitle, media, position, and overlay opacity</p>
           </div>
         </div>
         <div>
-          {isOpen ? <ChevronUp className="h-4 w-4 text-text-muted" /> : <ChevronDown className="h-4 w-4 text-text-muted" />}
+          {isOpen ? <ChevronUp className="h-4 w-4 text-black" /> : <ChevronDown className="h-4 w-4 text-black" />}
         </div>
       </button>
 
@@ -562,7 +562,7 @@ function PageHeroEditor({
         <div className="p-4 border-t border-border/60 space-y-4 font-sans text-xs">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">Hero Title</label>
+              <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Hero Title</label>
               <input
                 type="text"
                 value={heroConfig.title || ""}
@@ -572,7 +572,7 @@ function PageHeroEditor({
               />
             </div>
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">Hero Subtitle</label>
+              <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Hero Subtitle</label>
               <input
                 type="text"
                 value={heroConfig.subtitle || ""}
@@ -584,7 +584,7 @@ function PageHeroEditor({
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">Hero Description</label>
+            <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Hero Description</label>
             <ResizingTextarea
               value={heroConfig.description || ""}
               onChange={(val) => handleUpdate({ description: val })}
@@ -595,7 +595,7 @@ function PageHeroEditor({
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">Media Type</label>
+              <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Media Type</label>
               <select
                 value={heroConfig.mediaType || "none"}
                 onChange={(e) => handleUpdate({ mediaType: e.target.value as any })}
@@ -608,7 +608,7 @@ function PageHeroEditor({
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">Media Position</label>
+              <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Media Position</label>
               <select
                 value={heroConfig.mediaPosition || "background"}
                 onChange={(e) => handleUpdate({ mediaPosition: e.target.value as any })}
@@ -622,8 +622,8 @@ function PageHeroEditor({
 
             <div className="space-y-1">
               <div className="flex justify-between items-center mb-1">
-                <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">Overlay Opacity</label>
-                <span className="text-[10px] font-mono font-bold text-teal-500">{heroConfig.overlayOpacity ?? 60}%</span>
+                <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Overlay Opacity</label>
+                <span className="text-[10px] font-mono font-bold text-black">{heroConfig.overlayOpacity ?? 60}%</span>
               </div>
               <div className="flex items-center gap-2 py-2">
                 <input
@@ -665,7 +665,7 @@ function AccountManager({
 }) {
   const [email, setEmail] = useState<string>(currentUser?.email || "");
   const [emailPassword, setEmailPassword] = useState("");
-  const [showEmailPassword, setShowEmailPassword] = useState(false);
+  const [showEmailPassword, setShowEmailPassword] = useState(true);
   const [savingEmail, setSavingEmail] = useState(false);
 
   const [currentPassword, setCurrentPassword] = useState("");
@@ -678,7 +678,7 @@ function AccountManager({
   }, [currentUser?.email]);
 
   const inputClass =
-    "w-full rounded-xl border border-[#D6CFD1] bg-[#F5F3F4]/80 px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#5C5557]/60 outline-none focus:border-[#561C24] focus:bg-white focus:ring-2 focus:ring-[#561C24]/15 transition font-sans";
+    "w-full rounded-xl border border-[#D6CFD1] bg-[#F5F3F4]/80 px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-black outline-none focus:border-[#561C24] focus:bg-white focus:ring-2 focus:ring-[#561C24]/15 transition font-sans";
   const labelClass =
     "text-[11px] font-semibold uppercase tracking-[0.08em] text-[#111111] block mb-1.5";
   const buttonClass =
@@ -740,7 +740,7 @@ function AccountManager({
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-[#111111]">My Account</h1>
-        <p className="text-xs text-[#5C5557] mt-1">
+        <p className="text-xs text-black mt-1">
           Update your own login email and password. Signed in as{" "}
           <span className="font-semibold text-[#111111]">{currentUser?.email}</span>.
         </p>
@@ -774,7 +774,7 @@ function AccountManager({
                 type="button"
                 onClick={() => setShowEmailPassword((prev) => !prev)}
                 aria-label={showEmailPassword ? "Hide password" : "Show password"}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5C5557] hover:text-[#111111] transition cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-black hover:text-[#111111] transition cursor-pointer"
               >
                 {showEmailPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -1217,7 +1217,7 @@ function Admin() {
       <div className="flex min-h-screen items-center justify-center bg-[#FAF9F8] text-[#111111] font-sans">
         <div className="flex flex-col items-center gap-3">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#561C24] border-t-transparent" />
-          <p className="text-xs text-[#5C5557] uppercase tracking-widest font-mono">Loading ARL Dashboard...</p>
+          <p className="text-xs text-black uppercase tracking-widest font-mono">Loading ARL Dashboard...</p>
         </div>
       </div>
     );
@@ -1256,12 +1256,12 @@ function Admin() {
         <div className="flex-1 px-6 md:px-8 flex items-center justify-end gap-4 min-w-0">
           <div className="flex items-center gap-2.5 ml-auto">
             <div className="relative hidden md:block">
-              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#5C5557]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-black" />
               <input
                 type="search"
                 placeholder="Search"
                 aria-label="Search CMS"
-                className="w-44 rounded-full border border-[#D6CFD1] bg-white py-1.5 pl-8 pr-3 text-xs text-[#111111] placeholder:text-[#5C5557]/70 outline-none focus:border-[#561C24] transition"
+                className="w-44 rounded-full border border-[#D6CFD1] bg-white py-1.5 pl-8 pr-3 text-xs text-[#111111] placeholder:text-black outline-none focus:border-[#561C24] transition"
               />
             </div>
 
@@ -1269,7 +1269,7 @@ function Admin() {
               type="button"
               onClick={() => setActiveTab("logs")}
               aria-label="Notifications & Audit Logs"
-              className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E6E0E2] bg-white text-[#5C5557] hover:text-[#561C24] transition cursor-pointer"
+              className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E6E0E2] bg-white text-black hover:text-[#561C24] transition cursor-pointer"
             >
               <Bell className="h-3.5 w-3.5" />
             </button>
@@ -1283,11 +1283,11 @@ function Admin() {
                   </div>
                   <div className="text-left leading-tight hidden sm:block">
                     <div className="text-xs font-bold text-[#111111]">{displayName}</div>
-                    <div className="text-[10px] text-[#5C5557] font-medium">{currentUser.role === 'super_admin' ? 'Admin' : currentUser.role === 'editor' ? 'Editor' : 'Viewer'}</div>
+                    <div className="text-[10px] text-black font-medium">{currentUser.role === 'super_admin' ? 'Admin' : currentUser.role === 'editor' ? 'Editor' : 'Viewer'}</div>
                   </div>
                   <button 
                     onClick={handleLogout}
-                    className="p-1 rounded-full hover:bg-[#F5F3F4] text-[#5C5557] hover:text-[#561C24] transition ml-0.5 cursor-pointer"
+                    className="p-1 rounded-full hover:bg-[#F5F3F4] text-black hover:text-[#561C24] transition ml-0.5 cursor-pointer"
                     title="Log Out"
                     aria-label="Log Out"
                   >
@@ -1321,7 +1321,7 @@ function Admin() {
           </div>
           <button 
             onClick={() => setIsSidebarOpen(false)}
-            className="p-1 rounded hover:bg-[#F5F3F4] text-[#5C5557] hover:text-[#111111]"
+            className="p-1 rounded hover:bg-[#F5F3F4] text-black hover:text-[#111111]"
             aria-label="Close menu"
           >
             <X className="h-4.5 w-4.5" />
@@ -1348,7 +1348,7 @@ function Admin() {
                   : "text-[#111111] hover:bg-[#F5F3F4] hover:text-[#561C24]"
               }`}
             >
-              <item.icon className={`h-4 w-4 shrink-0 ${activeTab === item.id ? "text-white" : "text-[#5C5557]"}`} />
+              <item.icon className={`h-4 w-4 shrink-0 ${activeTab === item.id ? "text-white" : "text-black"}`} />
               {item.label}
             </button>
           ))}
@@ -1387,7 +1387,7 @@ function Admin() {
           <div className="space-y-6">
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Home Page Content Manager</h1>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-black mt-1">
                 Customize branding, about sections, facts, titles, background images, quick accesses, and counters on the home screen.
               </p>
             </div>
@@ -1398,7 +1398,7 @@ function Admin() {
               <div className="grid gap-6 sm:grid-cols-2">
                 {/* Navbar Left Corner Photo & Title */}
                 <div className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3 sm:col-span-2">
-                  <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Navbar Left Corner (Photo &amp; Title)</span>
+                  <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Navbar Left Corner (Photo &amp; Title)</span>
                   <div className="grid gap-4 sm:grid-cols-2 items-start">
                     <AssetUploadInput
                       label="Navbar Left Corner Photo"
@@ -1409,7 +1409,7 @@ function Admin() {
                     />
                     <div className="space-y-3">
                       <label className="block space-y-1">
-                        <span className="text-4xs font-bold text-text-muted uppercase">Navbar Left Corner Title</span>
+                        <span className="text-4xs font-bold text-black uppercase">Navbar Left Corner Title</span>
                         <input
                           type="text"
                           value={settings.navCornerTitle || ""}
@@ -1419,7 +1419,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-4xs font-bold text-text-muted uppercase">Navbar Left Corner Sub-Text</span>
+                        <span className="text-4xs font-bold text-black uppercase">Navbar Left Corner Sub-Text</span>
                         <input
                           type="text"
                           value={settings.navCornerSubtitle || ""}
@@ -1434,7 +1434,7 @@ function Admin() {
 
                 {/* Admin Page Header Photo & Title */}
                 <div className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3 sm:col-span-2">
-                  <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Admin Page Header (Photo &amp; Title)</span>
+                  <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Admin Page Header (Photo &amp; Title)</span>
                   <div className="grid gap-4 sm:grid-cols-2 items-start">
                     <AssetUploadInput
                       label="Admin Header Photo"
@@ -1445,7 +1445,7 @@ function Admin() {
                     />
                     <div className="space-y-3">
                       <label className="block space-y-1">
-                        <span className="text-4xs font-bold text-text-muted uppercase">Admin Header Title</span>
+                        <span className="text-4xs font-bold text-black uppercase">Admin Header Title</span>
                         <input
                           type="text"
                           value={settings.adminHeaderTitle || ""}
@@ -1455,7 +1455,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-4xs font-bold text-text-muted uppercase">Admin Header Sub-Text</span>
+                        <span className="text-4xs font-bold text-black uppercase">Admin Header Sub-Text</span>
                         <input
                           type="text"
                           value={settings.adminHeaderSubtitle || ""}
@@ -1470,7 +1470,7 @@ function Admin() {
 
                 {/* Admin Page Header Photo & Title */}
                 <div className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3 sm:col-span-2">
-                  <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Admin Page Header (Photo &amp; Title)</span>
+                  <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Admin Page Header (Photo &amp; Title)</span>
                   <div className="grid gap-4 sm:grid-cols-2 items-start">
                     <AssetUploadInput
                       label="Admin Header Photo"
@@ -1481,7 +1481,7 @@ function Admin() {
                     />
                     <div className="space-y-3">
                       <label className="block space-y-1">
-                        <span className="text-4xs font-bold text-text-muted uppercase">Admin Header Title</span>
+                        <span className="text-4xs font-bold text-black uppercase">Admin Header Title</span>
                         <input
                           type="text"
                           value={settings.adminHeaderTitle || ""}
@@ -1491,7 +1491,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-4xs font-bold text-text-muted uppercase">Admin Header Sub-Text</span>
+                        <span className="text-4xs font-bold text-black uppercase">Admin Header Sub-Text</span>
                         <input
                           type="text"
                           value={settings.adminHeaderSubtitle || ""}
@@ -1506,7 +1506,7 @@ function Admin() {
 
                 {/* Left Logo (NITTTR) */}
                 <div className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3">
-                  <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Left Logo (NITTTR Logo)</span>
+                  <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Left Logo (NITTTR Logo)</span>
                   <AssetUploadInput
                     label="Left Logo File"
                     value={settings.institutionLogo || ""}
@@ -1515,7 +1515,7 @@ function Admin() {
                     category="branding"
                   />
                   <label className="block space-y-1">
-                    <span className="text-[10px] font-bold text-text-muted uppercase">Left Logo Alt Text</span>
+                    <span className="text-[10px] font-bold text-black uppercase">Left Logo Alt Text</span>
                     <input
                       type="text"
                       value={settings.institutionLogoAlt || ""}
@@ -1528,7 +1528,7 @@ function Admin() {
 
                 {/* Right Logo (Website / ARL) */}
                 <div className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3">
-                  <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Right Logo (Website / ARL Logo)</span>
+                  <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Right Logo (Website / ARL Logo)</span>
                   <AssetUploadInput
                     label="Right Logo File"
                     value={settings.websiteLogo || ""}
@@ -1537,7 +1537,7 @@ function Admin() {
                     category="branding"
                   />
                   <label className="block space-y-1">
-                    <span className="text-[10px] font-bold text-text-muted uppercase">Right Logo Alt Text</span>
+                    <span className="text-[10px] font-bold text-black uppercase">Right Logo Alt Text</span>
                     <input
                       type="text"
                       value={settings.websiteLogoAlt || ""}
@@ -1556,10 +1556,10 @@ function Admin() {
               <div className="space-y-4">
                 {/* Name / Designation / Department / Institution */}
                 <div className="p-4 rounded-xl border border-border bg-secondary/10 space-y-3">
-                  <span className="text-[10px] font-bold text-teal-500 uppercase tracking-wider block">Hero Title Settings</span>
+                  <span className="text-[10px] font-bold text-black uppercase tracking-wider block">Hero Title Settings</span>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <label className="block space-y-1">
-                      <span className="text-[9px] font-bold text-text-muted uppercase">Name</span>
+                      <span className="text-[9px] font-bold text-black uppercase">Name</span>
                       <input
                         type="text"
                         value={
@@ -1572,7 +1572,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[9px] font-bold text-text-muted uppercase">Designation</span>
+                      <span className="text-[9px] font-bold text-black uppercase">Designation</span>
                       <input
                         type="text"
                         value={settings.heroDesignation || ""}
@@ -1582,7 +1582,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[9px] font-bold text-text-muted uppercase">Department</span>
+                      <span className="text-[9px] font-bold text-black uppercase">Department</span>
                       <input
                         type="text"
                         value={settings.heroDepartment || ""}
@@ -1592,7 +1592,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[9px] font-bold text-text-muted uppercase">Institution</span>
+                      <span className="text-[9px] font-bold text-black uppercase">Institution</span>
                       <input
                         type="text"
                         value={settings.heroInstitution || ""}
@@ -1606,10 +1606,10 @@ function Admin() {
 
                 {/* Subtitle & Description Settings */}
                 <div className="p-4 rounded-xl border border-border bg-secondary/10 space-y-3">
-                  <span className="text-[10px] font-bold text-teal-500 uppercase tracking-wider block">Hero Subtitle & Description Settings</span>
+                  <span className="text-[10px] font-bold text-black uppercase tracking-wider block">Hero Subtitle & Description Settings</span>
                   <div className="space-y-3">
                     <label className="block space-y-1">
-                      <span className="text-[9px] font-bold text-text-muted uppercase">Hero Subtitle</span>
+                      <span className="text-[9px] font-bold text-black uppercase">Hero Subtitle</span>
                       <ResizingTextarea
                         value={settings.heroSubtitle || ""}
                         onChange={(val) => {
@@ -1620,7 +1620,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[9px] font-bold text-text-muted uppercase">Hero Description</span>
+                      <span className="text-[9px] font-bold text-black uppercase">Hero Description</span>
                       <ResizingTextarea
                         value={typeof settings.heroDescription === "string" ? settings.heroDescription : (settings.heroDescription?.en || "")}
                         onChange={(val) => {
@@ -1635,8 +1635,8 @@ function Admin() {
 
                 {/* Hero Profile Photo */}
                 <div className="p-4 rounded-xl border border-border bg-secondary/10 space-y-3">
-                  <span className="text-[10px] font-bold text-teal-500 uppercase tracking-wider block">Hero Profile Photo</span>
-                  <p className="text-[9px] text-text-muted">Optional photo shown below the hero description on the homepage.</p>
+                  <span className="text-[10px] font-bold text-black uppercase tracking-wider block">Hero Profile Photo</span>
+                  <p className="text-[9px] text-black">Optional photo shown below the hero description on the homepage.</p>
                   <AssetUploadInput
                     label="Profile Photo File"
                     value={settings.heroPhoto || ""}
@@ -1645,7 +1645,7 @@ function Admin() {
                     category="hero"
                   />
                   <label className="block space-y-1">
-                    <span className="text-[9px] font-bold text-text-muted uppercase">Photo Alt Text</span>
+                    <span className="text-[9px] font-bold text-black uppercase">Photo Alt Text</span>
                     <input
                       type="text"
                       value={settings.heroPhotoAlt || ""}
@@ -1658,7 +1658,7 @@ function Admin() {
 
                 {/* Hero Background Media Manager */}
                 <div className="p-4 rounded-xl border border-border bg-secondary/10 space-y-3">
-                  <span className="text-[10px] font-bold text-teal-500 uppercase tracking-wider block">Media Background Type</span>
+                  <span className="text-[10px] font-bold text-black uppercase tracking-wider block">Media Background Type</span>
                   <div className="flex gap-6 mt-1">
                     {(["image", "video", "none"] as const).map((type) => (
                       <label key={type} className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer text-foreground">
@@ -1667,7 +1667,7 @@ function Admin() {
                           name="heroMediaType"
                           checked={(settings.heroMediaType || "none") === type}
                           onChange={() => saveSettings({ ...settings, heroMediaType: type })}
-                          className="text-teal-500 focus:ring-teal-500"
+                          className="text-black focus:ring-teal-500"
                         />
                         <span className="capitalize">{type === "none" ? "No Media (Placeholder)" : type}</span>
                       </label>
@@ -1700,7 +1700,7 @@ function Admin() {
               <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">Hero Buttons Settings</h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Primary Button Label</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Primary Button Label</span>
                   <input
                     type="text"
                     value={settings.heroPrimaryBtnText || ""}
@@ -1709,7 +1709,7 @@ function Admin() {
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Primary Button Link Path</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Primary Button Link Path</span>
                   <input
                     type="text"
                     value={settings.heroPrimaryBtnLink || ""}
@@ -1718,7 +1718,7 @@ function Admin() {
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Secondary Button Label</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Secondary Button Label</span>
                   <input
                     type="text"
                     value={settings.heroSecondaryBtnText || ""}
@@ -1727,7 +1727,7 @@ function Admin() {
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Secondary Button Link Path</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Secondary Button Link Path</span>
                   <input
                     type="text"
                     value={settings.heroSecondaryBtnLink || ""}
@@ -1743,7 +1743,7 @@ function Admin() {
               <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">Vision & Mission</h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Vision Statement</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Vision Statement</span>
                   <ResizingTextarea
                     value={settings.visionText || ""}
                     onChange={(val) => saveSettings({ ...settings, visionText: val })}
@@ -1752,7 +1752,7 @@ function Admin() {
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Mission Statement</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Mission Statement</span>
                   <ResizingTextarea
                     value={settings.missionText || ""}
                     onChange={(val) => saveSettings({ ...settings, missionText: val })}
@@ -1768,7 +1768,7 @@ function Admin() {
               <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">Research Focus Areas</h3>
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Focus Card Title / Description</th>
                       <th className="px-4 py-2">Icon</th>
@@ -1782,13 +1782,13 @@ function Admin() {
                         <td className="px-4 py-3">
                           <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
 
-<td className="px-4 py-3 text-text-muted font-mono">
+<td className="px-4 py-3 text-black font-mono">
   {item.code || "—"}
 </td>
 
-<td className="px-4 py-3 text-text-secondary">{item.organization}</td>
+<td className="px-4 py-3 text-black">{item.organization}</td>
                         </td>
-                        <td className="px-4 py-3 font-mono font-bold text-teal-500">{item.icon}</td>
+                        <td className="px-4 py-3 font-mono font-bold text-black">{item.icon}</td>
                         <td className="px-4 py-3 text-center">
                           <OrderControls
                             index={idx}
@@ -1800,7 +1800,7 @@ function Admin() {
                         <td className="px-4 py-3 text-right">
                           <button
                             onClick={() => setEditingItem({ key: "home-research-focus", isNew: false, index: idx, data: item })}
-                            className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                            className="p-1 rounded text-black hover:bg-teal-500/10"
                           >
                             <Pencil className="h-4 w-4" />
                           </button>
@@ -1826,7 +1826,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Metric Label</th>
                       <th className="px-4 py-2 font-mono">Value</th>
@@ -1840,10 +1840,10 @@ function Admin() {
                       <tr key={idx} className="hover:bg-secondary/10">
                         <td className="px-4 py-3">
                           <span className="font-bold block">{item.label}</span>
-                          <span className="text-4xs text-text-muted">{item.description}</span>
+                          <span className="text-4xs text-black">{item.description}</span>
                         </td>
-                        <td className="px-4 py-3 font-mono font-bold text-teal-500">{item.value}</td>
-                        <td className="px-4 py-3 font-mono text-text-secondary">{item.icon}</td>
+                        <td className="px-4 py-3 font-mono font-bold text-black">{item.value}</td>
+                        <td className="px-4 py-3 font-mono text-black">{item.icon}</td>
                         <td className="px-4 py-3 text-center">
                           <div className="flex gap-1 justify-center">
                             <button
@@ -1880,7 +1880,7 @@ function Admin() {
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "homepageStats", isNew: false, index: idx, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -1892,7 +1892,7 @@ function Admin() {
                                   toast.success("Counter removed successfully.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -1922,7 +1922,7 @@ function Admin() {
               </div>
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Card Label</th>
                       <th className="px-4 py-2">To Path</th>
@@ -1936,9 +1936,9 @@ function Admin() {
                     {quickAccess.map((item, idx) => (
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3 font-semibold">{item.label || item.title}</td>
-                        <td className="px-4 py-3 font-mono text-text-muted">{item.to}</td>
-                        <td className="px-4 py-3 font-mono text-text-secondary">{item.icon}</td>
-                        <td className="px-4 py-3 font-semibold text-teal-500">{item.color}</td>
+                        <td className="px-4 py-3 font-mono text-black">{item.to}</td>
+                        <td className="px-4 py-3 font-mono text-black">{item.icon}</td>
+                        <td className="px-4 py-3 font-semibold text-black">{item.color}</td>
                         <td className="px-4 py-3 text-center">
                           <OrderControls
                             index={idx}
@@ -1951,7 +1951,7 @@ function Admin() {
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "home-quick-access", isNew: false, index: idx, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                               title="Edit Card"
                             >
                               <Pencil className="h-4 w-4" />
@@ -1964,7 +1964,7 @@ function Admin() {
                                   toast.success("Quick Access card deleted successfully.");
                                 }
                               }}
-                              className="p-1 rounded text-red-500 hover:bg-red-500/10"
+                              className="p-1 rounded text-black hover:bg-red-500/10"
                               title="Delete Card"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -1986,7 +1986,7 @@ function Admin() {
           <div className="space-y-6">
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Research Content Manager</h1>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-black mt-1">
                 Manage UWARL platform equipment, funded projects accordions, student registries, timelines, and ocean validation field diaries.
               </p>
             </div>
@@ -1998,7 +1998,7 @@ function Admin() {
               <div className="flex justify-between items-center border-b border-border/40 pb-2 gap-3">
                 <div>
                   <h3 className="font-extrabold text-xs text-foreground uppercase">Facilities Image Carousel</h3>
-                  <p className="text-4xs text-text-muted mt-1">Images shown in the banner carousel below the Research &amp; Facilities hero. If empty, existing facility/equipment images are used.</p>
+                  <p className="text-4xs text-black mt-1">Images shown in the banner carousel below the Research &amp; Facilities hero. If empty, existing facility/equipment images are used.</p>
                 </div>
                 <button
                   onClick={() => setEditingItem({ key: "research-carousel", isNew: true, data: { image: "", caption: "", displayOrder: researchCarouselSorted.length + 1 } })}
@@ -2008,11 +2008,11 @@ function Admin() {
                 </button>
               </div>
               {researchCarouselSorted.length === 0 ? (
-                <p className="text-4xs text-text-muted italic py-2">No carousel images yet. Click 'Add Image' to add one.</p>
+                <p className="text-4xs text-black italic py-2">No carousel images yet. Click 'Add Image' to add one.</p>
               ) : (
                 <div className="overflow-x-auto rounded-lg border border-border">
                   <table className="w-full text-xs text-left">
-                    <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                    <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                       <tr>
                         <th className="px-4 py-2 w-16">Preview</th>
                         <th className="px-4 py-2">Caption</th>
@@ -2027,7 +2027,7 @@ function Admin() {
                             <img src={resolveAssetUrl(item.image)} className="h-9 w-16 rounded object-cover border" alt={item.caption || ""} />
                           </td>
                           <td className="px-4 py-3 font-semibold leading-snug">
-                            {item.caption || <span className="text-text-muted/65 italic">No caption</span>}
+                            {item.caption || <span className="text-black italic">No caption</span>}
                           </td>
                           <td className="px-4 py-3 text-center">
                             <OrderControls
@@ -2056,7 +2056,7 @@ function Admin() {
                               <button
                                 type="button"
                                 onClick={() => setEditingItem({ key: "research-carousel", isNew: false, data: item })}
-                                className="p-1 rounded text-teal-500 hover:bg-teal-500/10 cursor-pointer"
+                                className="p-1 rounded text-black hover:bg-teal-500/10 cursor-pointer"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -2068,7 +2068,7 @@ function Admin() {
                                     toast.success("Image removed.");
                                   }
                                 }}
-                                className="p-1 rounded text-text-muted hover:text-destructive cursor-pointer"
+                                className="p-1 rounded text-black hover:text-black cursor-pointer"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -2087,7 +2087,7 @@ function Admin() {
               <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">About Laboratory</h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">About Section Title</span>
+                  <span className="text-[10px] font-bold text-black uppercase">About Section Title</span>
                   <input
                     type="text"
                     value={settings.aboutLabTitle || ""}
@@ -2097,7 +2097,7 @@ function Admin() {
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">About Section Description</span>
+                  <span className="text-[10px] font-bold text-black uppercase">About Section Description</span>
                   <ResizingTextarea
                     value={settings.aboutLabDesc || ""}
                     onChange={(val) => saveSettings({ ...settings, aboutLabDesc: val })}
@@ -2122,7 +2122,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Fact Title</th>
                       <th className="px-4 py-2">Value</th>
@@ -2135,9 +2135,9 @@ function Admin() {
                     {sortedHomeFacts.map((item, idx) => (
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3 font-semibold">{item.title}</td>
-                        <td className="px-4 py-3 font-mono font-bold text-teal-500">{item.value}</td>
+                        <td className="px-4 py-3 font-mono font-bold text-black">{item.value}</td>
                         <td className="px-4 py-3 text-center">
-                          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-4xs font-bold uppercase ${item.active ? 'bg-teal-500/10 text-teal-500' : 'bg-secondary text-text-muted'}`}>
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-4xs font-bold uppercase ${item.active ? 'bg-teal-500/10 text-black' : 'bg-secondary text-black'}`}>
                             {item.active ? 'Active' : 'Inactive'}
                           </span>
                         </td>
@@ -2153,7 +2153,7 @@ function Admin() {
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "home-facts", isNew: false, index: idx, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -2165,7 +2165,7 @@ function Admin() {
                                   toast.success("Fact removed successfully.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -2192,7 +2192,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Project Title</th>
                       <th className="px-4 py-2">Sponsor & Amount</th>
@@ -2208,15 +2208,15 @@ function Admin() {
                         <tr key={item.id} className="hover:bg-secondary/10">
                           <td className="px-4 py-3">
                             <span className="font-bold block leading-snug">{item.title}</span>
-                            <span className="text-4xs text-text-muted font-mono">{item.duration} ({item.type || "external"})</span>
+                            <span className="text-4xs text-black font-mono">{item.duration} ({item.type || "external"})</span>
                           </td>
-                          <td className="px-4 py-3 font-semibold text-text-secondary">
+                          <td className="px-4 py-3 font-semibold text-black">
                             {item.fundingAgency}
-                            <span className="text-4xs text-text-muted block font-mono mt-0.5">{item.amount}</span>
+                            <span className="text-4xs text-black block font-mono mt-0.5">{item.amount}</span>
                           </td>
-                          <td className="px-4 py-3 text-text-muted">
+                          <td className="px-4 py-3 text-black">
                             {item.pi}
-                            {item.copi && <span className="block text-4xs text-text-muted mt-0.5">Co-PI: {item.copi}</span>}
+                            {item.copi && <span className="block text-4xs text-black mt-0.5">Co-PI: {item.copi}</span>}
                           </td>
                           <td className="px-4 py-3 text-center">
                             <OrderControls
@@ -2230,7 +2230,7 @@ function Admin() {
                             <div className="flex gap-1.5 justify-end">
                               <button
                                 onClick={() => setEditingItem({ key: "research-projects", isNew: false, index: absoluteIndex, data: item })}
-                                className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                                className="p-1 rounded text-black hover:bg-teal-500/10"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -2242,7 +2242,7 @@ function Admin() {
                                     toast.success("Project removed successfully.");
                                   }
                                 }}
-                                className="p-1 rounded text-text-muted hover:text-destructive"
+                                className="p-1 rounded text-black hover:text-black"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -2270,7 +2270,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Scholar / Title</th>
                       <th className="px-4 py-2">Research Domain</th>
@@ -2291,15 +2291,15 @@ function Admin() {
                                )}
                                <div>
                                  <span className="font-bold block leading-snug">{item.scholar || item.name}</span>
-                                 <span className="text-4xs text-text-muted line-clamp-1 mt-0.5">{item.title}</span>
+                                 <span className="text-4xs text-black line-clamp-1 mt-0.5">{item.title}</span>
                                </div>
                              </div>
                            </td>
-                          <td className="px-4 py-3 font-semibold text-text-secondary">
+                          <td className="px-4 py-3 font-semibold text-black">
                             {item.researchArea}
                           </td>
                           <td className="px-4 py-3">
-                            <span className="text-5xs font-bold uppercase tracking-wide border px-2 py-0.5 rounded-sm bg-emerald-500/10 text-emerald-500 border-emerald-500/20 whitespace-nowrap">
+                            <span className="text-5xs font-bold uppercase tracking-wide border px-2 py-0.5 rounded-sm bg-emerald-500/10 text-black border-emerald-500/20 whitespace-nowrap">
                               {item.status}
                             </span>
                           </td>
@@ -2315,7 +2315,7 @@ function Admin() {
                             <div className="flex gap-1.5 justify-end">
                               <button
                                 onClick={() => setEditingItem({ key: "research-projects", isNew: false, index: absoluteIndex, data: item })}
-                                className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                                className="p-1 rounded text-black hover:bg-teal-500/10"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -2327,7 +2327,7 @@ function Admin() {
                                     toast.success("Scholar record removed.");
                                   }
                                 }}
-                                className="p-1 rounded text-text-muted hover:text-destructive"
+                                className="p-1 rounded text-black hover:text-black"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -2355,7 +2355,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Project Title</th>
                       <th className="px-4 py-2">Funding Agency</th>
@@ -2371,9 +2371,9 @@ function Admin() {
                       return (
                         <tr key={item.id} className="hover:bg-secondary/10">
                           <td className="px-4 py-3 font-semibold">{item.title}</td>
-                          <td className="px-4 py-3 text-text-secondary">{item.fundingAgency}</td>
-                          <td className="px-4 py-3 font-mono text-text-muted">{item.amount}</td>
-                          <td className="px-4 py-3 text-text-secondary">{item.role || "—"}</td>
+                          <td className="px-4 py-3 text-black">{item.fundingAgency}</td>
+                          <td className="px-4 py-3 font-mono text-black">{item.amount}</td>
+                          <td className="px-4 py-3 text-black">{item.role || "—"}</td>
                           <td className="px-4 py-3 text-center">
                             <OrderControls
                               index={idx}
@@ -2386,7 +2386,7 @@ function Admin() {
                             <div className="flex gap-1.5 justify-end">
                               <button
                                 onClick={() => setEditingItem({ key: "research-projects", isNew: false, index: absoluteIndex, data: item })}
-                                className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                                className="p-1 rounded text-black hover:bg-teal-500/10"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -2398,7 +2398,7 @@ function Admin() {
                                     toast.success("Student project removed.");
                                   }
                                 }}
-                                className="p-1 rounded text-text-muted hover:text-destructive"
+                                className="p-1 rounded text-black hover:text-black"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -2426,7 +2426,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Image</th>
                       <th className="px-4 py-2">Group Name</th>
@@ -2442,7 +2442,7 @@ function Admin() {
                           <img src={resolveAssetUrl(item.thumbnail)} className="h-8 w-12 rounded object-cover border" />
                         </td>
                         <td className="px-4 py-3 font-semibold">{item.name || item.title}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.description}</td>
+                        <td className="px-4 py-3 text-black">{item.description}</td>
                         <td className="px-4 py-3 text-center">
                           <OrderControls
                             index={idx}
@@ -2455,7 +2455,7 @@ function Admin() {
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "research-facilities", isNew: false, index: idx, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -2464,7 +2464,7 @@ function Admin() {
                                 setDeletingFacility(item);
                                 setTargetMoveCategory("");
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -2490,7 +2490,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Image</th>
                       <th className="px-4 py-2">Name</th>
@@ -2506,7 +2506,7 @@ function Admin() {
                           <img src={resolveAssetUrl(item.thumbnail)} className="h-8 w-12 rounded object-cover border" />
                         </td>
                         <td className="px-4 py-3 font-semibold">{item.name}</td>
-                        <td className="px-4 py-3 font-mono font-bold text-teal-500 uppercase text-5xs">
+                        <td className="px-4 py-3 font-mono font-bold text-black uppercase text-5xs">
                           {facilities.find(f => f.id === item.category)?.name || item.category}
                         </td>
                         <td className="px-4 py-3 text-center">
@@ -2521,7 +2521,7 @@ function Admin() {
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "research-equipment", isNew: false, index: idx, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -2533,7 +2533,7 @@ function Admin() {
                                   toast.success("Equipment removed successfully.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -2560,7 +2560,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Expedition Title</th>
                       <th className="px-4 py-2">Location & Date</th>
@@ -2574,10 +2574,10 @@ function Admin() {
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
                         <td className="px-4 py-3">
-                          <span className="font-semibold text-text-secondary block">{item.location}</span>
-                          <span className="text-4xs text-text-muted font-mono block mt-0.5">{item.date} ({item.year})</span>
+                          <span className="font-semibold text-black block">{item.location}</span>
+                          <span className="text-4xs text-black font-mono block mt-0.5">{item.date} ({item.year})</span>
                         </td>
-                        <td className="px-4 py-3 font-mono font-bold text-teal-500 uppercase text-5xs">{item.activityType}</td>
+                        <td className="px-4 py-3 font-mono font-bold text-black uppercase text-5xs">{item.activityType}</td>
                         <td className="px-4 py-3 text-center">
                           <OrderControls
                             index={idx}
@@ -2590,7 +2590,7 @@ function Admin() {
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "research-activities", isNew: false, index: idx, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -2602,7 +2602,7 @@ function Admin() {
                                   toast.success("Expedition removed successfully.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -2623,7 +2623,7 @@ function Admin() {
           <div className="space-y-6">
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">People Directory content Manager</h1>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-black mt-1">
                 Maintain faculty credentials, CV PDFs, scholar registry cards, project staff details, UG assistant profiles, and internships.
               </p>
             </div>
@@ -2644,7 +2644,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Photo</th>
                       <th className="px-4 py-2">Faculty Name / Designation</th>
@@ -2667,20 +2667,20 @@ function Admin() {
                               {item.name || item.title}
                               <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                                 item.status === "past-contributor"
-                                  ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
-                                  : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                                  ? "bg-amber-500/10 text-black border-amber-500/20"
+                                  : "bg-emerald-500/10 text-black border-emerald-500/20"
                               }`}>
                                 {item.status === "past-contributor" ? "Past" : "Active"}
                               </span>
                             </span>
-                            <span className="text-4xs text-text-muted">{item.designation}</span>
+                            <span className="text-4xs text-black">{item.designation}</span>
                           </td>
-                          <td className="px-4 py-3 text-text-secondary font-medium">{item.specialization || "—"}</td>
+                          <td className="px-4 py-3 text-black font-medium">{item.specialization || "—"}</td>
                           <td className="px-4 py-3">
-                            <div className="space-y-0.5 text-4xs font-mono text-text-muted">
+                            <div className="space-y-0.5 text-4xs font-mono text-black">
                               {item.orcid && <span className="block">ORCID: {item.orcid}</span>}
                               {item.googleScholar && <span className="block truncate max-w-37.5">Scholar Profile Linked</span>}
-                              {item.cvId && <span className="block text-teal-500 font-bold">CV PDF Uploaded</span>}
+                              {item.cvId && <span className="block text-black font-bold">CV PDF Uploaded</span>}
                             </div>
                           </td>
                           <td className="px-4 py-3 text-center">
@@ -2696,21 +2696,21 @@ function Admin() {
                               {item.status === "past-contributor" ? (
                                 <button
                                   onClick={() => toggleMemberStatus(item.id, "active")}
-                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition cursor-pointer whitespace-nowrap"
+                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-black hover:bg-emerald-500/20 transition cursor-pointer whitespace-nowrap"
                                 >
                                   Restore Active
                                 </button>
                               ) : (
                                 <button
                                   onClick={() => toggleMemberStatus(item.id, "past-contributor")}
-                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-amber-500/30 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 transition cursor-pointer whitespace-nowrap"
+                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-amber-500/30 bg-amber-500/10 text-black hover:bg-amber-500/20 transition cursor-pointer whitespace-nowrap"
                                 >
                                   Move to Past
                                 </button>
                               )}
                               <button
                                 onClick={() => setEditingItem({ key: "faculty", isNew: false, index: absoluteIndex, data: item })}
-                                className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                                className="p-1 rounded text-black hover:bg-teal-500/10"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -2724,7 +2724,7 @@ function Admin() {
                                     toast.success("Profile removed successfully.");
                                   }
                                 }}
-                                className="p-1 rounded text-text-muted hover:text-destructive"
+                                className="p-1 rounded text-black hover:text-black"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -2752,7 +2752,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Photo</th>
                       <th className="px-4 py-2">Scholar Name</th>
@@ -2775,15 +2775,15 @@ function Admin() {
                             {item.name || item.title}
                             <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                               item.status === "past-contributor"
-                                ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
-                                : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                                ? "bg-amber-500/10 text-black border-amber-500/20"
+                                : "bg-emerald-500/10 text-black border-emerald-500/20"
                             }`}>
                               {item.status === "past-contributor" ? "Past" : "Active"}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-text-muted font-semibold">{item.mode || "—"}</td>
-                          <td className="px-4 py-3 font-mono font-bold text-teal-500 uppercase text-5xs whitespace-nowrap">{item.academicStatus || item.status || "—"}</td>
-                          <td className="px-4 py-3 text-text-secondary font-medium">{item.associatedProject || "—"}</td>
+                          <td className="px-4 py-3 text-black font-semibold">{item.mode || "—"}</td>
+                          <td className="px-4 py-3 font-mono font-bold text-black uppercase text-5xs whitespace-nowrap">{item.academicStatus || item.status || "—"}</td>
+                          <td className="px-4 py-3 text-black font-medium">{item.associatedProject || "—"}</td>
                           <td className="px-4 py-3 text-center">
                             <OrderControls
                               index={idx}
@@ -2797,21 +2797,21 @@ function Admin() {
                               {item.status === "past-contributor" ? (
                                 <button
                                   onClick={() => toggleMemberStatus(item.id, "active")}
-                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition cursor-pointer whitespace-nowrap"
+                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-black hover:bg-emerald-500/20 transition cursor-pointer whitespace-nowrap"
                                 >
                                   Restore Active
                                 </button>
                               ) : (
                                 <button
                                   onClick={() => toggleMemberStatus(item.id, "past-contributor")}
-                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-amber-500/30 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 transition cursor-pointer whitespace-nowrap"
+                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-amber-500/30 bg-amber-500/10 text-black hover:bg-amber-500/20 transition cursor-pointer whitespace-nowrap"
                                 >
                                   Move to Past
                                 </button>
                               )}
                               <button
                                 onClick={() => setEditingItem({ key: "scholars", isNew: false, index: absoluteIndex, data: item })}
-                                className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                                className="p-1 rounded text-black hover:bg-teal-500/10"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -2825,7 +2825,7 @@ function Admin() {
                                     toast.success("Scholar profile removed.");
                                   }
                                 }}
-                                className="p-1 rounded text-text-muted hover:text-destructive"
+                                className="p-1 rounded text-black hover:text-black"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -2853,7 +2853,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Photo</th>
                       <th className="px-4 py-2">Staff Name</th>
@@ -2875,14 +2875,14 @@ function Admin() {
                             {item.name || item.title}
                             <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                               item.status === "past-contributor"
-                                ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
-                                : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                                ? "bg-amber-500/10 text-black border-amber-500/20"
+                                : "bg-emerald-500/10 text-black border-emerald-500/20"
                             }`}>
                               {item.status === "past-contributor" ? "Past" : "Active"}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-text-muted font-semibold">{item.designation || item.role_in_project || "—"}</td>
-                          <td className="px-4 py-3 text-text-secondary font-medium">{item.associatedProject || "—"}</td>
+                          <td className="px-4 py-3 text-black font-semibold">{item.designation || item.role_in_project || "—"}</td>
+                          <td className="px-4 py-3 text-black font-medium">{item.associatedProject || "—"}</td>
                           <td className="px-4 py-3 text-center">
                             <OrderControls
                               index={idx}
@@ -2896,21 +2896,21 @@ function Admin() {
                               {item.status === "past-contributor" ? (
                                 <button
                                   onClick={() => toggleMemberStatus(item.id, "active")}
-                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition cursor-pointer whitespace-nowrap"
+                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-black hover:bg-emerald-500/20 transition cursor-pointer whitespace-nowrap"
                                 >
                                   Restore Active
                                 </button>
                               ) : (
                                 <button
                                   onClick={() => toggleMemberStatus(item.id, "past-contributor")}
-                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-amber-500/30 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 transition cursor-pointer whitespace-nowrap"
+                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-amber-500/30 bg-amber-500/10 text-black hover:bg-amber-500/20 transition cursor-pointer whitespace-nowrap"
                                 >
                                   Move to Past
                                 </button>
                               )}
                               <button
                                 onClick={() => setEditingItem({ key: "staff", isNew: false, index: absoluteIndex, data: item })}
-                                className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                                className="p-1 rounded text-black hover:bg-teal-500/10"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -2924,7 +2924,7 @@ function Admin() {
                                     toast.success("Staff profile removed.");
                                   }
                                 }}
-                                className="p-1 rounded text-text-muted hover:text-destructive"
+                                className="p-1 rounded text-black hover:text-black"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -2952,7 +2952,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Photo</th>
                       <th className="px-4 py-2">Graduate Name</th>
@@ -2974,14 +2974,14 @@ function Admin() {
                             {item.name || item.title}
                             <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                               item.status === "past-contributor"
-                                ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
-                                : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                                ? "bg-amber-500/10 text-black border-amber-500/20"
+                                : "bg-emerald-500/10 text-black border-emerald-500/20"
                             }`}>
                               {item.status === "past-contributor" ? "Past" : "Active"}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-text-secondary">{item.researchArea || "—"}</td>
-                          <td className="px-4 py-3 text-text-muted font-mono">{item.graduationDate || "—"}</td>
+                          <td className="px-4 py-3 text-black">{item.researchArea || "—"}</td>
+                          <td className="px-4 py-3 text-black font-mono">{item.graduationDate || "—"}</td>
                           <td className="px-4 py-3 text-center">
                             <OrderControls
                               index={idx}
@@ -2995,21 +2995,21 @@ function Admin() {
                               {item.status === "past-contributor" ? (
                                 <button
                                   onClick={() => toggleMemberStatus(item.id, "active")}
-                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition cursor-pointer whitespace-nowrap"
+                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-black hover:bg-emerald-500/20 transition cursor-pointer whitespace-nowrap"
                                 >
                                   Restore Active
                                 </button>
                               ) : (
                                 <button
                                   onClick={() => toggleMemberStatus(item.id, "past-contributor")}
-                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-amber-500/30 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 transition cursor-pointer whitespace-nowrap"
+                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-amber-500/30 bg-amber-500/10 text-black hover:bg-amber-500/20 transition cursor-pointer whitespace-nowrap"
                                 >
                                   Move to Past
                                 </button>
                               )}
                               <button
                                 onClick={() => setEditingItem({ key: "phd-graduates", isNew: false, index: absoluteIndex, data: item })}
-                                className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                                className="p-1 rounded text-black hover:bg-teal-500/10"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -3023,7 +3023,7 @@ function Admin() {
                                     toast.success("Profile removed.");
                                   }
                                 }}
-                                className="p-1 rounded text-text-muted hover:text-destructive"
+                                className="p-1 rounded text-black hover:text-black"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -3051,7 +3051,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Alumnus Name</th>
                       <th className="px-4 py-2 w-28 text-center">Reorder</th>
@@ -3067,8 +3067,8 @@ function Admin() {
                             {item.name || item.title}
                             <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                               item.status === "past-contributor"
-                                ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
-                                : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                                ? "bg-amber-500/10 text-black border-amber-500/20"
+                                : "bg-emerald-500/10 text-black border-emerald-500/20"
                             }`}>
                               {item.status === "past-contributor" ? "Past" : "Active"}
                             </span>
@@ -3086,21 +3086,21 @@ function Admin() {
                               {item.status === "past-contributor" ? (
                                 <button
                                   onClick={() => toggleMemberStatus(item.id, "active")}
-                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition cursor-pointer whitespace-nowrap"
+                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-black hover:bg-emerald-500/20 transition cursor-pointer whitespace-nowrap"
                                 >
                                   Restore Active
                                 </button>
                               ) : (
                                 <button
                                   onClick={() => toggleMemberStatus(item.id, "past-contributor")}
-                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-amber-500/30 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 transition cursor-pointer whitespace-nowrap"
+                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-amber-500/30 bg-amber-500/10 text-black hover:bg-amber-500/20 transition cursor-pointer whitespace-nowrap"
                                 >
                                   Move to Past
                                 </button>
                               )}
                               <button
                                 onClick={() => setEditingItem({ key: "ug-alumni", isNew: false, index: absoluteIndex, data: item })}
-                                className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                                className="p-1 rounded text-black hover:bg-teal-500/10"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -3114,7 +3114,7 @@ function Admin() {
                                     toast.success("Profile removed.");
                                   }
                                 }}
-                                className="p-1 rounded text-text-muted hover:text-destructive"
+                                className="p-1 rounded text-black hover:text-black"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -3142,7 +3142,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Alumnus Name</th>
                       <th className="px-4 py-2">Programme</th>
@@ -3159,13 +3159,13 @@ function Admin() {
                             {item.name || item.title}
                             <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                               item.status === "past-contributor"
-                                ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
-                                : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                                ? "bg-amber-500/10 text-black border-amber-500/20"
+                                : "bg-emerald-500/10 text-black border-emerald-500/20"
                             }`}>
                               {item.status === "past-contributor" ? "Past" : "Active"}
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-text-secondary">{item.programme}</td>
+                          <td className="px-4 py-3 text-black">{item.programme}</td>
                           <td className="px-4 py-3 text-center">
                             <OrderControls
                               index={idx}
@@ -3179,21 +3179,21 @@ function Admin() {
                               {item.status === "past-contributor" ? (
                                 <button
                                   onClick={() => toggleMemberStatus(item.id, "active")}
-                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition cursor-pointer whitespace-nowrap"
+                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-emerald-500/30 bg-emerald-500/10 text-black hover:bg-emerald-500/20 transition cursor-pointer whitespace-nowrap"
                                 >
                                   Restore Active
                                 </button>
                               ) : (
                                 <button
                                   onClick={() => toggleMemberStatus(item.id, "past-contributor")}
-                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-amber-500/30 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 transition cursor-pointer whitespace-nowrap"
+                                  className="px-2 py-1 rounded-md text-[10px] font-bold border border-amber-500/30 bg-amber-500/10 text-black hover:bg-amber-500/20 transition cursor-pointer whitespace-nowrap"
                                 >
                                   Move to Past
                                 </button>
                               )}
                               <button
                                 onClick={() => setEditingItem({ key: "pg-alumni", isNew: false, index: absoluteIndex, data: item })}
-                                className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                                className="p-1 rounded text-black hover:bg-teal-500/10"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -3207,7 +3207,7 @@ function Admin() {
                                     toast.success("Profile removed.");
                                   }
                                 }}
-                                className="p-1 rounded text-text-muted hover:text-destructive"
+                                className="p-1 rounded text-black hover:text-black"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -3235,7 +3235,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Session Title</th>
                       <th className="px-4 py-2">Date Reference</th>
@@ -3249,10 +3249,10 @@ function Admin() {
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3">
                           <span className="font-bold block leading-snug">{item.title || item.name}</span>
-                          {item.summary && <span className="text-4xs text-text-muted leading-relaxed max-w-sm block mt-0.5">{item.summary}</span>}
+                          {item.summary && <span className="text-4xs text-black leading-relaxed max-w-sm block mt-0.5">{item.summary}</span>}
                         </td>
-                        <td className="px-4 py-3 font-semibold text-text-secondary font-mono">{item.date}</td>
-                        <td className="px-4 py-3 text-text-muted">{item.participants || "—"}</td>
+                        <td className="px-4 py-3 font-semibold text-black font-mono">{item.date}</td>
+                        <td className="px-4 py-3 text-black">{item.participants || "—"}</td>
                         <td className="px-4 py-3 text-center">
                           <OrderControls
                             index={idx}
@@ -3265,7 +3265,7 @@ function Admin() {
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "research-discussions", isNew: false, index: idx, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -3277,7 +3277,7 @@ function Admin() {
                                   toast.success("Technical discussion removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -3298,7 +3298,7 @@ function Admin() {
           <div className="space-y-6">
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Collaborations & Consultancy Manager</h1>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-black mt-1">
                 Edit memorandum of understandings (MoUs), partner logos, and industrial consultancy trial logs.
               </p>
             </div>
@@ -3319,7 +3319,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Organization</th>
                       <th className="px-4 py-2">Signing Date</th>
@@ -3333,10 +3333,10 @@ function Admin() {
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3">
                           <span className="font-bold block">{item.title || item.name}</span>
-                          <span className="text-4xs text-text-muted leading-relaxed max-w-sm block">{item.notes}</span>
+                          <span className="text-4xs text-black leading-relaxed max-w-sm block">{item.notes}</span>
                         </td>
-                        <td className="px-4 py-3 font-semibold text-text-secondary font-mono">{item.date}</td>
-                        <td className="px-4 py-3 font-medium text-text-muted">{item.researchFocus}</td>
+                        <td className="px-4 py-3 font-semibold text-black font-mono">{item.date}</td>
+                        <td className="px-4 py-3 font-medium text-black">{item.researchFocus}</td>
                         <td className="px-4 py-3 text-center">
                           <OrderControls
                             index={idx}
@@ -3349,7 +3349,7 @@ function Admin() {
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "collaborations-mous", isNew: false, index: idx, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -3361,7 +3361,7 @@ function Admin() {
                                   toast.success("MoU agreement removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -3388,7 +3388,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Contracting Institution</th>
                       <th className="px-4 py-2">Date Reference</th>
@@ -3402,10 +3402,10 @@ function Admin() {
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3">
                           <span className="font-bold block">{item.title || item.name}</span>
-                          <span className="text-4xs text-text-muted block mt-0.5">Gear: {item.equipment}</span>
+                          <span className="text-4xs text-black block mt-0.5">Gear: {item.equipment}</span>
                         </td>
-                        <td className="px-4 py-3 font-semibold text-text-secondary font-mono">{item.date}</td>
-                        <td className="px-4 py-3 text-text-muted">
+                        <td className="px-4 py-3 font-semibold text-black font-mono">{item.date}</td>
+                        <td className="px-4 py-3 text-black">
                           <span className="font-bold block text-foreground leading-snug">{item.participants}</span>
                           <span className="text-4xs leading-normal block mt-0.5">{item.purpose}</span>
                         </td>
@@ -3421,7 +3421,7 @@ function Admin() {
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "collaborations-activities", isNew: false, index: idx, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -3433,7 +3433,7 @@ function Admin() {
                                   toast.success("Consultancy record removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -3460,7 +3460,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Institution Name</th>
                       <th className="px-4 py-2">Location</th>
@@ -3474,10 +3474,10 @@ function Admin() {
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3">
                           <span className="font-bold block">{item.name || item.title}</span>
-                          {item.notes && <span className="text-4xs text-text-muted leading-relaxed max-w-sm block">{item.notes}</span>}
+                          {item.notes && <span className="text-4xs text-black leading-relaxed max-w-sm block">{item.notes}</span>}
                         </td>
-                        <td className="px-4 py-3 text-text-secondary">{item.location}</td>
-                        <td className="px-4 py-3 font-medium text-text-muted">{item.collaborationArea || "—"}</td>
+                        <td className="px-4 py-3 text-black">{item.location}</td>
+                        <td className="px-4 py-3 font-medium text-black">{item.collaborationArea || "—"}</td>
                         <td className="px-4 py-3 text-center">
                           <OrderControls
                             index={idx}
@@ -3490,7 +3490,7 @@ function Admin() {
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "collaborations-institutions", isNew: false, index: idx, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -3502,7 +3502,7 @@ function Admin() {
                                   toast.success("Partner institution removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -3523,7 +3523,7 @@ function Admin() {
           <div className="space-y-6">
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Photo Gallery Manager</h1>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-black mt-1">
                 Upload image assets, categorize items, manage dynamic gallery sections, and arrange layouts on the public gallery page.
               </p>
             </div>
@@ -3562,7 +3562,7 @@ function Admin() {
                           <tr key={sec.id}>
                             <td className="text-center font-mono">{sec.displayOrder}</td>
                             <td className="font-bold text-foreground">{sec.name}</td>
-                            <td className="text-text-secondary font-mono">{count} images</td>
+                            <td className="text-black font-mono">{count} images</td>
                             <td className="text-right">
                               <div className="inline-flex items-center gap-1.5 justify-end">
                                 <OrderControls
@@ -3573,7 +3573,7 @@ function Admin() {
                                 />
                                 <button
                                   onClick={() => setEditingItem({ key: "gallery-sections", isNew: false, index: idx, data: sec })}
-                                  className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                                  className="p-1 rounded text-black hover:bg-teal-500/10"
                                 >
                                   <Pencil className="h-4 w-4" />
                                 </button>
@@ -3591,7 +3591,7 @@ function Admin() {
                                       }
                                     }
                                   }}
-                                  className="p-1 rounded text-text-muted hover:text-destructive disabled:opacity-40"
+                                  className="p-1 rounded text-black hover:text-black disabled:opacity-40"
                                 >
                                   <Trash2 className="h-4 w-4" />
                                 </button>
@@ -3611,7 +3611,7 @@ function Admin() {
                 <div className="space-y-1">
                   <h3 className="font-extrabold text-xs text-foreground uppercase">Uploaded Photo Showcase Cards</h3>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-text-muted font-bold uppercase">Section:</span>
+                    <span className="text-[10px] text-black font-bold uppercase">Section:</span>
                     <select
                       value={selectedAdminSection}
                       onChange={(e) => setSelectedAdminSection(e.target.value)}
@@ -3641,7 +3641,7 @@ function Admin() {
 
                   if (filtered.length === 0) {
                     return (
-                      <div className="col-span-full text-center py-8 text-text-muted">
+                      <div className="col-span-full text-center py-8 text-black">
                         No images uploaded in this section yet.
                       </div>
                     );
@@ -3657,7 +3657,7 @@ function Admin() {
                             {item.thumbnail ? (
                               <img src={resolveAssetUrl(item.thumbnail)} className="h-full w-full object-cover" />
                             ) : (
-                              <div className="w-full h-full bg-linear-to-br from-teal-950/40 via-secondary to-teal-950/40 flex items-center justify-center font-bold text-teal-500 text-3xs">
+                              <div className="w-full h-full bg-linear-to-br from-teal-950/40 via-secondary to-teal-950/40 flex items-center justify-center font-bold text-black text-black">
                                 Placeholder
                               </div>
                             )}
@@ -3666,7 +3666,7 @@ function Admin() {
                             <h4 className="font-bold text-xs text-foreground leading-snug">
                               {cleanCaptionOrText(item.title, currentSecName, selectedAdminSection)}
                             </h4>
-                            <p className="text-4xs text-text-muted leading-relaxed line-clamp-2">
+                            <p className="text-4xs text-black leading-relaxed line-clamp-2">
                               {cleanCaptionOrText(item.description, currentSecName, selectedAdminSection)}
                             </p>
                           </div>
@@ -3682,7 +3682,7 @@ function Admin() {
                           <div className="flex gap-1">
                             <button
                               onClick={() => setEditingItem({ key: "gallery-records", isNew: false, index: globalIdx, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -3694,7 +3694,7 @@ function Admin() {
                                   toast.success("Gallery record deleted successfully.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -3748,7 +3748,7 @@ function Admin() {
           <div className="space-y-6">
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Publications Manager</h1>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-black mt-1">
                 Maintain academic journal papers, books, and conferences, and manage showcase carousels.
               </p>
             </div>
@@ -3760,8 +3760,8 @@ function Admin() {
                 onClick={() => setActiveSubTabPub("catalog")}
                 className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
                   activeSubTabPub === "catalog"
-                    ? "border-teal-500 text-teal-500 font-extrabold"
-                    : "border-transparent text-text-muted hover:text-foreground"
+                    ? "border-teal-500 text-black font-extrabold"
+                    : "border-transparent text-black hover:text-foreground"
                 }`}
               >
                 Publications Catalog ({allPublications.length})
@@ -3771,8 +3771,8 @@ function Admin() {
                 onClick={() => setActiveSubTabPub("groups")}
                 className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
                   activeSubTabPub === "groups"
-                    ? "border-teal-500 text-teal-500 font-extrabold"
-                    : "border-transparent text-text-muted hover:text-foreground"
+                    ? "border-teal-500 text-black font-extrabold"
+                    : "border-transparent text-black hover:text-foreground"
                 }`}
               >
                 Carousel Groups
@@ -3782,8 +3782,8 @@ function Admin() {
                 onClick={() => setActiveSubTabPub("items")}
                 className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
                   activeSubTabPub === "items"
-                    ? "border-teal-500 text-teal-500 font-extrabold"
-                    : "border-transparent text-text-muted hover:text-foreground"
+                    ? "border-teal-500 text-black font-extrabold"
+                    : "border-transparent text-black hover:text-foreground"
                 }`}
               >
                 Carousel Items
@@ -3793,8 +3793,8 @@ function Admin() {
                 onClick={() => setActiveSubTabPub("hero")}
                 className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
                   activeSubTabPub === "hero"
-                    ? "border-teal-500 text-teal-500 font-extrabold"
-                    : "border-transparent text-text-muted hover:text-foreground"
+                    ? "border-teal-500 text-black font-extrabold"
+                    : "border-transparent text-black hover:text-foreground"
                 }`}
               >
                 Page Header
@@ -3841,7 +3841,7 @@ function Admin() {
                         className={`px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
                           pubSubtypeFilter === subtype
                             ? "bg-[#561C24] text-white"
-                            : "bg-secondary/60 text-text-secondary hover:text-foreground"
+                            : "bg-secondary/60 text-black hover:text-foreground"
                         }`}
                       >
                         {subtype}
@@ -3850,7 +3850,7 @@ function Admin() {
                     <button
                       type="button"
                       onClick={() => setPubSortOrder((prev) => (prev === "newest" ? "oldest" : "newest"))}
-                      className="px-2.5 py-1 rounded-md border border-border bg-background text-xs font-semibold text-text-secondary hover:text-foreground cursor-pointer"
+                      className="px-2.5 py-1 rounded-md border border-border bg-background text-xs font-semibold text-black hover:text-foreground cursor-pointer"
                     >
                       {pubSortOrder === "newest" ? "Newest ↓" : "Oldest ↑"}
                     </button>
@@ -3860,7 +3860,7 @@ function Admin() {
                 {pagedPublications.length === 0 ? (
                   <div className="rounded-lg border border-dashed border-border p-8 text-center space-y-2">
                     <p className="text-sm font-semibold text-foreground">No publications found</p>
-                    <p className="text-xs text-text-muted">
+                    <p className="text-xs text-black">
                       {query || pubSubtypeFilter !== "All"
                         ? "Try clearing your search or filter."
                         : "Add your first publication to get started."}
@@ -3869,7 +3869,7 @@ function Admin() {
                 ) : (
                   <div className="overflow-x-auto rounded-lg border border-border">
                     <table className="w-full text-xs text-left">
-                      <thead className="bg-secondary/40 text-[11px] font-bold uppercase tracking-wider text-text-muted border-b border-border">
+                      <thead className="bg-secondary/40 text-[11px] font-bold uppercase tracking-wider text-black border-b border-border">
                         <tr>
                           <th className="px-4 py-2.5">Paper Title & Authors</th>
                           <th className="px-4 py-2.5">Venue / Publisher</th>
@@ -3884,16 +3884,16 @@ function Admin() {
                             <td className="px-4 py-3 max-w-md">
                               <span className="text-sm font-semibold text-foreground block leading-snug">{item.title}</span>
                               {item.authors && (
-                                <span className="text-xs text-text-muted block mt-0.5">{item.authors}</span>
+                                <span className="text-xs text-black block mt-0.5">{item.authors}</span>
                               )}
                               {item.doi && (
-                                <span className="text-xs text-teal-500 font-mono block mt-1">DOI: {item.doi}</span>
+                                <span className="text-xs text-black font-mono block mt-1">DOI: {item.doi}</span>
                               )}
                             </td>
-                            <td className="px-4 py-3 font-medium text-text-secondary">{item.organization || "—"}</td>
-                            <td className="px-4 py-3 font-mono text-text-muted whitespace-nowrap">{item.date || "—"}</td>
+                            <td className="px-4 py-3 font-medium text-black">{item.organization || "—"}</td>
+                            <td className="px-4 py-3 font-mono text-black whitespace-nowrap">{item.date || "—"}</td>
                             <td className="px-4 py-3">
-                              <span className="inline-flex px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-500 font-semibold text-xs">
+                              <span className="inline-flex px-2 py-0.5 rounded-full bg-teal-500/10 text-black font-semibold text-xs">
                                 {item.subtype || "Publication"}
                               </span>
                             </td>
@@ -3901,14 +3901,14 @@ function Admin() {
                               <div className="flex gap-1.5 justify-end">
                                 <button
                                   onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                                  className="p-1.5 rounded text-teal-500 hover:bg-teal-500/10 cursor-pointer"
+                                  className="p-1.5 rounded text-black hover:bg-teal-500/10 cursor-pointer"
                                   title="Edit publication"
                                 >
                                   <Pencil className="h-4 w-4" />
                                 </button>
                                 <button
                                   onClick={() => setPubToDelete({ id: item.id, title: item.title })}
-                                  className="p-1.5 rounded text-text-muted hover:text-destructive cursor-pointer"
+                                  className="p-1.5 rounded text-black hover:text-black cursor-pointer"
                                   title="Delete publication"
                                 >
                                   <Trash2 className="h-4 w-4" />
@@ -3923,7 +3923,7 @@ function Admin() {
                 )}
 
                 {filteredPublications.length > pageSize && (
-                  <div className="flex items-center justify-between pt-2 text-xs text-text-muted">
+                  <div className="flex items-center justify-between pt-2 text-xs text-black">
                     <span>
                       Showing {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filteredPublications.length)} of {filteredPublications.length}
                     </span>
@@ -3958,7 +3958,7 @@ function Admin() {
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
                 <div className="w-full max-w-md rounded-xl border border-border bg-card p-5 shadow-xl space-y-4">
                   <h4 className="text-sm font-bold text-foreground">Delete Publication?</h4>
-                  <p className="text-xs text-text-secondary leading-relaxed">
+                  <p className="text-xs text-black leading-relaxed">
                     Are you sure you want to remove <span className="font-semibold text-foreground">"{pubToDelete.title}"</span>? This action cannot be undone.
                   </p>
                   <div className="flex justify-end gap-2">
@@ -3976,7 +3976,7 @@ function Admin() {
                         toast.success("Publication record removed.");
                         setPubToDelete(null);
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-destructive text-destructive-foreground text-xs font-semibold hover:opacity-90 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-destructive text-black text-xs font-semibold hover:opacity-90 cursor-pointer"
                     >
                       Delete
                     </button>
@@ -4000,7 +4000,7 @@ function Admin() {
 
                 <div className="overflow-x-auto rounded-lg border border-border">
                   <table className="w-full text-xs text-left">
-                    <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                    <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                       <tr>
                         <th className="px-4 py-2">Group Name</th>
                         <th className="px-4 py-2">Description</th>
@@ -4016,10 +4016,10 @@ function Admin() {
                         return (
                           <tr key={group.id} className="hover:bg-secondary/10">
                             <td className="px-4 py-3 font-semibold">{group.name || group.title}</td>
-                            <td className="px-4 py-3 text-text-secondary">{group.description}</td>
-                            <td className="px-4 py-3 text-center font-mono font-bold text-teal-500">({count} Images)</td>
+                            <td className="px-4 py-3 text-black">{group.description}</td>
+                            <td className="px-4 py-3 text-center font-mono font-bold text-black">({count} Images)</td>
                             <td className="px-4 py-3 text-center">
-                              <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${group.visible !== false ? "bg-teal-500/10 text-teal-500 border border-teal-500/20" : "bg-destructive/10 text-destructive border border-destructive/20"}`}>
+                              <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${group.visible !== false ? "bg-teal-500/10 text-black border border-teal-500/20" : "bg-destructive/10 text-black border border-destructive/20"}`}>
                                 {group.visible !== false ? "Visible" : "Hidden"}
                               </span>
                             </td>
@@ -4036,7 +4036,7 @@ function Admin() {
                                 <button
                                   type="button"
                                   onClick={() => setEditingItem({ key: "publication-carousel-groups", isNew: false, index: idx, data: group })}
-                                  className="p-1 rounded text-teal-500 hover:bg-teal-500/10 cursor-pointer"
+                                  className="p-1 rounded text-black hover:bg-teal-500/10 cursor-pointer"
                                 >
                                   <Pencil className="h-4 w-4" />
                                 </button>
@@ -4049,7 +4049,7 @@ function Admin() {
                                       toast.success("Carousel group deleted.");
                                     }
                                   }}
-                                  className="p-1 rounded text-text-muted hover:text-destructive cursor-pointer"
+                                  className="p-1 rounded text-black hover:text-black cursor-pointer"
                                 >
                                   <Trash2 className="h-4 w-4" />
                                 </button>
@@ -4068,7 +4068,7 @@ function Admin() {
               <div className="p-5 rounded-xl border border-border bg-card space-y-4">
                 <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-border/40 pb-3">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-text-muted uppercase">Select Carousel Group:</span>
+                    <span className="text-xs font-bold text-black uppercase">Select Carousel Group:</span>
                     <select
                       value={selectedPubGroup}
                       onChange={(e) => setSelectedPubGroup(e.target.value)}
@@ -4104,12 +4104,12 @@ function Admin() {
 
                 {carouselGroups.length === 0 ? (
                   <div className="p-8 text-center border border-dashed border-border rounded-xl">
-                    <p className="text-sm text-text-muted italic">Create a Carousel Group first before adding items.</p>
+                    <p className="text-sm text-black italic">Create a Carousel Group first before adding items.</p>
                   </div>
                 ) : (
                   <div className="overflow-x-auto rounded-lg border border-border">
                     <table className="w-full text-xs text-left">
-                      <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                      <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                         <tr>
                           <th className="px-4 py-2 w-16">Preview</th>
                           <th className="px-4 py-2">Caption / Description</th>
@@ -4127,7 +4127,7 @@ function Admin() {
                           if (filteredItems.length === 0) {
                             return (
                               <tr>
-                                <td colSpan={5} className="px-4 py-8 text-center text-text-muted italic">
+                                <td colSpan={5} className="px-4 py-8 text-center text-black italic">
                                   No slide images inside this group. Click 'Add Slide Image' to populate.
                                 </td>
                               </tr>
@@ -4141,9 +4141,9 @@ function Admin() {
                               </td>
                               <td className="px-4 py-3">
                                 <span className="font-bold block leading-snug">{item.caption || item.title}</span>
-                                <span className="text-4xs text-text-muted block mt-0.5">{item.description}</span>
+                                <span className="text-4xs text-black block mt-0.5">{item.description}</span>
                               </td>
-                              <td className="px-4 py-3 text-text-secondary max-w-50 truncate">{item.altText || <span className="text-text-muted/65 italic">None</span>}</td>
+                              <td className="px-4 py-3 text-black max-w-50 truncate">{item.altText || <span className="text-black italic">None</span>}</td>
                               <td className="px-4 py-3 text-center">
                                 <OrderControls
                                   index={idx}
@@ -4188,7 +4188,7 @@ function Admin() {
                                       const rawIdx = carouselItems.findIndex(x => x.id === item.id);
                                       setEditingItem({ key: "publication-carousel-items", isNew: false, index: rawIdx, data: item });
                                     }}
-                                    className="p-1 rounded text-teal-500 hover:bg-teal-500/10 cursor-pointer"
+                                    className="p-1 rounded text-black hover:bg-teal-500/10 cursor-pointer"
                                   >
                                     <Pencil className="h-4 w-4" />
                                   </button>
@@ -4201,7 +4201,7 @@ function Admin() {
                                         toast.success("Slide image deleted.");
                                       }
                                     }}
-                                    className="p-1 rounded text-text-muted hover:text-destructive cursor-pointer"
+                                    className="p-1 rounded text-black hover:text-black cursor-pointer"
                                   >
                                     <Trash2 className="h-4 w-4" />
                                   </button>
@@ -4226,7 +4226,7 @@ function Admin() {
           <div className="space-y-6">
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Awards & Honors Manager</h1>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-black mt-1">
                 Customize structural honors lists and design beautiful showcase carousel banners with live mockups.
               </p>
             </div>
@@ -4248,7 +4248,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Honor Title</th>
                       <th className="px-4 py-2">Awarding Body</th>
@@ -4264,9 +4264,9 @@ function Admin() {
                     {repoRecords.filter(r => r.type === "award").map((item, idx) => (
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.organization}</td>
-                        <td className="px-4 py-3 font-mono text-text-muted">{item.date}</td>
-                        <td className="px-4 py-3 font-semibold text-text-secondary">{item.recipient || "—"}</td>
+                        <td className="px-4 py-3 text-black">{item.organization}</td>
+                        <td className="px-4 py-3 font-mono text-black">{item.date}</td>
+                        <td className="px-4 py-3 font-semibold text-black">{item.recipient || "—"}</td>
                         <td className="px-4 py-3">{item.showInGallery ? "Yes ✅" : "No ❌"}</td>
                         <td className="px-4 py-3 capitalize">{item.showcaseCategory || "—"}</td>
                         <td className="px-4 py-3 font-mono">{item.showcasePriority ?? "—"}</td>
@@ -4274,7 +4274,7 @@ function Admin() {
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -4285,7 +4285,7 @@ function Admin() {
                                   toast.success("Award removed successfully.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -4304,7 +4304,7 @@ function Admin() {
           <div className="space-y-8">
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Technical Training Manager</h1>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-black mt-1">
                 Administer training sessions, course codes, syllabus documents, and coordinate PDP schedules.
               </p>
             </div>
@@ -4315,7 +4315,7 @@ function Admin() {
             <div className="p-5 rounded-xl border border-border bg-card space-y-6">
               <div>
                 <h3 className="font-extrabold text-xs text-foreground uppercase">Event Image Showcases</h3>
-                <p className="text-4xs text-text-muted mt-1">
+                <p className="text-4xs text-black mt-1">
                   Image carousels shown at the top of the public Technical Training page. Add photos with captions for each category.
                 </p>
               </div>
@@ -4339,11 +4339,11 @@ function Admin() {
                       </button>
                     </div>
                     {sorted.length === 0 ? (
-                      <p className="text-4xs text-text-muted italic py-2">No images yet. Click 'Add Image' to add one.</p>
+                      <p className="text-4xs text-black italic py-2">No images yet. Click 'Add Image' to add one.</p>
                     ) : (
                       <div className="overflow-x-auto rounded-lg border border-border">
                         <table className="w-full text-xs text-left">
-                          <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                          <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                             <tr>
                               <th className="px-4 py-2 w-16">Preview</th>
                               <th className="px-4 py-2">Caption</th>
@@ -4358,7 +4358,7 @@ function Admin() {
                                   <img src={resolveAssetUrl(item.image)} className="h-9 w-16 rounded object-cover border" alt={item.caption || ""} />
                                 </td>
                                 <td className="px-4 py-3 font-semibold leading-snug">
-                                  {item.caption || <span className="text-text-muted/65 italic">No caption</span>}
+                                  {item.caption || <span className="text-black italic">No caption</span>}
                                 </td>
                                 <td className="px-4 py-3 text-center">
                                   <OrderControls
@@ -4387,7 +4387,7 @@ function Admin() {
                                     <button
                                       type="button"
                                       onClick={() => setEditingItem({ key: section.key, isNew: false, data: item })}
-                                      className="p-1 rounded text-teal-500 hover:bg-teal-500/10 cursor-pointer"
+                                      className="p-1 rounded text-black hover:bg-teal-500/10 cursor-pointer"
                                     >
                                       <Pencil className="h-4 w-4" />
                                     </button>
@@ -4399,7 +4399,7 @@ function Admin() {
                                           toast.success("Image removed.");
                                         }
                                       }}
-                                      className="p-1 rounded text-text-muted hover:text-destructive cursor-pointer"
+                                      className="p-1 rounded text-black hover:text-black cursor-pointer"
                                     >
                                       <Trash2 className="h-4 w-4" />
                                     </button>
@@ -4430,7 +4430,7 @@ function Admin() {
 
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Intern Name / Institution</th>
                       <th className="px-4 py-2">Duration</th>
@@ -4446,15 +4446,15 @@ function Admin() {
                             {item.name || item.title}
                             <span className={`inline-flex items-center px-1.5 py-px rounded text-[8px] font-bold uppercase tracking-wider border ${
                               item.status === "past-contributor"
-                                ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
-                                : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                                ? "bg-amber-500/10 text-black border-amber-500/20"
+                                : "bg-emerald-500/10 text-black border-emerald-500/20"
                             }`}>
                               {item.status === "past-contributor" ? "Past" : "Active"}
                             </span>
                           </span>
-                          <span className="text-4xs text-text-muted">{item.institution}</span>
+                          <span className="text-4xs text-black">{item.institution}</span>
                         </td>
-                        <td className="px-4 py-3 text-text-secondary font-semibold">{item.duration}</td>
+                        <td className="px-4 py-3 text-black font-semibold">{item.duration}</td>
                         <td className="px-4 py-3 text-center">
                           <OrderControls
                             index={idx}
@@ -4467,7 +4467,7 @@ function Admin() {
                           <div className="flex items-center gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "people-internships", isNew: false, index: idx, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -4481,7 +4481,7 @@ function Admin() {
                                   toast.success("Internship record removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -4526,7 +4526,7 @@ function Admin() {
 
   <div className="overflow-x-auto rounded-lg border border-border">
     <table className="w-full text-xs text-left">
-      <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+      <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
         <tr>
           <th className="px-4 py-2">Programme Title</th>
           <th className="px-4 py-2">Code</th>
@@ -4549,22 +4549,22 @@ function Admin() {
               </td>
 
               {/* Code */}
-              <td className="px-4 py-3 text-text-secondary font-mono">
+              <td className="px-4 py-3 text-black font-mono">
                 {item.code || "—"}
               </td>
 
               {/* Organizing Institution */}
-              <td className="px-4 py-3 text-text-secondary">
+              <td className="px-4 py-3 text-black">
                 {item.organization}
               </td>
 
               {/* Date / Duration */}
-              <td className="px-4 py-3 text-text-muted font-mono">
+              <td className="px-4 py-3 text-black font-mono">
                 {item.date} {item.duration && `(${item.duration})`}
               </td>
 
               {/* Mode */}
-              <td className="px-4 py-3 text-text-secondary font-mono">
+              <td className="px-4 py-3 text-black font-mono">
                 {item.mode || "Contact"}
               </td>
 
@@ -4580,7 +4580,7 @@ function Admin() {
                         data: item,
                       })
                     }
-                    className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                    className="p-1 rounded text-black hover:bg-teal-500/10"
                   >
                     <Pencil className="h-4 w-4" />
                   </button>
@@ -4592,7 +4592,7 @@ function Admin() {
                         toast.success("PDP Resource listing removed.");
                       }
                     }}
-                    className="p-1 rounded text-text-muted hover:text-destructive"
+                    className="p-1 rounded text-black hover:text-black"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -4606,7 +4606,7 @@ function Admin() {
           <tr>
             <td
               colSpan={6}
-              className="px-4 py-6 text-center text-text-muted"
+              className="px-4 py-6 text-center text-black"
             >
               No records available.
             </td>
@@ -4630,7 +4630,7 @@ function Admin() {
               </div>
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Programme Title</th>
 <th className="px-4 py-2">Code</th>
@@ -4645,18 +4645,18 @@ function Admin() {
                       <tr key={item.id} className="hover:bg-secondary/10">
                        <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
 
-<td className="px-4 py-3 text-text-muted font-mono">
+<td className="px-4 py-3 text-black font-mono">
   {item.code || "—"}
 </td>
 
-<td className="px-4 py-3 text-text-secondary">{item.organization}</td>
-                        <td className="px-4 py-3 text-text-muted font-mono">{item.date} {item.duration && `(${item.duration})`}</td>
-                                               <td className="px-4 py-3 text-text-secondary">{item.mode || "—"}</td>
+<td className="px-4 py-3 text-black">{item.organization}</td>
+                        <td className="px-4 py-3 text-black font-mono">{item.date} {item.duration && `(${item.duration})`}</td>
+                                               <td className="px-4 py-3 text-black">{item.mode || "—"}</td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -4667,7 +4667,7 @@ function Admin() {
                                   toast.success("PDP Coordinator listing removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -4677,7 +4677,7 @@ function Admin() {
                     ))}
                     {repoRecords.filter(r => r.type === "coord").length === 0 && (
                       <tr>
-                        <td colSpan={6} className="px-4 py-6 text-center text-text-muted">No records available.</td>
+                        <td colSpan={6} className="px-4 py-6 text-center text-black">No records available.</td>
                       </tr>
                     )}
                   </tbody>
@@ -4698,7 +4698,7 @@ function Admin() {
               </div>
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Programme Title</th>
                       <th className="px-4 py-2">Country / Venue</th>
@@ -4711,14 +4711,14 @@ function Admin() {
                     {repoRecords.filter(r => r.type === "itec").map((item) => (
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.place}</td>
-                        <td className="px-4 py-3 text-text-muted font-mono">{item.date} {item.duration && `(${item.duration})`}</td>
-                        <td className="px-4 py-3 text-text-secondary font-mono">{item.code || "—"}</td>
+                        <td className="px-4 py-3 text-black">{item.place}</td>
+                        <td className="px-4 py-3 text-black font-mono">{item.date} {item.duration && `(${item.duration})`}</td>
+                        <td className="px-4 py-3 text-black font-mono">{item.code || "—"}</td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -4729,7 +4729,7 @@ function Admin() {
                                   toast.success("ITEC programme removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -4739,7 +4739,7 @@ function Admin() {
                     ))}
                     {repoRecords.filter(r => r.type === "itec").length === 0 && (
                       <tr>
-                        <td colSpan={5} className="px-4 py-6 text-center text-text-muted">No records available.</td>
+                        <td colSpan={5} className="px-4 py-6 text-center text-black">No records available.</td>
                       </tr>
                     )}
                   </tbody>
@@ -4760,7 +4760,7 @@ function Admin() {
               </div>
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Programme Title</th>
                       <th className="px-4 py-2">Country / Venue</th>
@@ -4772,13 +4772,13 @@ function Admin() {
                     {repoRecords.filter(r => r.type === "itp").map((item) => (
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.place}</td>
-                        <td className="px-4 py-3 text-text-muted font-mono">{item.date} {item.duration && `(${item.duration})`}</td>
+                        <td className="px-4 py-3 text-black">{item.place}</td>
+                        <td className="px-4 py-3 text-black font-mono">{item.date} {item.duration && `(${item.duration})`}</td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -4789,7 +4789,7 @@ function Admin() {
                                   toast.success("ITP programme removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -4799,7 +4799,7 @@ function Admin() {
                     ))}
                     {repoRecords.filter(r => r.type === "itp").length === 0 && (
                       <tr>
-                        <td colSpan={4} className="px-4 py-6 text-center text-text-muted">No records available.</td>
+                        <td colSpan={4} className="px-4 py-6 text-center text-black">No records available.</td>
                       </tr>
                     )}
                   </tbody>
@@ -4820,7 +4820,7 @@ function Admin() {
               </div>
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Programme Title</th>
                       <th className="px-4 py-2">Host Institution</th>
@@ -4833,14 +4833,14 @@ function Admin() {
                     {repoRecords.filter(r => r.type === "host").map((item) => (
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
-                        <td className="px-4 py-3 font-semibold text-text-secondary">{item.organization}</td>
-                        <td className="px-4 py-3 text-text-muted font-mono">{item.date} {item.duration && `(${item.duration})`}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.role || "Visiting Faculty"}</td>
+                        <td className="px-4 py-3 font-semibold text-black">{item.organization}</td>
+                        <td className="px-4 py-3 text-black font-mono">{item.date} {item.duration && `(${item.duration})`}</td>
+                        <td className="px-4 py-3 text-black">{item.role || "Visiting Faculty"}</td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -4851,7 +4851,7 @@ function Admin() {
                                   toast.success("Host engagement removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -4861,7 +4861,7 @@ function Admin() {
                     ))}
                     {repoRecords.filter(r => r.type === "host").length === 0 && (
                       <tr>
-                        <td colSpan={5} className="px-4 py-6 text-center text-text-muted">No records available.</td>
+                        <td colSpan={5} className="px-4 py-6 text-center text-black">No records available.</td>
                       </tr>
                     )}
                   </tbody>
@@ -4882,7 +4882,7 @@ function Admin() {
               </div>
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Subject Name & Code</th>
                       <th className="px-4 py-2">Department / Programme</th>
@@ -4897,17 +4897,17 @@ function Admin() {
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3 font-semibold leading-snug">
                           <span className="font-bold block leading-snug">{item.title}</span>
-                          {item.code && <span className="text-4xs font-mono text-teal-500 block mt-0.5">Code: {item.code}</span>}
+                          {item.code && <span className="text-4xs font-mono text-black block mt-0.5">Code: {item.code}</span>}
                         </td>
-                        <td className="px-4 py-3 text-text-secondary">{item.organization}</td>
-                        <td className="px-4 py-3 text-text-muted font-mono">{item.duration}</td>
-                        <td className="px-4 py-3 text-text-secondary font-mono">{item.mode || "—"}</td>
-                        <td className="px-4 py-3 font-mono text-text-muted">{item.date}</td>
+                        <td className="px-4 py-3 text-black">{item.organization}</td>
+                        <td className="px-4 py-3 text-black font-mono">{item.duration}</td>
+                        <td className="px-4 py-3 text-black font-mono">{item.mode || "—"}</td>
+                        <td className="px-4 py-3 font-mono text-black">{item.date}</td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -4918,7 +4918,7 @@ function Admin() {
                                   toast.success("PG course removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -4928,7 +4928,7 @@ function Admin() {
                     ))}
                     {repoRecords.filter(r => r.type === "pg").length === 0 && (
                       <tr>
-                        <td colSpan={6} className="px-4 py-6 text-center text-text-muted">No records available.</td>
+                        <td colSpan={6} className="px-4 py-6 text-center text-black">No records available.</td>
                       </tr>
                     )}
                   </tbody>
@@ -4944,7 +4944,7 @@ function Admin() {
           <div className="space-y-8">
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Academic Activities Manager</h1>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-black mt-1">
                Maintain timelines of research meetings, keynote talk invitations, workshops, and Board of Studies (BoS) listings.
               </p>
             </div>
@@ -4956,7 +4956,7 @@ function Admin() {
               <div className="flex justify-between items-center border-b border-border/40 pb-2 gap-3">
                 <div>
                   <h3 className="font-extrabold text-xs text-foreground uppercase">Image Carousel</h3>
-                  <p className="text-4xs text-text-muted mt-1">16:9 image carousel shown at the top of the public Academic Activities page. If empty, images from the academic records are used.</p>
+                  <p className="text-4xs text-black mt-1">16:9 image carousel shown at the top of the public Academic Activities page. If empty, images from the academic records are used.</p>
                 </div>
                 <button
                   onClick={() => setEditingItem({ key: "academic-carousel", isNew: true, data: { image: "", caption: "", displayOrder: academicCarouselSorted.length + 1 } })}
@@ -4966,11 +4966,11 @@ function Admin() {
                 </button>
               </div>
               {academicCarouselSorted.length === 0 ? (
-                <p className="text-4xs text-text-muted italic py-2">No carousel images yet. Click 'Add Image' to add one.</p>
+                <p className="text-4xs text-black italic py-2">No carousel images yet. Click 'Add Image' to add one.</p>
               ) : (
                 <div className="overflow-x-auto rounded-lg border border-border">
                   <table className="w-full text-xs text-left">
-                    <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                    <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                       <tr>
                         <th className="px-4 py-2 w-16">Preview</th>
                         <th className="px-4 py-2">Caption</th>
@@ -4985,7 +4985,7 @@ function Admin() {
                             <img src={resolveAssetUrl(item.image)} className="h-9 w-16 rounded object-cover border" alt={item.caption || ""} />
                           </td>
                           <td className="px-4 py-3 font-semibold leading-snug">
-                            {item.caption || <span className="text-text-muted/65 italic">No caption</span>}
+                            {item.caption || <span className="text-black italic">No caption</span>}
                           </td>
                           <td className="px-4 py-3 text-center">
                             <OrderControls
@@ -5014,7 +5014,7 @@ function Admin() {
                               <button
                                 type="button"
                                 onClick={() => setEditingItem({ key: "academic-carousel", isNew: false, data: item })}
-                                className="p-1 rounded text-teal-500 hover:bg-teal-500/10 cursor-pointer"
+                                className="p-1 rounded text-black hover:bg-teal-500/10 cursor-pointer"
                               >
                                 <Pencil className="h-4 w-4" />
                               </button>
@@ -5026,7 +5026,7 @@ function Admin() {
                                     toast.success("Image removed.");
                                   }
                                 }}
-                                className="p-1 rounded text-text-muted hover:text-destructive cursor-pointer"
+                                className="p-1 rounded text-black hover:text-black cursor-pointer"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
@@ -5053,7 +5053,7 @@ function Admin() {
               </div>
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                      <th className="px-4 py-2">Research Scholar</th>
                       <th className="px-4 py-2">Affiliated University / Institution</th>
@@ -5065,14 +5065,14 @@ function Admin() {
                     {repoRecords.filter(r => r.type === "dc").map((item) => (
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.subtitle || "—"}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.organization}</td>
-                        <td className="px-4 py-3 text-text-muted font-mono">{item.date}</td>
+                        <td className="px-4 py-3 text-black">{item.subtitle || "—"}</td>
+                        <td className="px-4 py-3 text-black">{item.organization}</td>
+                        <td className="px-4 py-3 text-black font-mono">{item.date}</td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -5083,7 +5083,7 @@ function Admin() {
                                  toast.success("Research meeting listing removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -5093,7 +5093,7 @@ function Admin() {
                     ))}
                     {repoRecords.filter(r => r.type === "dc").length === 0 && (
                       <tr>
-                        <td colSpan={5} className="px-4 py-6 text-center text-text-muted">No records available.</td>
+                        <td colSpan={5} className="px-4 py-6 text-center text-black">No records available.</td>
                       </tr>
                     )}
                   </tbody>
@@ -5114,7 +5114,7 @@ function Admin() {
               </div>
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Talk Title</th>
                       <th className="px-4 py-2">Speaker</th>
@@ -5127,14 +5127,14 @@ function Admin() {
                     {repoRecords.filter(r => r.type === "talk").map((item) => (
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.recipient || item.subtitle || "—"}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.organization} {item.place && `, ${item.place}`}</td>
-                        <td className="px-4 py-3 text-text-muted font-mono">{item.date}</td>
+                        <td className="px-4 py-3 text-black">{item.recipient || item.subtitle || "—"}</td>
+                        <td className="px-4 py-3 text-black">{item.organization} {item.place && `, ${item.place}`}</td>
+                        <td className="px-4 py-3 text-black font-mono">{item.date}</td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -5145,7 +5145,7 @@ function Admin() {
                                   toast.success("Invited talk removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -5155,7 +5155,7 @@ function Admin() {
                     ))}
                     {repoRecords.filter(r => r.type === "talk").length === 0 && (
                       <tr>
-                        <td colSpan={5} className="px-4 py-6 text-center text-text-muted">No records available.</td>
+                        <td colSpan={5} className="px-4 py-6 text-center text-black">No records available.</td>
                       </tr>
                     )}
                   </tbody>
@@ -5176,7 +5176,7 @@ function Admin() {
               </div>
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Workshop Title</th>
                       <th className="px-4 py-2">Host / Organizing Body</th>
@@ -5189,17 +5189,17 @@ function Admin() {
                     {repoRecords.filter(r => r.type === "workshop").map((item) => (
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.organization}</td>
-                        <td className="px-4 py-3 text-text-muted font-mono">{item.date}</td>
-                        <td className="px-4 py-3 text-text-muted">
+                        <td className="px-4 py-3 text-black">{item.organization}</td>
+                        <td className="px-4 py-3 text-black font-mono">{item.date}</td>
+                        <td className="px-4 py-3 text-black">
                           {item.duration}
-                          {item.code && <span className="block text-4xs font-mono text-teal-500 mt-0.5">Participants: {item.code}</span>}
+                          {item.code && <span className="block text-4xs font-mono text-black mt-0.5">Participants: {item.code}</span>}
                         </td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -5210,7 +5210,7 @@ function Admin() {
                                   toast.success("Workshop removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -5220,7 +5220,7 @@ function Admin() {
                     ))}
                     {repoRecords.filter(r => r.type === "workshop").length === 0 && (
                       <tr>
-                        <td colSpan={5} className="px-4 py-6 text-center text-text-muted">No records available.</td>
+                        <td colSpan={5} className="px-4 py-6 text-center text-black">No records available.</td>
                       </tr>
                     )}
                   </tbody>
@@ -5241,7 +5241,7 @@ function Admin() {
               </div>
               <div className="overflow-x-auto rounded-lg border border-border">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                  <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
                     <tr>
                       <th className="px-4 py-2">Role & Academic Body</th>
                       <th className="px-4 py-2">University / Institution</th>
@@ -5254,14 +5254,14 @@ function Admin() {
                     {repoRecords.filter(r => r.type === "bos").map((item) => (
                       <tr key={item.id} className="hover:bg-secondary/10">
                         <td className="px-4 py-3 font-semibold leading-snug">{item.title}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.organization}</td>
-                        <td className="px-4 py-3 text-text-secondary">{item.subtitle || "—"}</td>
-                        <td className="px-4 py-3 text-text-muted font-mono">{item.date}</td>
+                        <td className="px-4 py-3 text-black">{item.organization}</td>
+                        <td className="px-4 py-3 text-black">{item.subtitle || "—"}</td>
+                        <td className="px-4 py-3 text-black font-mono">{item.date}</td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex gap-1.5 justify-end">
                             <button
                               onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                              className="p-1 rounded text-teal-500 hover:bg-teal-500/10"
+                              className="p-1 rounded text-black hover:bg-teal-500/10"
                             >
                               <Pencil className="h-4 w-4" />
                             </button>
@@ -5272,7 +5272,7 @@ function Admin() {
                                   toast.success("Board of Studies membership removed.");
                                 }
                               }}
-                              className="p-1 rounded text-text-muted hover:text-destructive"
+                              className="p-1 rounded text-black hover:text-black"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -5282,7 +5282,7 @@ function Admin() {
                     ))}
                     {repoRecords.filter(r => r.type === "bos").length === 0 && (
                       <tr>
-                        <td colSpan={5} className="px-4 py-6 text-center text-text-muted">No records available.</td>
+                        <td colSpan={5} className="px-4 py-6 text-center text-black">No records available.</td>
                       </tr>
                     )}
                   </tbody>
@@ -5298,7 +5298,7 @@ function Admin() {
           <div className="space-y-6">
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Contact details content Manager</h1>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-black mt-1">
                 Edit office phone numbers, email addresses, working timings, map locations, and direct coordinators list.
               </p>
             </div>
@@ -5312,7 +5312,7 @@ function Admin() {
                 <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">Office General Info</h3>
                 <div className="space-y-3">
                   <label className="block space-y-1">
-                    <span className="text-[10px] font-bold text-text-muted uppercase">Office Contact Email</span>
+                    <span className="text-[10px] font-bold text-black uppercase">Office Contact Email</span>
                     <input
                       type="email"
                       value={settings.contactEmail || ""}
@@ -5321,7 +5321,7 @@ function Admin() {
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-[10px] font-bold text-text-muted uppercase">Office Telephone Phone</span>
+                    <span className="text-[10px] font-bold text-black uppercase">Office Telephone Phone</span>
                     <input
                       type="text"
                       value={settings.contactPhone || ""}
@@ -5330,7 +5330,7 @@ function Admin() {
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-[10px] font-bold text-text-muted uppercase">Working / Office Hours</span>
+                    <span className="text-[10px] font-bold text-black uppercase">Working / Office Hours</span>
                     <input
                       type="text"
                       value={settings.workingHours || ""}
@@ -5339,7 +5339,7 @@ function Admin() {
                     />
                   </label>
                   <div>
-                    <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Postal Address</span>
+                    <span className="text-[10px] font-bold text-black uppercase block mb-1">Postal Address</span>
                     <ResizingTextarea
                       value={settings.address || ""}
                       onChange={(val) => saveSettings({ ...settings, address: val })}
@@ -5347,18 +5347,18 @@ function Admin() {
                     />
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Additional Address</span>
+                    <span className="text-[10px] font-bold text-black uppercase block mb-1">Additional Address</span>
                     <ResizingTextarea
                       value={settings.additionalAddress || ""}
                       onChange={(val) => saveSettings({ ...settings, additionalAddress: val })}
                       maxLength={1000}
                     />
-                    <span className="text-[10px] text-text-muted leading-relaxed block mt-1">
+                    <span className="text-[10px] text-black leading-relaxed block mt-1">
                       Shown as the second address card on the Contact page. Leave blank to mirror the Postal Address.
                     </span>
                   </div>
                   <label className="block space-y-1">
-                    <span className="text-[10px] font-bold text-text-muted uppercase">Join Us Button Link (Internship Application URL)</span>
+                    <span className="text-[10px] font-bold text-black uppercase">Join Us Button Link (Internship Application URL)</span>
                     <input
                       type="url"
                       placeholder="https://forms.google.com/..."
@@ -5366,7 +5366,7 @@ function Admin() {
                       onChange={(e) => saveSettings({ ...settings, joinUsLink: e.target.value })}
                       className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                     />
-                    <span className="text-[10px] text-text-muted leading-relaxed block mt-1">
+                    <span className="text-[10px] text-black leading-relaxed block mt-1">
                       Redirecting link for the &quot;JOIN US&quot; button on the Contact page (e.g. internship application form). Leave blank to link to Collaborations &amp; Consultancy.
                     </span>
                   </label>
@@ -5378,7 +5378,7 @@ function Admin() {
                 <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">Map Location Settings</h3>
                 <div className="space-y-3">
                   <label className="block space-y-1">
-                    <span className="text-[10px] font-bold text-text-muted uppercase">Google Maps Embed URL</span>
+                    <span className="text-[10px] font-bold text-black uppercase">Google Maps Embed URL</span>
                     <input
                       type="text"
                       value={settings.googleMapsEmbedUrl || ""}
@@ -5386,12 +5386,12 @@ function Admin() {
                       className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500 font-mono"
                       placeholder="https://www.google.com/maps/embed?pb=..."
                     />
-                    <span className="text-[10px] text-text-muted leading-relaxed block mt-1">
+                    <span className="text-[10px] text-black leading-relaxed block mt-1">
                       The iframe source URL (embed link) from Google Maps.
                     </span>
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-[10px] font-bold text-text-muted uppercase">Google Maps Direct Link URL</span>
+                    <span className="text-[10px] font-bold text-black uppercase">Google Maps Direct Link URL</span>
                     <input
                       type="text"
                       value={settings.googleMapsUrl || ""}
@@ -5399,7 +5399,7 @@ function Admin() {
                       className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500 font-mono"
                       placeholder="https://maps.google.com/?q=..."
                     />
-                    <span className="text-[10px] text-text-muted leading-relaxed block mt-1">
+                    <span className="text-[10px] text-black leading-relaxed block mt-1">
                       Direct Google Maps link for the "Open in Google Maps" button.
                     </span>
                   </label>
@@ -5416,7 +5416,7 @@ function Admin() {
           <div className="space-y-6">
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Footer Settings Manager</h1>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-black mt-1">
                 Customize global footer sections, quick links, social links, contact info, and copyright notices.
               </p>
             </div>
@@ -5426,7 +5426,7 @@ function Admin() {
               <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">1. Organization Details</h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Organization Name</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Organization Name</span>
                   <input
                     type="text"
                     value={settings.footerOrgName || ""}
@@ -5435,7 +5435,7 @@ function Admin() {
                   />
                 </label>
                 <div className="sm:col-span-2">
-                  <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Organization Description</span>
+                  <span className="text-[10px] font-bold text-black uppercase block mb-1">Organization Description</span>
                   <ResizingTextarea
                     value={settings.footerOrgDesc || ""}
                     onChange={(val) => saveSettings({ ...settings, footerOrgDesc: val })}
@@ -5450,7 +5450,7 @@ function Admin() {
               <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">2. Contact Information</h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Contact Title</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Contact Title</span>
                   <input
                     type="text"
                     value={settings.footerContactTitle || ""}
@@ -5459,7 +5459,7 @@ function Admin() {
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Email Address</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Email Address</span>
                   <input
                     type="email"
                     value={settings.footerContactEmail || ""}
@@ -5468,7 +5468,7 @@ function Admin() {
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Phone Number</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Phone Number</span>
                   <input
                     type="text"
                     value={settings.footerContactPhone || ""}
@@ -5477,7 +5477,7 @@ function Admin() {
                   />
                 </label>
                 <label className="block space-y-1 sm:col-span-2">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Office Address</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Office Address</span>
                   <input
                     type="text"
                     value={settings.footerContactAddress || ""}
@@ -5507,7 +5507,7 @@ function Admin() {
 
               <div className="space-y-3">
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Navigation Title</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Navigation Title</span>
                   <input
                     type="text"
                     value={settings.footerLinksTitle || ""}
@@ -5521,7 +5521,7 @@ function Admin() {
                     <div key={idx} className="flex items-center gap-3 p-3 rounded-lg border border-border bg-secondary/10">
                       <div className="grid grid-cols-2 gap-3 flex-1">
                         <label className="block space-y-1">
-                          <span className="text-[9px] font-bold text-text-muted uppercase">Link Label</span>
+                          <span className="text-[9px] font-bold text-black uppercase">Link Label</span>
                           <input
                             type="text"
                             value={link.label || ""}
@@ -5534,7 +5534,7 @@ function Admin() {
                           />
                         </label>
                         <label className="block space-y-1">
-                          <span className="text-[9px] font-bold text-text-muted uppercase">Link URL / Path</span>
+                          <span className="text-[9px] font-bold text-black uppercase">Link URL / Path</span>
                           <input
                             type="text"
                             value={link.url || ""}
@@ -5554,7 +5554,7 @@ function Admin() {
                           saveSettings({ ...settings, footerLinks: links });
                           toast.success("Link row removed.");
                         }}
-                        className="p-2 rounded border border-border bg-card hover:bg-secondary text-text-muted hover:text-destructive shrink-0 mt-4 cursor-pointer"
+                        className="p-2 rounded border border-border bg-card hover:bg-secondary text-black hover:text-black shrink-0 mt-4 cursor-pointer"
                         aria-label="Remove link row"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -5562,7 +5562,7 @@ function Admin() {
                     </div>
                   ))}
                   {(settings.footerLinks || []).length === 0 && (
-                    <p className="text-xs text-text-muted italic py-2">No navigation links added yet.</p>
+                    <p className="text-xs text-black italic py-2">No navigation links added yet.</p>
                   )}
                 </div>
               </div>
@@ -5587,7 +5587,7 @@ function Admin() {
 
               <div className="space-y-3">
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Social Section Title</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Social Section Title</span>
                   <input
                     type="text"
                     value={settings.footerSocialTitle || ""}
@@ -5601,7 +5601,7 @@ function Admin() {
                     <div key={idx} className="flex items-center gap-3 p-3 rounded-lg border border-border bg-secondary/10">
                       <div className="grid grid-cols-2 gap-3 flex-1">
                         <label className="block space-y-1">
-                          <span className="text-[9px] font-bold text-text-muted uppercase">Platform / Label</span>
+                          <span className="text-[9px] font-bold text-black uppercase">Platform / Label</span>
                           <input
                             type="text"
                             value={social.label || ""}
@@ -5614,7 +5614,7 @@ function Admin() {
                           />
                         </label>
                         <label className="block space-y-1">
-                          <span className="text-[9px] font-bold text-text-muted uppercase">Profile URL</span>
+                          <span className="text-[9px] font-bold text-black uppercase">Profile URL</span>
                           <input
                             type="text"
                             value={social.url || ""}
@@ -5634,7 +5634,7 @@ function Admin() {
                           saveSettings({ ...settings, footerSocials: socials });
                           toast.success("Social link row removed.");
                         }}
-                        className="p-2 rounded border border-border bg-card hover:bg-secondary text-text-muted hover:text-destructive shrink-0 mt-4 cursor-pointer"
+                        className="p-2 rounded border border-border bg-card hover:bg-secondary text-black hover:text-black shrink-0 mt-4 cursor-pointer"
                         aria-label="Remove social link row"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -5642,7 +5642,7 @@ function Admin() {
                     </div>
                   ))}
                   {(settings.footerSocials || []).length === 0 && (
-                    <p className="text-xs text-text-muted italic py-2">No social links added yet.</p>
+                    <p className="text-xs text-black italic py-2">No social links added yet.</p>
                   )}
                 </div>
               </div>
@@ -5653,7 +5653,7 @@ function Admin() {
               <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">5. Footer Copyright & Bottom</h3>
               <div className="space-y-3">
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Copyright Text Notice</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Copyright Text Notice</span>
                   <input
                     type="text"
                     value={settings.footerCopyright || ""}
@@ -5672,15 +5672,15 @@ function Admin() {
           <div className="space-y-6">
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Settings & Global Website Backup</h1>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-black mt-1">
                 Maintain system health, export current datasets, restore configurations, or reset variables back to default seed data.
               </p>
             </div>
 
             {/* Warning Header */}
             <div className="p-4 rounded-xl border border-amber-500/20 bg-amber-500/5 flex items-start gap-3">
-              <Award className="h-4.5 w-4.5 text-amber-500 shrink-0 mt-0.5" />
-              <div className="text-xs text-text-secondary space-y-1">
+              <Award className="h-4.5 w-4.5 text-black shrink-0 mt-0.5" />
+              <div className="text-xs text-black space-y-1">
                 <span className="font-bold text-foreground block uppercase font-mono tracking-wider">Accidental Deletion Protection active</span>
                 <p>
                   Export a local backup before making extensive database additions. If you make a mistake, importing a previously exported JSON backup restores the full site structure.
@@ -5697,7 +5697,7 @@ function Admin() {
                 <div className="p-4 rounded-lg bg-secondary/20 border border-border flex flex-col justify-between gap-3 text-center">
                   <div>
                     <span className="font-bold text-foreground block text-xs">Export Website to PDF</span>
-                    <p className="text-[10px] text-text-muted mt-1 leading-relaxed">
+                    <p className="text-[10px] text-black mt-1 leading-relaxed">
                       Download the entire live website (all existing &amp; newly added data) in a uniformly structured PDF file.
                     </p>
                   </div>
@@ -5707,7 +5707,7 @@ function Admin() {
                       await exportWebsiteToWord(data, "aazhi_website_content", repoRecords as unknown as Record<string, unknown>[]);
                       toast.success("Website exported to PDF successfully!");
                     }}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#561C24] text-white text-3xs font-bold uppercase tracking-wider transition cursor-pointer select-none"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#561C24] text-white text-black font-bold uppercase tracking-wider transition cursor-pointer select-none"
                   >
                     <FileText className="h-3.5 w-3.5" /> Export Website (.pdf)
                   </button>
@@ -5717,7 +5717,7 @@ function Admin() {
                 <div className="p-4 rounded-lg bg-secondary/20 border border-border flex flex-col justify-between gap-3 text-center">
                   <div>
                     <span className="font-bold text-foreground block text-xs">Export CV / Resume</span>
-                    <p className="text-[10px] text-text-muted mt-1 leading-relaxed">
+                    <p className="text-[10px] text-black mt-1 leading-relaxed">
                       Download a clean personal Academic CV / Resume (.doc) with projects, awards, publications, and activities.
                     </p>
                   </div>
@@ -5727,7 +5727,7 @@ function Admin() {
                       await exportProfileCvToWord(data, "sakthivel_murugan_cv", repoRecords as unknown as Record<string, unknown>[]);
                       toast.success("Academic CV / Resume (.pdf) exported successfully!");
                     }}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#561C24] text-white text-3xs font-bold uppercase tracking-wider transition cursor-pointer select-none"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#561C24] text-white text-black font-bold uppercase tracking-wider transition cursor-pointer select-none"
                   >
                     <FileText className="h-3.5 w-3.5" /> Export CV (.pdf)
                   </button>
@@ -5737,7 +5737,7 @@ function Admin() {
                 <div className="p-4 rounded-lg bg-secondary/20 border border-border flex flex-col justify-between gap-3 text-center">
                   <div>
                     <span className="font-bold text-foreground block text-xs">Export Website Data</span>
-                    <p className="text-[10px] text-text-muted mt-1 leading-relaxed">
+                    <p className="text-[10px] text-black mt-1 leading-relaxed">
                       Download a single JSON file containing all settings, custom assets, profiles, and record databases.
                     </p>
                   </div>
@@ -5752,7 +5752,7 @@ function Admin() {
                       a.click();
                       toast.success("JSON backup file exported and downloaded successfully!");
                     }}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#561C24] text-white text-3xs font-bold uppercase tracking-wider transition cursor-pointer select-none"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#561C24] text-white text-black font-bold uppercase tracking-wider transition cursor-pointer select-none"
                   >
                     <Download className="h-3.5 w-3.5" /> Export Backup
                   </button>
@@ -5762,12 +5762,12 @@ function Admin() {
                 <div className="p-4 rounded-lg bg-secondary/20 border border-border flex flex-col justify-between gap-3 text-center">
                   <div>
                     <span className="font-bold text-foreground block text-xs">Import Website Data</span>
-                    <p className="text-[10px] text-text-muted mt-1 leading-relaxed">
+                    <p className="text-[10px] text-black mt-1 leading-relaxed">
                       Upload a previously exported JSON backup to completely restore settings and all records.
                     </p>
                   </div>
-                  <label className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-border bg-card hover:bg-secondary text-foreground text-3xs font-bold uppercase tracking-wider transition cursor-pointer select-none">
-                    <Upload className="h-3.5 w-3.5 text-teal-500" /> Upload Backup JSON
+                  <label className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-border bg-card hover:bg-secondary text-foreground text-black font-bold uppercase tracking-wider transition cursor-pointer select-none">
+                    <Upload className="h-3.5 w-3.5 text-black" /> Upload Backup JSON
                     <input
                       type="file"
                       className="hidden"
@@ -5781,7 +5781,7 @@ function Admin() {
                 <div className="p-4 rounded-lg bg-secondary/20 border border-border flex flex-col justify-between gap-3 text-center">
                   <div>
                     <span className="font-bold text-foreground block text-xs">Reset to Default Data</span>
-                    <p className="text-[10px] text-text-muted mt-1 leading-relaxed">
+                    <p className="text-[10px] text-black mt-1 leading-relaxed">
                       Clear all custom edits and reset the site back to the original static seed records.
                     </p>
                   </div>
@@ -5791,7 +5791,7 @@ function Admin() {
                         resetSiteToDefaults();
                       }
                     }}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-destructive hover:bg-destructive/90 text-white text-3xs font-bold uppercase tracking-wider transition cursor-pointer select-none"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-destructive hover:bg-destructive/90 text-white text-black font-bold uppercase tracking-wider transition cursor-pointer select-none"
                   >
                     <RefreshCw className="h-3.5 w-3.5" /> Reset Site
                   </button>
@@ -5801,14 +5801,14 @@ function Admin() {
                 <div className="p-4 rounded-lg bg-secondary/20 border border-border flex flex-col justify-between gap-3 text-center">
                   <div>
                     <span className="font-bold text-foreground block text-xs">Publish all to Supabase</span>
-                    <p className="text-[10px] text-text-muted mt-1 leading-relaxed">
+                    <p className="text-[10px] text-black mt-1 leading-relaxed">
                       Push current local settings, datasets, records, carousels, and page text to the backend database.
                     </p>
                   </div>
                   <button
                     onClick={handlePublishAllToBackend}
                     disabled={publishingToBackend}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500 hover:bg-sky-600 text-sky-950 text-3xs font-bold uppercase tracking-wider transition cursor-pointer select-none disabled:opacity-60"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500 hover:bg-sky-600 text-black text-black font-bold uppercase tracking-wider transition cursor-pointer select-none disabled:opacity-60"
                   >
                     <Upload className="h-3.5 w-3.5" /> {publishingToBackend ? "Publishing..." : "Publish Now"}
                   </button>
@@ -5832,27 +5832,27 @@ function Admin() {
               {forensicMetrics && (
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 text-xs font-mono">
                   <div className="p-3 bg-secondary/10 rounded-lg border border-border/40">
-                    <span className="text-[10px] text-text-muted uppercase block">localStorage</span>
+                    <span className="text-[10px] text-black uppercase block">localStorage</span>
                     <span className="font-bold text-foreground">{forensicMetrics.localStorageSize} KB</span>
                   </div>
                   <div className="p-3 bg-secondary/10 rounded-lg border border-border/40">
-                    <span className="text-[10px] text-text-muted uppercase block">sessionStorage</span>
+                    <span className="text-[10px] text-black uppercase block">sessionStorage</span>
                     <span className="font-bold text-foreground">{forensicMetrics.sessionStorageSize} KB</span>
                   </div>
                   <div className="p-3 bg-secondary/10 rounded-lg border border-border/40">
-                    <span className="text-[10px] text-text-muted uppercase block">IndexedDB</span>
+                    <span className="text-[10px] text-black uppercase block">IndexedDB</span>
                     <span className="font-bold text-foreground">{forensicMetrics.indexedDbSize} KB</span>
                     {forensicMetrics.indexedDbNames?.length > 0 && (
-                      <span className="text-[9px] text-text-muted block truncate" title={forensicMetrics.indexedDbNames.join(', ')}>
+                      <span className="text-[9px] text-black block truncate" title={forensicMetrics.indexedDbNames.join(', ')}>
                         ({forensicMetrics.indexedDbNames.length} DBs)
                       </span>
                     )}
                   </div>
                   <div className="p-3 bg-secondary/10 rounded-lg border border-border/40">
-                    <span className="text-[10px] text-text-muted uppercase block">Cache Storage</span>
+                    <span className="text-[10px] text-black uppercase block">Cache Storage</span>
                     <span className="font-bold text-foreground">{forensicMetrics.cacheStorageSize} KB</span>
                     {forensicMetrics.cacheNames?.length > 0 && (
-                      <span className="text-[9px] text-text-muted block truncate" title={forensicMetrics.cacheNames.join(', ')}>
+                      <span className="text-[9px] text-black block truncate" title={forensicMetrics.cacheNames.join(', ')}>
                         ({forensicMetrics.cacheNames.length} caches)
                       </span>
                     )}
@@ -5865,15 +5865,15 @@ function Admin() {
                   <span className="font-bold text-foreground block uppercase font-mono tracking-wider">Browser Storage Estimate (navigator.storage.estimate)</span>
                   <div className="grid grid-cols-3 gap-2 font-mono">
                     <div>
-                      <span className="text-[9px] text-text-muted uppercase block">Quota</span>
+                      <span className="text-[9px] text-black uppercase block">Quota</span>
                       <span className="font-bold text-foreground">{(forensicMetrics.quota / (1024 * 1024 * 1024)).toFixed(2)} GB</span>
                     </div>
                     <div>
-                      <span className="text-[9px] text-text-muted uppercase block">Usage</span>
+                      <span className="text-[9px] text-black uppercase block">Usage</span>
                       <span className="font-bold text-foreground">{(forensicMetrics.usage / 1024).toFixed(3)} KB</span>
                     </div>
                     <div>
-                      <span className="text-[9px] text-text-muted uppercase block">Percentage</span>
+                      <span className="text-[9px] text-black uppercase block">Percentage</span>
                       <span className="font-bold text-foreground">{forensicMetrics.percentageUsed}%</span>
                     </div>
                   </div>
@@ -5883,7 +5883,7 @@ function Admin() {
               <div className="p-4 bg-secondary/20 rounded-lg border border-border/60 text-xs space-y-3">
                 <div>
                   <span className="font-bold text-foreground block uppercase font-mono tracking-wider">QuotaExceededError Simulation</span>
-                  <p className="text-[10px] text-text-muted mt-1 leading-relaxed">
+                  <p className="text-[10px] text-black mt-1 leading-relaxed">
                     This runs an automated simulation that temporarily fills localStorage to the browser's 5MB limit, triggers a write event that raises a QuotaExceededError, captures forensic metrics at the exact moment of failure, and cleans up the temporary storage.
                   </p>
                 </div>
@@ -5909,7 +5909,7 @@ function Admin() {
                       setSimulationRunning(false);
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#561C24] text-white text-3xs font-bold uppercase tracking-wider transition cursor-pointer select-none disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#561C24] text-white text-black font-bold uppercase tracking-wider transition cursor-pointer select-none disabled:opacity-50"
                 >
                   {simulationRunning ? "Running Simulation..." : "Run Quota Simulation"}
                 </button>
@@ -5931,32 +5931,32 @@ function Admin() {
                       setSimulationRunning(false);
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-500/20 text-teal-400 hover:bg-teal-500/30 border border-teal-500/30 text-3xs font-bold uppercase tracking-wider transition cursor-pointer select-none disabled:opacity-50 ml-2"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-500/20 text-black hover:bg-teal-500/30 border border-teal-500/30 text-black font-bold uppercase tracking-wider transition cursor-pointer select-none disabled:opacity-50 ml-2"
                 >
                   Simulate Normal Upload
                 </button>
 
                 {simulationResults && (
-                  <div className="mt-4 p-4 rounded-lg bg-black/35 border border-border/80 text-3xs font-mono space-y-3">
-                    <span className="font-bold text-teal-400 block uppercase font-sans tracking-widest text-[9px]">Simulation Audit Output</span>
+                  <div className="mt-4 p-4 rounded-lg bg-black/35 border border-border/80 text-black font-mono space-y-3">
+                    <span className="font-bold text-black block uppercase font-sans tracking-widest text-[9px]">Simulation Audit Output</span>
                     
                     <div className="space-y-1">
                       <span className="font-bold text-foreground block">1. Baseline Storage (Before Simulation)</span>
-                      <pre className="text-text-secondary overflow-x-auto p-2 bg-secondary/30 rounded border border-border/40">
+                      <pre className="text-black overflow-x-auto p-2 bg-secondary/30 rounded border border-border/40">
                         {JSON.stringify(simulationResults.before, null, 2)}
                       </pre>
                     </div>
 
                     <div className="space-y-1">
-                      <span className="font-bold block text-amber-400">2. Storage at Moment of QuotaExceededError Failure</span>
-                      <pre className="text-amber-400 overflow-x-auto p-2 bg-amber-500/5 rounded border border-amber-500/20 text-wrap break-all">
+                      <span className="font-bold block text-black">2. Storage at Moment of QuotaExceededError Failure</span>
+                      <pre className="text-black overflow-x-auto p-2 bg-amber-500/5 rounded border border-amber-500/20 text-wrap break-all">
                         {JSON.stringify(simulationResults.failure, null, 2)}
                       </pre>
                     </div>
 
                     <div className="space-y-1">
                       <span className="font-bold text-foreground block">3. Restored Storage (After Cleanup)</span>
-                      <pre className="text-text-secondary overflow-x-auto p-2 bg-secondary/30 rounded border border-border/40">
+                      <pre className="text-black overflow-x-auto p-2 bg-secondary/30 rounded border border-border/40">
                         {JSON.stringify(simulationResults.after, null, 2)}
                       </pre>
                     </div>
@@ -5970,7 +5970,7 @@ function Admin() {
               <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">Global Metadata & Footer Settings</h3>
               <div className="space-y-4">
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Public Website Brand Name</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Public Website Brand Name</span>
                   <input
                     type="text"
                     value={settings.siteName || ""}
@@ -5979,7 +5979,7 @@ function Admin() {
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Public Header tag Description</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Public Header tag Description</span>
                   <input
                     type="text"
                     value={settings.siteDescription || ""}
@@ -5988,7 +5988,7 @@ function Admin() {
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Footer Content / Copyright</span>
+                  <span className="text-[10px] font-bold text-black uppercase">Footer Content / Copyright</span>
                   <input
                     type="text"
                     value={settings.footerContent || ""}
@@ -6019,7 +6019,7 @@ function Admin() {
                 </h2>
                 <button
                   onClick={() => setEditingItem(null)}
-                  className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground"
+                  className="p-1 rounded hover:bg-secondary text-black hover:text-foreground"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -6032,7 +6032,7 @@ function Admin() {
                 {editingItem.key === "home-facts" && (
                   <div className="space-y-4">
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Fact Title</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Fact Title</span>
                       <input
                         type="text"
                         value={editingItem.data.title || ""}
@@ -6042,7 +6042,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Fact Value</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Fact Value</span>
                       <input
                         type="text"
                         value={editingItem.data.value || ""}
@@ -6056,7 +6056,7 @@ function Admin() {
                         type="checkbox"
                         checked={!!editingItem.data.active}
                         onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, active: e.target.checked } })}
-                        className="rounded border-border text-teal-500 focus:ring-teal-500"
+                        className="rounded border-border text-black focus:ring-teal-500"
                       />
                       <span>Active (Show on Home Page)</span>
                     </label>
@@ -6067,7 +6067,7 @@ function Admin() {
                 {editingItem.key === "home-research-focus" && (
                   <div className="space-y-4">
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Focus Area Title</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Focus Area Title</span>
                       <input
                         type="text"
                         value={editingItem.data.title || ""}
@@ -6076,7 +6076,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Lucide Icon Name</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Lucide Icon Name</span>
                       <input
                         type="text"
                         value={editingItem.data.icon || ""}
@@ -6086,7 +6086,7 @@ function Admin() {
                       />
                     </label>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Focus Description</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Focus Description</span>
                       <ResizingTextarea
                         value={editingItem.data.description || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: val } })}
@@ -6094,7 +6094,7 @@ function Admin() {
                       />
                     </div>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Focus Tags (Comma Separated)</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Focus Tags (Comma Separated)</span>
                       <input
                         type="text"
                         value={Array.isArray(editingItem.data.tags) ? editingItem.data.tags.join(", ") : editingItem.data.tags || ""}
@@ -6110,7 +6110,7 @@ function Admin() {
                 {editingItem.key === "homepageStats" && (
                   <div className="space-y-4">
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Counter Title Label</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Counter Title Label</span>
                       <input
                         type="text"
                         value={editingItem.data.label || ""}
@@ -6119,7 +6119,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Counter Numeric Value</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Counter Numeric Value</span>
                       <input
                         type="text"
                         value={editingItem.data.value || ""}
@@ -6129,7 +6129,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Lucide Icon Name</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Lucide Icon Name</span>
                       <input
                         type="text"
                         value={editingItem.data.icon || "FileText"}
@@ -6138,7 +6138,7 @@ function Admin() {
                       />
                     </label>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Details description</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Details description</span>
                       <ResizingTextarea
                         value={editingItem.data.description || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: val } })}
@@ -6152,7 +6152,7 @@ function Admin() {
                 {editingItem.key === "home-highlights" && (
                   <div className="space-y-4">
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Highlight Title</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Highlight Title</span>
                       <input
                         type="text"
                         value={editingItem.data.title || ""}
@@ -6161,7 +6161,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Visual Tag Category</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Visual Tag Category</span>
                       <input
                         type="text"
                         value={editingItem.data.tag || ""}
@@ -6171,7 +6171,7 @@ function Admin() {
                       />
                     </label>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Scope Description</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Scope Description</span>
                       <ResizingTextarea
                         value={editingItem.data.description || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: val } })}
@@ -6181,7 +6181,7 @@ function Admin() {
                     {/* Highlight Specifications */}
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Specification 1 Label</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Specification 1 Label</span>
                         <input
                           type="text"
                           value={editingItem.data.specs?.[0]?.label || ""}
@@ -6196,7 +6196,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Specification 1 Value</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Specification 1 Value</span>
                         <input
                           type="text"
                           value={editingItem.data.specs?.[0]?.value || ""}
@@ -6211,7 +6211,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Specification 2 Label</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Specification 2 Label</span>
                         <input
                           type="text"
                           value={editingItem.data.specs?.[1]?.label || ""}
@@ -6226,7 +6226,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Specification 2 Value</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Specification 2 Value</span>
                         <input
                           type="text"
                           value={editingItem.data.specs?.[1]?.value || ""}
@@ -6259,7 +6259,7 @@ function Admin() {
                     {editingItem.data.type === "phd" ? (
                       <>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Scholar Name</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Scholar Name</span>
                           <input
                             type="text"
                             value={editingItem.data.scholar || ""}
@@ -6268,7 +6268,7 @@ function Admin() {
                           />
                         </label>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Research Title</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Research Title</span>
                           <input
                             type="text"
                             value={editingItem.data.title || ""}
@@ -6277,7 +6277,7 @@ function Admin() {
                           />
                         </label>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Research Area</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Research Area</span>
                           <input
                             type="text"
                             value={editingItem.data.researchArea || ""}
@@ -6288,7 +6288,7 @@ function Admin() {
                         </label>
                         <div className="grid gap-3 sm:grid-cols-2">
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Publication Count</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Publication Count</span>
                             <input
                               type="number"
                               value={editingItem.data.publicationCount || 0}
@@ -6297,7 +6297,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Status</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Status</span>
                             <select
                               value={editingItem.data.status || "Active"}
                               onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, status: e.target.value } })}
@@ -6311,7 +6311,7 @@ function Admin() {
                           </label>
                         </div>
                         <div>
-                          <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Project One-Line Summary</span>
+                          <span className="text-[10px] font-bold text-black uppercase block mb-1">Project One-Line Summary</span>
                           <ResizingTextarea
                             value={editingItem.data.projectSummary || ""}
                             onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, projectSummary: val } })}
@@ -6319,7 +6319,7 @@ function Admin() {
                           />
                         </div>
                         <div>
-                          <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Full Detailed Description</span>
+                          <span className="text-[10px] font-bold text-black uppercase block mb-1">Full Detailed Description</span>
                           <ResizingTextarea
                             value={editingItem.data.fullDescription || ""}
                             onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, fullDescription: val } })}
@@ -6337,7 +6337,7 @@ function Admin() {
                     ) : editingItem.data.type === "student" ? (
                       <>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Project Title</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Project Title</span>
                           <input
                             type="text"
                             value={editingItem.data.title || ""}
@@ -6347,7 +6347,7 @@ function Admin() {
                         </label>
                         <div className="grid gap-3 sm:grid-cols-2">
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Sponsoring Agency</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Sponsoring Agency</span>
                             <input
                               type="text"
                               value={editingItem.data.fundingAgency || ""}
@@ -6356,7 +6356,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Sponsorship Amount</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Sponsorship Amount</span>
                             <input
                               type="text"
                               value={editingItem.data.amount || ""}
@@ -6365,7 +6365,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Duration Term</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Duration Term</span>
                             <input
                               type="text"
                               value={editingItem.data.duration || ""}
@@ -6374,7 +6374,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Role</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Role</span>
                             <input
                               type="text"
                               value={editingItem.data.role || ""}
@@ -6387,7 +6387,7 @@ function Admin() {
                     ) : (
                       <>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Project Title</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Project Title</span>
                           <input
                             type="text"
                             value={editingItem.data.title || ""}
@@ -6397,7 +6397,7 @@ function Admin() {
                         </label>
                         <div className="grid gap-3 sm:grid-cols-2">
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Project Category</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Project Category</span>
                             <select
                               value={editingItem.data.type || "external"}
                               onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, type: e.target.value } })}
@@ -6408,7 +6408,7 @@ function Admin() {
                             </select>
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Sponsoring Agency</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Sponsoring Agency</span>
                             <input
                               type="text"
                               value={editingItem.data.fundingAgency || ""}
@@ -6417,7 +6417,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Sponsorship Amount</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Sponsorship Amount</span>
                             <input
                               type="text"
                               value={editingItem.data.amount || ""}
@@ -6426,7 +6426,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Duration Term</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Duration Term</span>
                             <input
                               type="text"
                               value={editingItem.data.duration || ""}
@@ -6435,7 +6435,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Principal Investigator</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Principal Investigator</span>
                             <input
                               type="text"
                               value={editingItem.data.pi || ""}
@@ -6444,7 +6444,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Co-Investigator(s)</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Co-Investigator(s)</span>
                             <input
                               type="text"
                               value={editingItem.data.copi || ""}
@@ -6453,7 +6453,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Team Members (Comma Separated)</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Team Members (Comma Separated)</span>
                             <input
                               type="text"
                               value={editingItem.data.team || ""}
@@ -6462,7 +6462,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Publications Count</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Publications Count</span>
                             <input
                               type="number"
                               value={editingItem.data.publicationCount || 0}
@@ -6471,7 +6471,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Project Status</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Project Status</span>
                             <select
                               value={editingItem.data.status || "Ongoing"}
                               onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, status: e.target.value } })}
@@ -6484,7 +6484,7 @@ function Admin() {
                         </div>
 
                         <div>
-                          <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Detailed Project Scope</span>
+                          <span className="text-[10px] font-bold text-black uppercase block mb-1">Detailed Project Scope</span>
                           <ResizingTextarea
                             value={editingItem.data.description || ""}
                             onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: val } })}
@@ -6508,7 +6508,7 @@ function Admin() {
                 {editingItem.key === "research-facilities" && (
                   <div className="space-y-4">
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Facility Name</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Facility Name</span>
                       <input
                         type="text"
                         value={editingItem.data.name || ""}
@@ -6517,7 +6517,7 @@ function Admin() {
                       />
                     </label>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Short Summary (One-line)</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Short Summary (One-line)</span>
                       <ResizingTextarea
                         value={editingItem.data.description || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: val } })}
@@ -6531,7 +6531,7 @@ function Admin() {
                 {editingItem.key === "research-equipment" && (
                   <div className="space-y-4 text-xs font-sans">
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Equipment Name</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Equipment Name</span>
                       <input
                         type="text"
                         value={editingItem.data.name || ""}
@@ -6541,7 +6541,7 @@ function Admin() {
                     </label>
 
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Facility Category</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Facility Category</span>
                       <select
                         value={editingItem.data.category || (facilities[0]?.id || "")}
                         onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, category: e.target.value } })}
@@ -6559,7 +6559,7 @@ function Admin() {
 
 
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Short Description</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Short Description</span>
                       <ResizingTextarea
                         value={editingItem.data.purpose || editingItem.data.description || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, purpose: val, description: val } })}
@@ -6569,7 +6569,7 @@ function Admin() {
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Full Description</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Full Description</span>
                       <ResizingTextarea
                         value={editingItem.data.fullDescription || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, fullDescription: val } })}
@@ -6581,7 +6581,7 @@ function Admin() {
                     {/* Key-Value Specifications Editor */}
                     <div className="space-y-2 border border-border/60 rounded-xl p-3 bg-secondary/10">
                       <div className="flex justify-between items-center border-b border-border/30 pb-1.5">
-                        <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider font-mono">
+                        <span className="text-[10px] font-bold text-black uppercase tracking-wider font-mono">
                           Technical Specifications
                         </span>
                         <button
@@ -6591,7 +6591,7 @@ function Admin() {
                             const updated = [...currentSpecs, { label: "", value: "" }];
                             setEditingItem({ ...editingItem, data: { ...editingItem.data, specs: JSON.stringify(updated) } });
                           }}
-                          className="px-2 py-1 bg-teal-500/10 hover:bg-teal-500/20 text-teal-500 rounded border border-teal-500/25 text-5xs uppercase font-bold tracking-wider"
+                          className="px-2 py-1 bg-teal-500/10 hover:bg-teal-500/20 text-black rounded border border-teal-500/25 text-5xs uppercase font-bold tracking-wider"
                         >
                           + Add Specification
                         </button>
@@ -6611,7 +6611,7 @@ function Admin() {
                         }
                         
                         return list.length === 0 ? (
-                          <p className="text-[10px] text-text-muted italic">No specifications added.</p>
+                          <p className="text-[10px] text-black italic">No specifications added.</p>
                         ) : (
                           <div className="space-y-2">
                             {list.map((spec, sIdx) => (
@@ -6625,7 +6625,7 @@ function Admin() {
                                     updated[sIdx] = { ...updated[sIdx], label: e.target.value };
                                     setEditingItem({ ...editingItem, data: { ...editingItem.data, specs: JSON.stringify(updated) } });
                                   }}
-                                  className="flex-1 rounded border border-border bg-background px-2 py-1 text-3xs outline-none focus:border-teal-500"
+                                  className="flex-1 rounded border border-border bg-background px-2 py-1 text-black outline-none focus:border-teal-500"
                                 />
                                 <input
                                   type="text"
@@ -6636,7 +6636,7 @@ function Admin() {
                                     updated[sIdx] = { ...updated[sIdx], value: e.target.value };
                                     setEditingItem({ ...editingItem, data: { ...editingItem.data, specs: JSON.stringify(updated) } });
                                   }}
-                                  className="flex-1 rounded border border-border bg-background px-2 py-1 text-3xs outline-none focus:border-teal-500"
+                                  className="flex-1 rounded border border-border bg-background px-2 py-1 text-black outline-none focus:border-teal-500"
                                 />
                                 <div className="flex items-center gap-1">
                                   <button
@@ -6650,7 +6650,7 @@ function Admin() {
                                       setEditingItem({ ...editingItem, data: { ...editingItem.data, specs: JSON.stringify(updated) } });
                                     }}
                                     disabled={sIdx === 0}
-                                    className="p-1 rounded hover:bg-secondary text-text-muted disabled:opacity-40"
+                                    className="p-1 rounded hover:bg-secondary text-black disabled:opacity-40"
                                     title="Move Up"
                                   >
                                     ▲
@@ -6666,7 +6666,7 @@ function Admin() {
                                       setEditingItem({ ...editingItem, data: { ...editingItem.data, specs: JSON.stringify(updated) } });
                                     }}
                                     disabled={sIdx === list.length - 1}
-                                    className="p-1 rounded hover:bg-secondary text-text-muted disabled:opacity-40"
+                                    className="p-1 rounded hover:bg-secondary text-black disabled:opacity-40"
                                     title="Move Down"
                                   >
                                     ▼
@@ -6677,7 +6677,7 @@ function Admin() {
                                       const updated = list.filter((_, i) => i !== sIdx);
                                       setEditingItem({ ...editingItem, data: { ...editingItem.data, specs: JSON.stringify(updated) } });
                                     }}
-                                    className="p-1 rounded hover:bg-destructive/10 text-destructive text-3xs font-bold"
+                                    className="p-1 rounded hover:bg-destructive/10 text-black text-black font-bold"
                                     title="Delete"
                                   >
                                     ✕
@@ -6693,7 +6693,7 @@ function Admin() {
                     {/* Dynamic Applications Array Editor */}
                     <div className="space-y-2 border border-border/60 rounded-xl p-3 bg-secondary/10">
                       <div className="flex justify-between items-center border-b border-border/30 pb-1.5">
-                        <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider font-mono">
+                        <span className="text-[10px] font-bold text-black uppercase tracking-wider font-mono">
                           Applications
                         </span>
                         <button
@@ -6703,7 +6703,7 @@ function Admin() {
                             const updated = [...currentApps, ""];
                             setEditingItem({ ...editingItem, data: { ...editingItem.data, applications: updated } });
                           }}
-                          className="px-2 py-1 bg-teal-500/10 hover:bg-teal-500/20 text-teal-500 rounded border border-teal-500/25 text-5xs uppercase font-bold tracking-wider"
+                          className="px-2 py-1 bg-teal-500/10 hover:bg-teal-500/20 text-black rounded border border-teal-500/25 text-5xs uppercase font-bold tracking-wider"
                         >
                           + Add Application
                         </button>
@@ -6713,7 +6713,7 @@ function Admin() {
                         const appsList = Array.isArray(editingItem.data.applications) ? editingItem.data.applications : [];
                         
                         return appsList.length === 0 ? (
-                          <p className="text-[10px] text-text-muted italic">No applications added.</p>
+                          <p className="text-[10px] text-black italic">No applications added.</p>
                         ) : (
                           <div className="space-y-2">
                             {appsList.map((app: any, aIdx: number) => (
@@ -6727,7 +6727,7 @@ function Admin() {
                                     updated[aIdx] = e.target.value;
                                     setEditingItem({ ...editingItem, data: { ...editingItem.data, applications: updated } });
                                   }}
-                                  className="flex-1 rounded border border-border bg-background px-2 py-1 text-3xs outline-none focus:border-teal-500 font-semibold"
+                                  className="flex-1 rounded border border-border bg-background px-2 py-1 text-black outline-none focus:border-teal-500 font-semibold"
                                 />
                                 <div className="flex items-center gap-1">
                                   <button
@@ -6741,7 +6741,7 @@ function Admin() {
                                       setEditingItem({ ...editingItem, data: { ...editingItem.data, applications: updated } });
                                     }}
                                     disabled={aIdx === 0}
-                                    className="p-1 rounded hover:bg-secondary text-text-muted disabled:opacity-40"
+                                    className="p-1 rounded hover:bg-secondary text-black disabled:opacity-40"
                                     title="Move Up"
                                   >
                                     ▲
@@ -6757,7 +6757,7 @@ function Admin() {
                                       setEditingItem({ ...editingItem, data: { ...editingItem.data, applications: updated } });
                                     }}
                                     disabled={aIdx === appsList.length - 1}
-                                    className="p-1 rounded hover:bg-secondary text-text-muted disabled:opacity-40"
+                                    className="p-1 rounded hover:bg-secondary text-black disabled:opacity-40"
                                     title="Move Down"
                                   >
                                     ▼
@@ -6768,7 +6768,7 @@ function Admin() {
                                       const updated = appsList.filter((_: any, i: number) => i !== aIdx);
                                       setEditingItem({ ...editingItem, data: { ...editingItem.data, applications: updated } });
                                     }}
-                                    className="p-1 rounded hover:bg-destructive/10 text-destructive text-3xs font-bold"
+                                    className="p-1 rounded hover:bg-destructive/10 text-black text-black font-bold"
                                     title="Delete"
                                   >
                                     ✕
@@ -6782,7 +6782,7 @@ function Admin() {
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Notes / Additional Remarks</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Notes / Additional Remarks</span>
                       <ResizingTextarea
                         value={editingItem.data.notes || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, notes: val } })}
@@ -6814,7 +6814,7 @@ function Admin() {
                   <div className="space-y-4 font-sans text-xs">
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Faculty Full Name</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Faculty Full Name</span>
                         <input
                           type="text"
                           value={editingItem.data.name || editingItem.data.title || ""}
@@ -6823,7 +6823,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Classification Status</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Classification Status</span>
                         <select
                           value={editingItem.data.status || "active"}
                           onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, status: e.target.value } })}
@@ -6837,7 +6837,7 @@ function Admin() {
                     
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Academic Designation</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Academic Designation</span>
                         <input
                           type="text"
                           value={editingItem.data.designation || ""}
@@ -6846,7 +6846,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Affiliated Institution</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Affiliated Institution</span>
                         <input
                           type="text"
                           value={editingItem.data.institution || ""}
@@ -6855,7 +6855,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Department</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Department</span>
                         <input
                           type="text"
                           value={editingItem.data.department || ""}
@@ -6865,7 +6865,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Qualification</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Qualification</span>
                         <input
                           type="text"
                           value={editingItem.data.qualification || ""}
@@ -6875,7 +6875,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Specialization / Core domain</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Specialization / Core domain</span>
                         <input
                           type="text"
                           value={editingItem.data.specialization || ""}
@@ -6885,7 +6885,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Research Area</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Research Area</span>
                         <input
                           type="text"
                           value={editingItem.data.researchArea || ""}
@@ -6895,7 +6895,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1 sm:col-span-2">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Research Interests (Comma Separated)</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Research Interests (Comma Separated)</span>
                         <input
                           type="text"
                           value={editingItem.data.researchInterests || ""}
@@ -6905,7 +6905,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Faculty Email</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Faculty Email</span>
                         <input
                           type="email"
                           value={editingItem.data.email || ""}
@@ -6914,7 +6914,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Faculty Phone</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Faculty Phone</span>
                         <input
                           type="text"
                           value={editingItem.data.phone || ""}
@@ -6923,7 +6923,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">ORCID Identifier Code</span>
+                        <span className="text-[10px] font-bold text-black uppercase">ORCID Identifier Code</span>
                         <input
                           type="text"
                           value={editingItem.data.orcid || ""}
@@ -6933,7 +6933,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Google Scholar Link</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Google Scholar Link</span>
                         <input
                           type="text"
                           value={editingItem.data.googleScholar || ""}
@@ -6942,7 +6942,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Official Profile Link</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Official Profile Link</span>
                         <input
                           type="text"
                           value={editingItem.data.link || ""}
@@ -6953,7 +6953,7 @@ function Admin() {
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Brief Biography</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Brief Biography</span>
                       <ResizingTextarea
                         value={editingItem.data.bio || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, bio: val } })}
@@ -6985,7 +6985,7 @@ function Admin() {
                   <div className="space-y-4 font-sans text-xs">
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Scholar Name</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Scholar Name</span>
                         <input
                           type="text"
                           value={editingItem.data.name || ""}
@@ -6994,7 +6994,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Classification Status</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Classification Status</span>
                         <select
                           value={editingItem.data.status || "active"}
                           onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, status: e.target.value } })}
@@ -7007,7 +7007,7 @@ function Admin() {
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Mode of Study</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Mode of Study</span>
                         <select
                           value={editingItem.data.mode || "Full Time"}
                           onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, mode: e.target.value } })}
@@ -7018,7 +7018,7 @@ function Admin() {
                         </select>
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Current Academic Status</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Current Academic Status</span>
                         <select
                           value={editingItem.data.academicStatus || "Active"}
                           onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, academicStatus: e.target.value } })}
@@ -7031,7 +7031,7 @@ function Admin() {
                       </label>
                     </div>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Associated Project</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Associated Project</span>
                       <input
                         type="text"
                         value={editingItem.data.associatedProject || ""}
@@ -7040,7 +7040,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">ResearchGate / Personal Profile Link</span>
+                      <span className="text-[10px] font-bold text-black uppercase">ResearchGate / Personal Profile Link</span>
                       <input
                         type="text"
                         value={editingItem.data.link || ""}
@@ -7064,7 +7064,7 @@ function Admin() {
                   <div className="space-y-4 font-sans text-xs">
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Staff Name</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Staff Name</span>
                         <input
                           type="text"
                           value={editingItem.data.name || ""}
@@ -7073,7 +7073,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Classification Status</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Classification Status</span>
                         <select
                           value={editingItem.data.status || "active"}
                           onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, status: e.target.value } })}
@@ -7085,7 +7085,7 @@ function Admin() {
                       </label>
                     </div>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Designation / Role</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Designation / Role</span>
                       <input
                         type="text"
                         value={editingItem.data.designation || ""}
@@ -7095,7 +7095,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Consortium Project Affiliation</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Consortium Project Affiliation</span>
                       <input
                         type="text"
                         value={editingItem.data.associatedProject || ""}
@@ -7119,7 +7119,7 @@ function Admin() {
                   <div className="space-y-4 font-sans text-xs">
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Intern Name</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Intern Name</span>
                         <input
                           type="text"
                           value={editingItem.data.name || ""}
@@ -7128,7 +7128,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Classification Status</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Classification Status</span>
                         <select
                           value={editingItem.data.status || "active"}
                           onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, status: e.target.value } })}
@@ -7141,7 +7141,7 @@ function Admin() {
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Sponsoring Institution</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Sponsoring Institution</span>
                         <input
                           type="text"
                           value={editingItem.data.institution || ""}
@@ -7150,7 +7150,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Deployment Duration</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Deployment Duration</span>
                         <input
                           type="text"
                           value={editingItem.data.duration || ""}
@@ -7177,7 +7177,7 @@ function Admin() {
                   <div className="space-y-4 font-sans text-xs">
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Graduate Name</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Graduate Name</span>
                         <input
                           type="text"
                           value={editingItem.data.name || ""}
@@ -7186,7 +7186,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Classification Status</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Classification Status</span>
                         <select
                           value={editingItem.data.status || "active"}
                           onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, status: e.target.value } })}
@@ -7199,7 +7199,7 @@ function Admin() {
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Research Area / Domain</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Research Area / Domain</span>
                         <input
                           type="text"
                           value={editingItem.data.researchArea || ""}
@@ -7208,7 +7208,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Graduation Year / Date</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Graduation Year / Date</span>
                         <input
                           type="text"
                           value={editingItem.data.graduationDate || ""}
@@ -7219,7 +7219,7 @@ function Admin() {
                       </label>
                     </div>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Academic Profile Link</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Academic Profile Link</span>
                       <input
                         type="text"
                         value={editingItem.data.link || ""}
@@ -7243,7 +7243,7 @@ function Admin() {
                   <div className="space-y-4 font-sans text-xs">
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Alumnus Name</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Alumnus Name</span>
                         <input
                           type="text"
                           value={editingItem.data.name || ""}
@@ -7252,7 +7252,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Classification Status</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Classification Status</span>
                         <select
                           value={editingItem.data.status || "active"}
                           onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, status: e.target.value } })}
@@ -7265,7 +7265,7 @@ function Admin() {
                     </div>
                     <div className="grid gap-3 sm:grid-cols-3">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Institution</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Institution</span>
                         <input
                           type="text"
                           value={editingItem.data.institution || ""}
@@ -7275,7 +7275,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Duration / Period</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Duration / Period</span>
                         <input
                           type="text"
                           value={editingItem.data.duration || ""}
@@ -7285,7 +7285,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Area / Topic</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Area / Topic</span>
                         <input
                           type="text"
                           value={editingItem.data.topic || ""}
@@ -7296,7 +7296,7 @@ function Admin() {
                       </label>
                     </div>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Academic Profile Link</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Academic Profile Link</span>
                       <input
                         type="text"
                         value={editingItem.data.link || ""}
@@ -7312,7 +7312,7 @@ function Admin() {
                   <div className="space-y-4 font-sans text-xs">
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Alumnus Name</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Alumnus Name</span>
                         <input
                           type="text"
                           value={editingItem.data.name || ""}
@@ -7321,7 +7321,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Classification Status</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Classification Status</span>
                         <select
                           value={editingItem.data.status || "active"}
                           onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, status: e.target.value } })}
@@ -7333,7 +7333,7 @@ function Admin() {
                       </label>
                     </div>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">M.E. Programme Name</span>
+                      <span className="text-[10px] font-bold text-black uppercase">M.E. Programme Name</span>
                       <input
                         type="text"
                         value={editingItem.data.programme || ""}
@@ -7344,7 +7344,7 @@ function Admin() {
                     </label>
                     <div className="grid gap-3 sm:grid-cols-3">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Institution</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Institution</span>
                         <input
                           type="text"
                           value={editingItem.data.institution || ""}
@@ -7354,7 +7354,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Duration / Period</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Duration / Period</span>
                         <input
                           type="text"
                           value={editingItem.data.duration || ""}
@@ -7364,7 +7364,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Area / Topic</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Area / Topic</span>
                         <input
                           type="text"
                           value={editingItem.data.topic || ""}
@@ -7375,7 +7375,7 @@ function Admin() {
                       </label>
                     </div>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Academic Profile Link</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Academic Profile Link</span>
                       <input
                         type="text"
                         value={editingItem.data.link || ""}
@@ -7389,13 +7389,13 @@ function Admin() {
                 {/* 11. EDITOR: AWARDS CAROUSEL BANNER */}
                 {editingItem.key === "award-banner" && (
                   <div className="space-y-4">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">
+                    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">
                       Carousel Banner Editor
                     </span>
 
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Recipient Name</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Recipient Name</span>
                         <input
                           type="text"
                           value={editingItem.data.recipient || ""}
@@ -7404,7 +7404,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Award / Honor Title</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Award / Honor Title</span>
                         <input
                           type="text"
                           value={editingItem.data.title || ""}
@@ -7413,7 +7413,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Awarding Body / Organization</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Awarding Body / Organization</span>
                         <input
                           type="text"
                           value={editingItem.data.organization || ""}
@@ -7422,7 +7422,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Year / Period</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Year / Period</span>
                         <input
                           type="text"
                           value={editingItem.data.date || ""}
@@ -7432,7 +7432,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Category Group</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Category Group</span>
                         <select
                           value={editingItem.data.category || "faculty"}
                           onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, category: e.target.value } })}
@@ -7443,7 +7443,7 @@ function Admin() {
                         </select>
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Slide Duration (seconds)</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Slide Duration (seconds)</span>
                         <input
                           type="number"
                           value={editingItem.data.duration || 5}
@@ -7469,9 +7469,9 @@ function Admin() {
                     {/* Publication */}
                     {editingItem.data.type === "publication" && (
                       <div className="space-y-4">
-                        <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Publication Record</span>
+                        <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Publication Record</span>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Publication Subtype</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Publication Subtype</span>
                           <select
                             value={editingItem.data.subtype || "Journal"}
                             onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, subtype: e.target.value } })}
@@ -7485,7 +7485,7 @@ function Admin() {
                           </select>
                         </label>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Publication Title</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Publication Title</span>
                           <input
                             type="text"
                             value={editingItem.data.title || ""}
@@ -7494,7 +7494,7 @@ function Admin() {
                           />
                         </label>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Author List</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Author List</span>
                           <input
                             type="text"
                             value={editingItem.data.authors || ""}
@@ -7505,7 +7505,7 @@ function Admin() {
                         </label>
                         <div className="grid gap-3 sm:grid-cols-2">
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Journal / Venue / Publisher</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Journal / Venue / Publisher</span>
                             <input
                               type="text"
                               value={editingItem.data.organization || ""}
@@ -7514,7 +7514,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">DOI Reference URL/Code</span>
+                            <span className="text-[10px] font-bold text-black uppercase">DOI Reference URL/Code</span>
                             <input
                               type="text"
                               value={editingItem.data.doi || ""}
@@ -7523,7 +7523,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1 sm:col-span-2">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Publication Date</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Publication Date</span>
                             <input
                               type="text"
                               value={editingItem.data.date || ""}
@@ -7534,7 +7534,7 @@ function Admin() {
                           </label>
                         </div>
                         <div>
-                          <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Abstract / Summary</span>
+                          <span className="text-[10px] font-bold text-black uppercase block mb-1">Abstract / Summary</span>
                           <ResizingTextarea
                             value={editingItem.data.summary || ""}
                             onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, summary: val } })}
@@ -7552,14 +7552,14 @@ function Admin() {
 
                     {editingItem.data.type === "award" && (
                       <div className="space-y-6">
-                        <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Award / Honor Record Editor</span>
+                        <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Award / Honor Record Editor</span>
                         
                         {/* Group 1: General Info */}
                         <div className="p-4 rounded-xl border border-border/50 bg-secondary/10 space-y-4">
-                          <span className="text-[9px] font-extrabold text-teal-500/80 uppercase tracking-wider block">1. General Information</span>
+                          <span className="text-[9px] font-extrabold text-black uppercase tracking-wider block">1. General Information</span>
                           
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Award Title</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Award Title</span>
                             <input
                               type="text"
                               value={editingItem.data.title || ""}
@@ -7570,7 +7570,7 @@ function Admin() {
 
                           <div className="grid gap-3 sm:grid-cols-2">
                             <label className="block space-y-1">
-                              <span className="text-[10px] font-bold text-text-muted uppercase">Award Recipient</span>
+                              <span className="text-[10px] font-bold text-black uppercase">Award Recipient</span>
                               <input
                                 type="text"
                                 value={editingItem.data.recipient || ""}
@@ -7580,7 +7580,7 @@ function Admin() {
                             </label>
 
                             <label className="block space-y-1">
-                              <span className="text-[10px] font-bold text-text-muted uppercase">Awarding Organization</span>
+                              <span className="text-[10px] font-bold text-black uppercase">Awarding Organization</span>
                               <input
                                 type="text"
                                 value={editingItem.data.organization || ""}
@@ -7590,7 +7590,7 @@ function Admin() {
                             </label>
 
                             <label className="block space-y-1 sm:col-span-2">
-                              <span className="text-[10px] font-bold text-text-muted uppercase">Award Date</span>
+                              <span className="text-[10px] font-bold text-black uppercase">Award Date</span>
                               <input
                                 type="text"
                                 value={editingItem.data.date || ""}
@@ -7602,7 +7602,7 @@ function Admin() {
                           </div>
 
                           <div>
-                            <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Award Citation / Description</span>
+                            <span className="text-[10px] font-bold text-black uppercase block mb-1">Award Citation / Description</span>
                             <ResizingTextarea
                               value={editingItem.data.summary || ""}
                               onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, summary: val } })}
@@ -7613,11 +7613,11 @@ function Admin() {
 
                         {/* Group 2: Audience & Carousel Categorization */}
                         <div className="p-4 rounded-xl border border-border/50 bg-secondary/10 space-y-4">
-                          <span className="text-[9px] font-extrabold text-teal-500/80 uppercase tracking-wider block">2. Category & Audience Settings</span>
+                          <span className="text-[9px] font-extrabold text-black uppercase tracking-wider block">2. Category & Audience Settings</span>
                           
                           <div className="grid gap-3 sm:grid-cols-2">
                             <label className="block space-y-1">
-                              <span className="text-[10px] font-bold text-text-muted uppercase">Award Audience</span>
+                              <span className="text-[10px] font-bold text-black uppercase">Award Audience</span>
                               <select
                                 value={editingItem.data.awardAudience || "faculty"}
                                 onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, awardAudience: e.target.value } })}
@@ -7630,7 +7630,7 @@ function Admin() {
                             </label>
 
                             <label className="block space-y-1">
-                              <span className="text-[10px] font-bold text-text-muted uppercase">Award Category</span>
+                              <span className="text-[10px] font-bold text-black uppercase">Award Category</span>
                               <select
                                 value={editingItem.data.showcaseCategory || "faculty"}
                                 onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, showcaseCategory: e.target.value } })}
@@ -7642,7 +7642,7 @@ function Admin() {
                             </label>
 
                             <label className="block space-y-1">
-                              <span className="text-[10px] font-bold text-text-muted uppercase">Priority (Showcase Order)</span>
+                              <span className="text-[10px] font-bold text-black uppercase">Priority (Showcase Order)</span>
                               <input
                                 type="number"
                                 value={editingItem.data.showcasePriority || 1}
@@ -7657,9 +7657,9 @@ function Admin() {
                                   type="checkbox"
                                   checked={!!editingItem.data.showInGallery}
                                   onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, showInGallery: e.target.checked, featured: e.target.checked } })}
-                                  className="rounded border-border bg-background focus:ring-teal-500 text-teal-500"
+                                  className="rounded border-border bg-background focus:ring-teal-500 text-black"
                                 />
-                                <span className="text-[10px] font-bold text-text-muted uppercase font-sans">Featured Flag (Show in Carousel)</span>
+                                <span className="text-[10px] font-bold text-black uppercase font-sans">Featured Flag (Show in Carousel)</span>
                               </label>
                             </div>
                           </div>
@@ -7667,7 +7667,7 @@ function Admin() {
 
                         {/* Group 3: Showcase Media & Attachments */}
                         <div className="p-4 rounded-xl border border-border/50 bg-secondary/10 space-y-4">
-                          <span className="text-[9px] font-extrabold text-teal-500/80 uppercase tracking-wider block">3. Media & Supporting Documents</span>
+                          <span className="text-[9px] font-extrabold text-black uppercase tracking-wider block">3. Media & Supporting Documents</span>
                           
                           <AssetUploadInput
                             label="Award Showcase Image"
@@ -7690,9 +7690,9 @@ function Admin() {
                     {/* Host Institution */}
                     {editingItem.data.type === "host" && (
                       <div className="space-y-4">
-                        <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Host Programme Engagement</span>
+                        <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Host Programme Engagement</span>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Program Title</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Program Title</span>
                           <input
                             type="text"
                             value={editingItem.data.title || ""}
@@ -7702,7 +7702,7 @@ function Admin() {
                         </label>
                         <div className="grid gap-3 sm:grid-cols-2">
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Sponsoring Institution</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Sponsoring Institution</span>
                             <input
                               type="text"
                               value={editingItem.data.organization || ""}
@@ -7711,7 +7711,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Duration (e.g. 5 Days, 1 Week)</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Duration (e.g. 5 Days, 1 Week)</span>
                             <input
                               type="text"
                               value={editingItem.data.duration || ""}
@@ -7720,7 +7720,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Venue / Place</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Venue / Place</span>
                             <input
                               type="text"
                               value={editingItem.data.place || ""}
@@ -7729,7 +7729,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Participants Count</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Participants Count</span>
                             <input
                               type="text"
                               value={editingItem.data.code || ""}
@@ -7738,7 +7738,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1 sm:col-span-2">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Dates / Period</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Dates / Period</span>
                             <input
                               type="text"
                               value={editingItem.data.date || ""}
@@ -7749,7 +7749,7 @@ function Admin() {
                           </label>
                         </div>
                         <div>
-                          <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Description / Topic Scope</span>
+                          <span className="text-[10px] font-bold text-black uppercase block mb-1">Description / Topic Scope</span>
                           <ResizingTextarea
                             value={editingItem.data.summary || ""}
                             onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, summary: val } })}
@@ -7775,9 +7775,9 @@ function Admin() {
                     {/* ITEC */}
                     {editingItem.data.type === "itec" && (
                       <div className="space-y-4">
-                        <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">ITEC Programme Record</span>
+                        <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">ITEC Programme Record</span>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">ITEC Program Title</span>
+                          <span className="text-[10px] font-bold text-black uppercase">ITEC Program Title</span>
                           <input
                             type="text"
                             value={editingItem.data.title || ""}
@@ -7787,7 +7787,7 @@ function Admin() {
                         </label>
                         <div className="grid gap-3 sm:grid-cols-2">
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Delegates Country</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Delegates Country</span>
                             <input
                               type="text"
                               value={editingItem.data.place || ""}
@@ -7796,7 +7796,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Duration</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Duration</span>
                             <input
                               type="text"
                               value={editingItem.data.duration || ""}
@@ -7805,7 +7805,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Participants Count</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Participants Count</span>
                             <input
                               type="text"
                               value={editingItem.data.code || ""}
@@ -7814,7 +7814,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Dates</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Dates</span>
                             <input
                               type="text"
                               value={editingItem.data.date || ""}
@@ -7825,7 +7825,7 @@ function Admin() {
                           </label>
                         </div>
                         <div>
-                          <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Program Description</span>
+                          <span className="text-[10px] font-bold text-black uppercase block mb-1">Program Description</span>
                           <ResizingTextarea
                             value={editingItem.data.summary || ""}
                             onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, summary: val } })}
@@ -7851,9 +7851,9 @@ function Admin() {
                     {/* ITP */}
                     {editingItem.data.type === "itp" && (
                       <div className="space-y-4">
-                        <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">ITP Programme Record</span>
+                        <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">ITP Programme Record</span>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Programme Title</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Programme Title</span>
                           <input
                             type="text"
                             value={editingItem.data.title || ""}
@@ -7863,7 +7863,7 @@ function Admin() {
                         </label>
                         <div className="grid gap-3 sm:grid-cols-2">
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Country / Venue</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Country / Venue</span>
                             <input
                               type="text"
                               value={editingItem.data.place || ""}
@@ -7872,7 +7872,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Duration</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Duration</span>
                             <input
                               type="text"
                               value={editingItem.data.duration || ""}
@@ -7881,7 +7881,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1 sm:col-span-2">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Dates</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Dates</span>
                             <input
                               type="text"
                               value={editingItem.data.date || ""}
@@ -7891,7 +7891,7 @@ function Admin() {
                           </label>
                         </div>
                         <div>
-                          <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Program Description</span>
+                          <span className="text-[10px] font-bold text-black uppercase block mb-1">Program Description</span>
                           <ResizingTextarea
                             value={editingItem.data.summary || ""}
                             onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, summary: val } })}
@@ -7918,12 +7918,12 @@ function Admin() {
                     
 {editingItem.data.type === "pdp" && (
   <div className="space-y-4">
-    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">
+    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">
       PDP as Resource Person
     </span>
 
     <label className="block space-y-1">
-      <span className="text-[10px] font-bold text-text-muted uppercase">
+      <span className="text-[10px] font-bold text-black uppercase">
         Programme Name
       </span>
       <input
@@ -7941,7 +7941,7 @@ function Admin() {
 
     <div className="grid gap-3 sm:grid-cols-2">
       <label className="block space-y-1">
-        <span className="text-[10px] font-bold text-text-muted uppercase">
+        <span className="text-[10px] font-bold text-black uppercase">
           Organizing Institution
         </span>
         <input
@@ -7957,7 +7957,7 @@ function Admin() {
         />
          </label>
       <label className="block space-y-1">
-        <span className="text-[10px] font-bold text-text-muted uppercase">
+        <span className="text-[10px] font-bold text-black uppercase">
           Code
         </span>
         <input
@@ -7975,7 +7975,7 @@ function Admin() {
       </label>
 
       <label className="block space-y-1">
-        <span className="text-[10px] font-bold text-text-muted uppercase">
+        <span className="text-[10px] font-bold text-black uppercase">
           Duration
         </span>
         <input
@@ -7992,7 +7992,7 @@ function Admin() {
       </label>
 
       <label className="block space-y-1">
-        <span className="text-[10px] font-bold text-text-muted uppercase">
+        <span className="text-[10px] font-bold text-black uppercase">
           Role
         </span>
         <input
@@ -8009,7 +8009,7 @@ function Admin() {
       </label>
 
       <label className="block space-y-1">
-        <span className="text-[10px] font-bold text-text-muted uppercase">
+        <span className="text-[10px] font-bold text-black uppercase">
           Mode (e.g. Online, Contact)
         </span>
         <input
@@ -8026,7 +8026,7 @@ function Admin() {
       </label>
 
       <label className="block space-y-1">
-        <span className="text-[10px] font-bold text-text-muted uppercase">
+        <span className="text-[10px] font-bold text-black uppercase">
           Date
         </span>
         <input
@@ -8061,12 +8061,12 @@ function Admin() {
                     
 {editingItem.data.type === "coord" && (
   <div className="space-y-4">
-    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">
+    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">
       PDP as Coordinator
     </span>
 
     <label className="block space-y-1">
-      <span className="text-[10px] font-bold text-text-muted uppercase">
+      <span className="text-[10px] font-bold text-black uppercase">
         Programme Name
       </span>
       <input
@@ -8084,7 +8084,7 @@ function Admin() {
 
     <div className="grid gap-3 sm:grid-cols-2">
       <label className="block space-y-1">
-        <span className="text-[10px] font-bold text-text-muted uppercase">
+        <span className="text-[10px] font-bold text-black uppercase">
           Organizing Institution
         </span>
         <input
@@ -8102,7 +8102,7 @@ function Admin() {
 
       {/* NEW: Code */}
       <label className="block space-y-1">
-        <span className="text-[10px] font-bold text-text-muted uppercase">
+        <span className="text-[10px] font-bold text-black uppercase">
           Code
         </span>
         <input
@@ -8120,7 +8120,7 @@ function Admin() {
       </label>
 
       <label className="block space-y-1">
-        <span className="text-[10px] font-bold text-text-muted uppercase">
+        <span className="text-[10px] font-bold text-black uppercase">
           Duration
         </span>
         <input
@@ -8137,7 +8137,7 @@ function Admin() {
       </label>
 
       <label className="block space-y-1">
-        <span className="text-[10px] font-bold text-text-muted uppercase">
+        <span className="text-[10px] font-bold text-black uppercase">
           Mode
         </span>
         <select
@@ -8157,7 +8157,7 @@ function Admin() {
       </label>
 
       <label className="block space-y-1">
-        <span className="text-[10px] font-bold text-text-muted uppercase">
+        <span className="text-[10px] font-bold text-black uppercase">
           Date
         </span>
         <input
@@ -8191,9 +8191,9 @@ function Admin() {
                     {/* PG Course */}
                     {editingItem.data.type === "pg" && (
                       <div className="space-y-4">
-                        <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">PG Course Record</span>
+                        <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">PG Course Record</span>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Subject Name</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Subject Name</span>
                           <input
                             type="text"
                             value={editingItem.data.title || ""}
@@ -8203,7 +8203,7 @@ function Admin() {
                         </label>
                         <div className="grid gap-3 sm:grid-cols-2">
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Subject Code</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Subject Code</span>
                             <input
                               type="text"
                               value={editingItem.data.code || ""}
@@ -8212,7 +8212,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Department / Programme</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Department / Programme</span>
                             <input
                               type="text"
                               value={editingItem.data.organization || ""}
@@ -8221,7 +8221,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Semester Term</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Semester Term</span>
                             <input
                               type="text"
                               value={editingItem.data.duration || ""}
@@ -8230,7 +8230,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Number of Students</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Number of Students</span>
                             <input
                               type="text"
                               value={editingItem.data.mode || ""}
@@ -8239,7 +8239,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1 sm:col-span-2">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Academic Year</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Academic Year</span>
                             <input
                               type="text"
                               value={editingItem.data.date || ""}
@@ -8261,9 +8261,9 @@ function Admin() {
                                       {/* Research Meeting */}
                       {editingItem.data.type === "dc" && (
                         <div className="space-y-4">
-                          <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Research Meeting</span>
+                          <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Research Meeting</span>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Scholar Name</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Scholar Name</span>
                             <input
                               type="text"
                               value={editingItem.data.title || ""}
@@ -8273,7 +8273,7 @@ function Admin() {
                           </label>
                           <div className="grid gap-3 sm:grid-cols-2">
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Affiliated University / Institution</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Affiliated University / Institution</span>
                             <input
                               type="text"
                               value={editingItem.data.organization || ""}
@@ -8282,7 +8282,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1 sm:col-span-2">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Date / Year</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Date / Year</span>
                             <input
                               type="text"
                               value={editingItem.data.date || ""}
@@ -8292,7 +8292,7 @@ function Admin() {
                           </label>
                         </div>
                         <div>
-                          <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Scholar Progress Summary</span>
+                          <span className="text-[10px] font-bold text-black uppercase block mb-1">Scholar Progress Summary</span>
                           <ResizingTextarea
                             value={editingItem.data.summary || ""}
                             onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, summary: val } })}
@@ -8311,9 +8311,9 @@ function Admin() {
                     {/* Talk */}
                     {editingItem.data.type === "talk" && (
                       <div className="space-y-4">
-                        <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Invited Talk Record</span>
+                        <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Invited Talk Record</span>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Title of the Talk</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Title of the Talk</span>
                           <input
                             type="text"
                             value={editingItem.data.title || ""}
@@ -8323,7 +8323,7 @@ function Admin() {
                         </label>
                         <div className="grid gap-3 sm:grid-cols-2">
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Speaker Name</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Speaker Name</span>
                             <input
                               type="text"
                               value={editingItem.data.recipient || ""}
@@ -8332,7 +8332,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Host Institution / Venue</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Host Institution / Venue</span>
                             <input
                               type="text"
                               value={editingItem.data.organization || ""}
@@ -8341,7 +8341,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Place / Location</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Place / Location</span>
                             <input
                               type="text"
                               value={editingItem.data.place || ""}
@@ -8350,7 +8350,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Date</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Date</span>
                             <input
                               type="text"
                               value={editingItem.data.date || ""}
@@ -8360,7 +8360,7 @@ function Admin() {
                           </label>
                         </div>
                         <div>
-                          <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Talk Abstract</span>
+                          <span className="text-[10px] font-bold text-black uppercase block mb-1">Talk Abstract</span>
                           <ResizingTextarea
                             value={editingItem.data.summary || ""}
                             onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, summary: val } })}
@@ -8386,9 +8386,9 @@ function Admin() {
                     {/* Workshop */}
                     {editingItem.data.type === "workshop" && (
                       <div className="space-y-4">
-                        <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Workshop / Seminar Record</span>
+                        <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Workshop / Seminar Record</span>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Workshop Title</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Workshop Title</span>
                           <input
                             type="text"
                             value={editingItem.data.title || ""}
@@ -8398,7 +8398,7 @@ function Admin() {
                         </label>
                         <div className="grid gap-3 sm:grid-cols-2">
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Host / Organizing Body</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Host / Organizing Body</span>
                             <input
                               type="text"
                               value={editingItem.data.organization || ""}
@@ -8407,7 +8407,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Duration</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Duration</span>
                             <input
                               type="text"
                               value={editingItem.data.duration || ""}
@@ -8416,7 +8416,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Participants Count</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Participants Count</span>
                             <input
                               type="text"
                               value={editingItem.data.code || ""}
@@ -8425,7 +8425,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Date</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Date</span>
                             <input
                               type="text"
                               value={editingItem.data.date || ""}
@@ -8435,7 +8435,7 @@ function Admin() {
                           </label>
                         </div>
                         <div>
-                          <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Abstract / Summary Scope</span>
+                          <span className="text-[10px] font-bold text-black uppercase block mb-1">Abstract / Summary Scope</span>
                           <ResizingTextarea
                             value={editingItem.data.summary || ""}
                             onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, summary: val } })}
@@ -8461,9 +8461,9 @@ function Admin() {
                     {/* BoS */}
                     {editingItem.data.type === "bos" && (
                       <div className="space-y-4">
-                        <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Board of Studies Membership</span>
+                        <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Board of Studies Membership</span>
                         <label className="block space-y-1">
-                          <span className="text-[10px] font-bold text-text-muted uppercase">Role & Academic Body Title</span>
+                          <span className="text-[10px] font-bold text-black uppercase">Role & Academic Body Title</span>
                           <input
                             type="text"
                             value={editingItem.data.title || ""}
@@ -8473,7 +8473,7 @@ function Admin() {
                         </label>
                         <div className="grid gap-3 sm:grid-cols-2">
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">University / Institution</span>
+                            <span className="text-[10px] font-bold text-black uppercase">University / Institution</span>
                             <input
                               type="text"
                               value={editingItem.data.organization || ""}
@@ -8482,7 +8482,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Department / Panel</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Department / Panel</span>
                             <input
                               type="text"
                               value={editingItem.data.subtitle || ""}
@@ -8491,7 +8491,7 @@ function Admin() {
                             />
                           </label>
                           <label className="block space-y-1 sm:col-span-2">
-                            <span className="text-[10px] font-bold text-text-muted uppercase">Date / Tenure Period</span>
+                            <span className="text-[10px] font-bold text-black uppercase">Date / Tenure Period</span>
                             <input
                               type="text"
                               value={editingItem.data.date || ""}
@@ -8501,7 +8501,7 @@ function Admin() {
                           </label>
                         </div>
                         <div>
-                          <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Details Summary</span>
+                          <span className="text-[10px] font-bold text-black uppercase block mb-1">Details Summary</span>
                           <ResizingTextarea
                             value={editingItem.data.summary || ""}
                             onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, summary: val } })}
@@ -8522,9 +8522,9 @@ function Admin() {
                 {/* 13. EDITOR: PHOTO GALLERY RECORDS */}
                 {editingItem.key === "gallery-records" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Photo Gallery Record</span>
+                    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Photo Gallery Record</span>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Gallery Item Title</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Gallery Item Title</span>
                       <input
                         type="text"
                         value={editingItem.data.title || ""}
@@ -8534,7 +8534,7 @@ function Admin() {
                     </label>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Gallery Section</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Gallery Section</span>
                         <select
                           value={editingItem.data.sectionId || "imported-gallery"}
                           onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, sectionId: e.target.value } })}
@@ -8546,7 +8546,7 @@ function Admin() {
                         </select>
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Event Date</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Event Date</span>
                         <input
                           type="text"
                           value={editingItem.data.date || ""}
@@ -8557,7 +8557,7 @@ function Admin() {
                       </label>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Detailed Description</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Detailed Description</span>
                       <ResizingTextarea
                         value={editingItem.data.description || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: val } })}
@@ -8569,9 +8569,9 @@ function Admin() {
                         type="checkbox"
                         checked={!!editingItem.data.featured}
                         onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, featured: e.target.checked } })}
-                        className="rounded border-border bg-background text-teal-500 focus:ring-teal-500"
+                        className="rounded border-border bg-background text-black focus:ring-teal-500"
                       />
-                      <span className="text-[10px] font-bold text-text-secondary uppercase">Featured on Homepage Grid</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Featured on Homepage Grid</span>
                     </label>
                     <AssetUploadInput
                       label="Cover Image (Thumbnail)"
@@ -8600,9 +8600,9 @@ function Admin() {
                 {/* 13B. EDITOR: PHOTO GALLERY SECTIONS */}
                 {editingItem.key === "gallery-sections" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Gallery Section Editor</span>
+                    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Gallery Section Editor</span>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Section Name</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Section Name</span>
                       <input
                         type="text"
                         value={editingItem.data.name || ""}
@@ -8611,7 +8611,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Display Order</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Display Order</span>
                       <input
                         type="number"
                         value={editingItem.data.displayOrder || 1}
@@ -8625,9 +8625,9 @@ function Admin() {
                 {/* EDITOR: PUBLICATIONS CAROUSEL GROUPS */}
                 {editingItem.key === "publication-carousel-groups" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Publications Carousel Group Editor</span>
+                    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Publications Carousel Group Editor</span>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Group Name</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Group Name</span>
                       <input
                         type="text"
                         value={editingItem.data.name || ""}
@@ -8637,7 +8637,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Description</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Description</span>
                       <ResizingTextarea
                         value={editingItem.data.description || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: val } })}
@@ -8647,7 +8647,7 @@ function Admin() {
                     </label>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Display Order</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Display Order</span>
                         <input
                           type="number"
                           value={editingItem.data.displayOrder || 1}
@@ -8656,7 +8656,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Visibility Status</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Visibility Status</span>
                         <select
                           value={editingItem.data.visible !== false ? "true" : "false"}
                           onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, visible: e.target.value === "true" } })}
@@ -8673,10 +8673,10 @@ function Admin() {
                 {/* EDITOR: PUBLICATIONS CAROUSEL ITEMS */}
                 {editingItem.key === "publication-carousel-items" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Publications Carousel Image Slide Editor</span>
+                    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Publications Carousel Image Slide Editor</span>
                     
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Target Group</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Target Group</span>
                       <select
                         value={editingItem.data.groupId || (carouselGroups[0]?.id || "")}
                         onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, groupId: e.target.value } })}
@@ -8691,7 +8691,7 @@ function Admin() {
                     </label>
 
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Slide Caption (Title)</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Slide Caption (Title)</span>
                       <input
                         type="text"
                         value={editingItem.data.caption || ""}
@@ -8702,7 +8702,7 @@ function Admin() {
                     </label>
 
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Slide Description (Subtitle)</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Slide Description (Subtitle)</span>
                       <ResizingTextarea
                         value={editingItem.data.description || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: val } })}
@@ -8713,7 +8713,7 @@ function Admin() {
 
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Image Alt Text (Accessibility description)</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Image Alt Text (Accessibility description)</span>
                         <input
                           type="text"
                           value={editingItem.data.altText || ""}
@@ -8723,7 +8723,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Display Order</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Display Order</span>
                         <input
                           type="number"
                           value={editingItem.data.displayOrder || 1}
@@ -8746,9 +8746,9 @@ function Admin() {
                 {/* EDITOR: TECHNICAL TRAINING EVENT SHOWCASE IMAGE */}
                 {(editingItem.key === "training-presentations" || editingItem.key === "training-participated" || editingItem.key.startsWith("training-img-") || editingItem.key === "research-carousel" || editingItem.key === "academic-carousel") && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Event Showcase Image</span>
+                    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Event Showcase Image</span>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Caption</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Caption</span>
                       <input
                         type="text"
                         value={editingItem.data.caption || ""}
@@ -8758,7 +8758,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Display Order</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Display Order</span>
                       <input
                         type="number"
                         value={editingItem.data.displayOrder || 1}
@@ -8779,9 +8779,9 @@ function Admin() {
                 {/* 14. EDITOR: HOME QUICK ACCESS CARDS */}
                 {editingItem.key === "home-quick-access" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Quick Access Navigation Card</span>
+                    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Quick Access Navigation Card</span>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Card Label</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Card Label</span>
                       <input
                         type="text"
                         value={editingItem.data.label || ""}
@@ -8790,7 +8790,7 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Destination Route Link</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Destination Route Link</span>
                       <input
                         type="text"
                         value={editingItem.data.to || ""}
@@ -8798,7 +8798,7 @@ function Admin() {
                     </label>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Lucide Icon Name</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Lucide Icon Name</span>
                         <input
                           type="text"
                           value={editingItem.data.icon || ""}
@@ -8808,7 +8808,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Theme Color</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Theme Color</span>
                         <select
                           value={editingItem.data.color || "teal"}
                           onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, color: e.target.value } })}
@@ -8825,7 +8825,7 @@ function Admin() {
                       </label>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Card Brief Description</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Card Brief Description</span>
                       <ResizingTextarea
                         value={editingItem.data.description || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: val } })}
@@ -8838,9 +8838,9 @@ function Admin() {
                 {/* 15. EDITOR: RESEARCH ACTIVITIES (FIELD DIARY) */}
                 {editingItem.key === "research-activities" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Field Activity / Timeline Record</span>
+                    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Field Activity / Timeline Record</span>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Activity Title</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Activity Title</span>
                       <input
                         type="text"
                         value={editingItem.data.title || ""}
@@ -8850,7 +8850,7 @@ function Admin() {
                     </label>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Location</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Location</span>
                         <input
                           type="text"
                           value={editingItem.data.location || ""}
@@ -8860,7 +8860,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Coordinates</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Coordinates</span>
                         <input
                           type="text"
                           value={editingItem.data.coordinates || ""}
@@ -8870,7 +8870,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Team Members</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Team Members</span>
                         <input
                           type="text"
                           value={editingItem.data.team || ""}
@@ -8879,7 +8879,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Equipment Used</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Equipment Used</span>
                         <input
                           type="text"
                           value={editingItem.data.equipmentTags || ""}
@@ -8888,7 +8888,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Activity Date</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Activity Date</span>
                         <input
                           type="text"
                           value={editingItem.data.date || ""}
@@ -8897,7 +8897,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Year</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Year</span>
                         <input
                           type="text"
                           value={editingItem.data.year || ""}
@@ -8907,7 +8907,7 @@ function Admin() {
                       </label>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Scope Description</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Scope Description</span>
                       <ResizingTextarea
                         value={editingItem.data.description || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: val } })}
@@ -8933,10 +8933,10 @@ function Admin() {
 
                 {editingItem.key === "collaborations-mous" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Institutional MoU / Agreement Record</span>
+                    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Institutional MoU / Agreement Record</span>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Institution Name</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Institution Name</span>
                         <input
                           type="text"
                           value={editingItem.data.title || editingItem.data.name || ""}
@@ -8945,7 +8945,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Signing Date</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Signing Date</span>
                         <input
                           type="text"
                           value={editingItem.data.date || ""}
@@ -8955,7 +8955,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1 col-span-2">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Research Focus</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Research Focus</span>
                         <input
                           type="text"
                           value={editingItem.data.researchFocus || ""}
@@ -8966,7 +8966,7 @@ function Admin() {
                       </label>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Agreement Description</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Agreement Description</span>
                       <ResizingTextarea
                         value={editingItem.data.description || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: val } })}
@@ -8974,7 +8974,7 @@ function Admin() {
                       />
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">MoU Details / Notes</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">MoU Details / Notes</span>
                       <ResizingTextarea
                         value={editingItem.data.notes || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, notes: val } })}
@@ -8986,7 +8986,7 @@ function Admin() {
                         type="checkbox"
                         checked={!!editingItem.data.featured}
                         onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, featured: e.target.checked } })}
-                        className="rounded text-teal-500 focus:ring-teal-500"
+                        className="rounded text-black focus:ring-teal-500"
                       />
                       <span>Featured MoU</span>
                     </label>
@@ -9009,10 +9009,10 @@ function Admin() {
 
                 {editingItem.key === "collaborations-activities" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Consultancy / Validation Log Record</span>
+                    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Consultancy / Validation Log Record</span>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Contracting Institution</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Contracting Institution</span>
                         <input
                           type="text"
                           value={editingItem.data.title || editingItem.data.name || editingItem.data.institution || ""}
@@ -9021,7 +9021,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Date Reference</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Date Reference</span>
                         <input
                           type="text"
                           value={editingItem.data.date || ""}
@@ -9031,7 +9031,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1 col-span-2">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Experts & Participants</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Experts & Participants</span>
                         <input
                           type="text"
                           value={editingItem.data.participants || ""}
@@ -9040,7 +9040,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1 col-span-2">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Equipment / Facilities Used</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Equipment / Facilities Used</span>
                         <input
                           type="text"
                           value={editingItem.data.equipment || ""}
@@ -9051,7 +9051,7 @@ function Admin() {
                       </label>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Consultancy Purpose</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Consultancy Purpose</span>
                       <ResizingTextarea
                         value={editingItem.data.purpose || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, purpose: val } })}
@@ -9059,7 +9059,7 @@ function Admin() {
                       />
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Description</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Description</span>
                       <ResizingTextarea
                         value={editingItem.data.description || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: val } })}
@@ -9071,7 +9071,7 @@ function Admin() {
                         type="checkbox"
                         checked={!!editingItem.data.featured}
                         onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, featured: e.target.checked } })}
-                        className="rounded text-teal-500 focus:ring-teal-500"
+                        className="rounded text-black focus:ring-teal-500"
                       />
                       <span>Featured Activity</span>
                     </label>
@@ -9094,10 +9094,10 @@ function Admin() {
 
                 {editingItem.key === "collaborations-institutions" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Partner Institution Record</span>
+                    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Partner Institution Record</span>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Institution Name</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Institution Name</span>
                         <input
                           type="text"
                           value={editingItem.data.name || editingItem.data.title || ""}
@@ -9106,7 +9106,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Location</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Location</span>
                         <input
                           type="text"
                           value={editingItem.data.location || ""}
@@ -9116,7 +9116,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1 col-span-2">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Collaboration Area</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Collaboration Area</span>
                         <input
                           type="text"
                           value={editingItem.data.collaborationArea || ""}
@@ -9126,7 +9126,7 @@ function Admin() {
                       </label>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Description / Notes</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Description / Notes</span>
                       <ResizingTextarea
                         value={editingItem.data.description || editingItem.data.notes || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: val, notes: val } })}
@@ -9138,7 +9138,7 @@ function Admin() {
                         type="checkbox"
                         checked={!!editingItem.data.featured}
                         onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, featured: e.target.checked } })}
-                        className="rounded text-teal-500 focus:ring-teal-500"
+                        className="rounded text-black focus:ring-teal-500"
                       />
                       <span>Featured Institution</span>
                     </label>
@@ -9161,9 +9161,9 @@ function Admin() {
 
                 {editingItem.key === "research-discussions" && (
                   <div className="space-y-4 font-sans text-xs">
-                    <span className="text-[10px] font-bold text-teal-500 uppercase tracking-widest block font-mono">Technical Discussion Record</span>
+                    <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Technical Discussion Record</span>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-text-muted uppercase">Discussion Title</span>
+                      <span className="text-[10px] font-bold text-black uppercase">Discussion Title</span>
                       <input
                         type="text"
                         value={editingItem.data.title || editingItem.data.name || ""}
@@ -9173,7 +9173,7 @@ function Admin() {
                     </label>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Date Reference</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Date Reference</span>
                         <input
                           type="text"
                           value={editingItem.data.date || ""}
@@ -9183,7 +9183,7 @@ function Admin() {
                         />
                       </label>
                       <label className="block space-y-1">
-                        <span className="text-[10px] font-bold text-text-muted uppercase">Participants / Cohorts</span>
+                        <span className="text-[10px] font-bold text-black uppercase">Participants / Cohorts</span>
                         <input
                           type="text"
                           value={editingItem.data.participants || ""}
@@ -9193,7 +9193,7 @@ function Admin() {
                       </label>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-text-muted uppercase block mb-1">Session Summary</span>
+                      <span className="text-[10px] font-bold text-black uppercase block mb-1">Session Summary</span>
                       <ResizingTextarea
                         value={editingItem.data.summary || editingItem.data.description || ""}
                         onChange={(val) => setEditingItem({ ...editingItem, data: { ...editingItem.data, summary: val, description: val } })}
@@ -9213,7 +9213,7 @@ function Admin() {
               </div>
 
               {/* Modal Action buttons */}
-              <div className="flex items-center justify-end gap-2 border-t border-border bg-secondary/40 px-5 py-3 text-2xs font-bold uppercase tracking-widest shrink-0">
+              <div className="flex items-center justify-end gap-2 border-t border-border bg-secondary/40 px-5 py-3 text-black font-bold uppercase tracking-widest shrink-0">
                 <button
                   onClick={() => setEditingItem(null)}
                   className="px-4 py-2.5 rounded-lg border border-border hover:bg-secondary transition select-none cursor-pointer"
@@ -9386,10 +9386,10 @@ function Admin() {
                 return (
                   <div className="mt-4 space-y-4 text-xs">
                     <p className="leading-relaxed">
-                      You are about to delete the facility <span className="font-bold text-teal-500">"{deletingFacility.name || deletingFacility.title}"</span>.
+                      You are about to delete the facility <span className="font-bold text-black">"{deletingFacility.name || deletingFacility.title}"</span>.
                     </p>
                     {affectedCount > 0 && (
-                      <div className="p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-destructive">
+                      <div className="p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-black">
                         <span className="font-bold">Warning:</span> This facility contains <span className="font-extrabold">{affectedCount} equipment items</span>. Please choose what to do with them to prevent accidental orphaning:
                       </div>
                     )}
@@ -9397,14 +9397,14 @@ function Admin() {
                     {affectedCount > 0 && (
                       <div className="space-y-3 pt-2">
                         <div className="space-y-1">
-                          <label className="block text-[10px] font-bold text-text-muted uppercase">
+                          <label className="block text-[10px] font-bold text-black uppercase">
                             Option 1: Move equipment to another facility
                           </label>
                           <div className="flex gap-2">
                             <select
                               value={targetMoveCategory}
                               onChange={(e) => setTargetMoveCategory(e.target.value)}
-                              className="flex-1 rounded-lg border border-border bg-background px-3 py-1.5 text-2xs outline-none focus:border-teal-500"
+                              className="flex-1 rounded-lg border border-border bg-background px-3 py-1.5 text-black outline-none focus:border-teal-500"
                             >
                               <option value="">-- Select Destination Facility --</option>
                               {facilities
@@ -9444,7 +9444,7 @@ function Admin() {
                         </div>
 
                         <div className="border-t border-border/20 pt-3 flex flex-col gap-2">
-                          <span className="text-[10px] font-bold text-text-muted uppercase block">
+                          <span className="text-[10px] font-bold text-black uppercase block">
                             Option 2: Delete facility only (mark items uncategorized)
                           </span>
                           <button
@@ -9502,7 +9502,7 @@ function Admin() {
                             setDeletingFacility(null);
                             setTargetMoveCategory("");
                           }}
-                          className="px-4 py-2 rounded-lg border border-border hover:bg-secondary text-text-secondary hover:text-foreground font-bold uppercase tracking-wider text-4xs"
+                          className="px-4 py-2 rounded-lg border border-border hover:bg-secondary text-black hover:text-foreground font-bold uppercase tracking-wider text-4xs"
                         >
                           Cancel / Keep Facility
                         </button>
@@ -9535,10 +9535,10 @@ function Admin() {
                 return (
                   <div className="mt-4 space-y-4 text-xs">
                     <p className="leading-relaxed">
-                      You are about to delete the section <span className="font-bold text-teal-500">"{deletingSection.name}"</span>.
+                      You are about to delete the section <span className="font-bold text-black">"{deletingSection.name}"</span>.
                     </p>
                     {affectedCount > 0 && (
-                      <div className="p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-destructive">
+                      <div className="p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-black">
                         <span className="font-bold">Warning:</span> This section contains <span className="font-extrabold">{affectedCount} image records</span>. Please select an action to prevent accidental orphaning:
                       </div>
                     )}
@@ -9547,14 +9547,14 @@ function Admin() {
                       <div className="space-y-4 pt-2">
                         {/* Option 1: Move to another section */}
                         <div className="space-y-1">
-                          <label className="block text-[10px] font-bold text-text-muted uppercase">
+                          <label className="block text-[10px] font-bold text-black uppercase">
                             Option 1: Move images to another section
                           </label>
                           <div className="flex gap-2">
                             <select
                               value={targetMoveCategory}
                               onChange={(e) => setTargetMoveCategory(e.target.value)}
-                              className="flex-1 rounded-lg border border-border bg-background px-3 py-1.5 text-2xs outline-none focus:border-teal-500"
+                              className="flex-1 rounded-lg border border-border bg-background px-3 py-1.5 text-black outline-none focus:border-teal-500"
                             >
                               <option value="">-- Select Destination Section --</option>
                               {gallerySections
@@ -9594,7 +9594,7 @@ function Admin() {
                         {/* Option 2: Move to Imported Gallery */}
                         {deletingSection.id !== "imported-gallery" && gallerySections.some(s => s.id === "imported-gallery") && (
                           <div className="border-t border-border/20 pt-3 flex flex-col gap-2">
-                            <span className="text-[10px] font-bold text-text-muted uppercase block">
+                            <span className="text-[10px] font-bold text-black uppercase block">
                               Option 2: Move images to Imported Gallery
                             </span>
                             <button
@@ -9622,7 +9622,7 @@ function Admin() {
 
                         {/* Option 3: Delete images also */}
                         <div className="border-t border-border/20 pt-3 flex flex-col gap-2">
-                          <span className="text-[10px] font-bold text-text-muted uppercase block">
+                          <span className="text-[10px] font-bold text-black uppercase block">
                             Option 3: Delete all images in this section too
                           </span>
                           <button
@@ -9675,7 +9675,7 @@ function Admin() {
                             setDeletingSection(null);
                             setTargetMoveCategory("");
                           }}
-                          className="px-4 py-2 rounded-lg border border-border hover:bg-secondary text-text-secondary hover:text-foreground font-bold uppercase tracking-wider text-4xs"
+                          className="px-4 py-2 rounded-lg border border-border hover:bg-secondary text-black hover:text-foreground font-bold uppercase tracking-wider text-4xs"
                         >
                           Cancel / Keep Section
                         </button>
@@ -9693,7 +9693,7 @@ function Admin() {
           <div className="space-y-6">
             <div>
               <h1 className="text-xl font-black tracking-tight text-foreground uppercase">User Management</h1>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-black mt-1">
                 Authorize, invite, and manage CMS access permissions for laboratory personnel.
               </p>
             </div>
@@ -9701,7 +9701,7 @@ function Admin() {
             {/* Add User Form Card */}
             <div className="p-5 rounded-xl border border-border bg-card space-y-4">
               <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2 flex items-center gap-2">
-                <PlusCircle className="h-4.5 w-4.5 text-teal-500" /> Add Approved User / Invite Personnel
+                <PlusCircle className="h-4.5 w-4.5 text-black" /> Add Approved User / Invite Personnel
               </h3>
               
               <form onSubmit={async (e) => {
@@ -9751,7 +9751,7 @@ function Admin() {
                 }
               }} className="grid gap-4 sm:grid-cols-4 items-end text-xs">
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Full Name</label>
+                  <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Full Name</label>
                   <input
                     type="text"
                     value={userNameInput}
@@ -9763,7 +9763,7 @@ function Admin() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Email Address</label>
+                  <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Email Address</label>
                   <input
                     type="email"
                     value={userEmailInput}
@@ -9775,7 +9775,7 @@ function Admin() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Role</label>
+                  <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Role</label>
                   <select
                     value={userRoleInput}
                     onChange={(e: any) => setUserRoleInput(e.target.value)}
@@ -9789,7 +9789,7 @@ function Admin() {
 
                 <div className="flex gap-3">
                   <div className="space-y-1 flex-1">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Status</label>
+                    <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Status</label>
                     <select
                       value={userStatusInput}
                       onChange={(e: any) => setUserStatusInput(e.target.value)}
@@ -9817,7 +9817,7 @@ function Admin() {
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-xs font-sans">
                   <thead>
-                    <tr className="border-b border-border/60 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <tr className="border-b border-border/60 text-[10px] font-bold text-black uppercase tracking-wider">
                       <th className="py-3 px-4">Name</th>
                       <th className="py-3 px-4">Email</th>
                       <th className="py-3 px-4">Role</th>
@@ -9830,22 +9830,22 @@ function Admin() {
                     {userList.map((user) => (
                       <tr key={user.id} className="hover:bg-secondary/10 transition">
                         <td className="py-3.5 px-4 font-bold text-foreground">{user.full_name}</td>
-                        <td className="py-3.5 px-4 text-slate-400">{user.email}</td>
+                        <td className="py-3.5 px-4 text-black">{user.email}</td>
                         <td className="py-3.5 px-4">
                           <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wide ${
-                            user.role === 'super_admin' ? 'bg-purple-500/10 text-purple-400' : user.role === 'editor' ? 'bg-blue-500/10 text-blue-400' : 'bg-slate-500/10 text-slate-400'
+                            user.role === 'super_admin' ? 'bg-purple-500/10 text-black' : user.role === 'editor' ? 'bg-blue-500/10 text-black' : 'bg-slate-500/10 text-black'
                           }`}>
                             {user.role === 'super_admin' ? 'Admin' : user.role}
                           </span>
                         </td>
                         <td className="py-3.5 px-4">
                           <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wide ${
-                            user.status === 'active' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-red-500/10 text-red-400'
+                            user.status === 'active' ? 'bg-emerald-500/10 text-black' : 'bg-red-500/10 text-black'
                           }`}>
                             {user.status}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-slate-400 font-mono text-[10px]">{new Date(user.created_at).toLocaleDateString()}</td>
+                        <td className="py-3.5 px-4 text-black font-mono text-[10px]">{new Date(user.created_at).toLocaleDateString()}</td>
                         <td className="py-3.5 px-4 text-right flex items-center justify-end gap-2">
                           <button
                             onClick={() => {
@@ -9857,7 +9857,7 @@ function Admin() {
                               setUserStatusInput(user.status);
                               setIsUserModalOpen(true);
                             }}
-                            className="p-1 rounded border border-border bg-slate-900 text-slate-400 hover:text-white transition"
+                            className="p-1 rounded border border-border bg-slate-900 text-black hover:text-white transition"
                             title="Edit User"
                           >
                             <Pencil className="h-3.5 w-3.5" />
@@ -9897,7 +9897,7 @@ function Admin() {
                               }
                             }}
                             className={`p-1 rounded border border-border bg-slate-900 transition ${
-                              user.status === 'active' ? 'text-amber-500 hover:text-amber-400' : 'text-emerald-500 hover:text-emerald-400'
+                              user.status === 'active' ? 'text-black hover:text-black' : 'text-black hover:text-black'
                             }`}
                             title={user.status === 'active' ? "Disable User" : "Enable User"}
                           >
@@ -9933,7 +9933,7 @@ function Admin() {
                                 toast.error(err.message || "Failed to delete user.");
                               }
                             }}
-                            className="p-1 rounded border border-border bg-slate-900 text-red-500 hover:text-red-400 transition"
+                            className="p-1 rounded border border-border bg-slate-900 text-black hover:text-black transition"
                             title="Delete User"
                           >
                             <Trash className="h-3.5 w-3.5" />
@@ -9954,7 +9954,7 @@ function Admin() {
             <div className="max-w-md w-full bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4 text-xs">
               <div className="flex justify-between items-center pb-2 border-b border-slate-800/40">
                 <h3 className="font-extrabold text-xs uppercase tracking-wider text-white">Edit User Access</h3>
-                <button onClick={() => { setIsUserModalOpen(false); setEditingUserItem(null); }} className="text-slate-400 hover:text-white">
+                <button onClick={() => { setIsUserModalOpen(false); setEditingUserItem(null); }} className="text-black hover:text-white">
                   <X className="h-4.5 w-4.5" />
                 </button>
               </div>
@@ -10010,7 +10010,7 @@ function Admin() {
                 }
               }} className="space-y-4">
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Full Name</label>
+                  <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Full Name</label>
                   <input
                     type="text"
                     value={userNameInput}
@@ -10021,18 +10021,18 @@ function Admin() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Email Address (Read-Only)</label>
+                  <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Email Address (Read-Only)</label>
                   <input
                     type="text"
                     value={userEmailInput}
                     disabled
-                    className="w-full rounded-lg border border-border bg-slate-900/50 text-slate-500 px-3 py-2 text-xs outline-none cursor-not-allowed font-semibold"
+                    className="w-full rounded-lg border border-border bg-slate-900/50 text-black px-3 py-2 text-xs outline-none cursor-not-allowed font-semibold"
                   />
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Role</label>
+                    <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Role</label>
                     <select
                       value={userRoleInput}
                       onChange={(e: any) => setUserRoleInput(e.target.value)}
@@ -10045,7 +10045,7 @@ function Admin() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Status</label>
+                    <label className="text-[10px] font-bold text-black uppercase tracking-wider block">Status</label>
                     <select
                       value={userStatusInput}
                       onChange={(e: any) => setUserStatusInput(e.target.value)}
@@ -10074,7 +10074,7 @@ function Admin() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Administrative Audit Logs</h1>
-                <p className="text-xs text-text-secondary mt-1">
+                <p className="text-xs text-black mt-1">
                   Track developer access, logins, logouts, credential adjustments, and dataset edits.
                 </p>
               </div>
@@ -10099,7 +10099,7 @@ function Admin() {
                     toast.error(err.message || "Failed to purge logs.");
                   }
                 }}
-                className="px-3.5 py-1.75 rounded-lg border border-border hover:bg-secondary text-text-secondary hover:text-foreground font-bold uppercase tracking-wider text-4xs transition shrink-0"
+                className="px-3.5 py-1.75 rounded-lg border border-border hover:bg-secondary text-black hover:text-foreground font-bold uppercase tracking-wider text-4xs transition shrink-0"
               >
                 Purge &gt;12 Month Logs
               </button>
@@ -10109,7 +10109,7 @@ function Admin() {
             <div className="p-5 rounded-xl border border-border bg-card space-y-4">
               <div className="flex flex-col sm:flex-row gap-3 items-center">
                 <div className="relative flex-1 w-full text-xs">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 h-4 w-4" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-black h-4 w-4" />
                   <input
                     type="text"
                     value={searchLogQuery}
@@ -10132,7 +10132,7 @@ function Admin() {
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-xs font-sans">
                   <thead>
-                    <tr className="border-b border-border/60 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <tr className="border-b border-border/60 text-[10px] font-bold text-black uppercase tracking-wider">
                       <th className="py-3 px-4">Timestamp</th>
                       <th className="py-3 px-4">Operator Email</th>
                       <th className="py-3 px-4">Action</th>
@@ -10154,16 +10154,16 @@ function Admin() {
                       })
                       .map((log) => (
                         <tr key={log.id} className="hover:bg-secondary/10 transition">
-                          <td className="py-3 px-4 text-slate-400 text-[10px] whitespace-nowrap">{new Date(log.created_at).toLocaleString()}</td>
+                          <td className="py-3 px-4 text-black text-[10px] whitespace-nowrap">{new Date(log.created_at).toLocaleString()}</td>
                           <td className="py-3 px-4 font-bold text-foreground whitespace-nowrap">{log.user_email}</td>
                           <td className="py-3 px-4">
-                            <span className="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wide bg-teal-500/10 text-teal-400 border border-teal-500/20">
+                            <span className="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wide bg-teal-500/10 text-black border border-teal-500/20">
                               {log.action}
                             </span>
                           </td>
-                          <td className="py-3 px-4 text-slate-400 whitespace-nowrap">{log.entity_type || "N/A"}</td>
-                          <td className="py-3 px-4 text-slate-400">{log.entity_id || "N/A"}</td>
-                          <td className="py-3 px-4 text-slate-300 normal-case font-sans text-xs min-w-50">{log.details || "N/A"}</td>
+                          <td className="py-3 px-4 text-black whitespace-nowrap">{log.entity_type || "N/A"}</td>
+                          <td className="py-3 px-4 text-black">{log.entity_id || "N/A"}</td>
+                          <td className="py-3 px-4 text-black normal-case font-sans text-xs min-w-50">{log.details || "N/A"}</td>
                         </tr>
                       ))}
                   </tbody>
