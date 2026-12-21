@@ -523,11 +523,15 @@ function GalleryPage() {
         const swamiImages: string[] = [];
         const swamiCaptions: string[] = [];
         swamiItems.forEach((item: any) => {
-          const imgs = Array.isArray(item.images) && item.images.length > 0
-            ? item.images
-            : item.image
-            ? [item.image]
-            : [];
+          const imgs: string[] = [];
+          if (item.thumbnail) imgs.push(item.thumbnail);
+          if (Array.isArray(item.images)) {
+            item.images.forEach((img: string) => {
+              if (img && !imgs.includes(img)) imgs.push(img);
+            });
+          } else if (item.image && !imgs.includes(item.image)) {
+            imgs.push(item.image);
+          }
           const cap = cleanCaptionOrText(item.title || item.caption || "", "Dr. M.S. Swaminathan", item.sectionId);
           imgs.forEach((img: string) => {
             swamiImages.push(img);
