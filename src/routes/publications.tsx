@@ -455,7 +455,7 @@ function PublicationsPage() {
       />
 
       {/* Main Content Area with Publications Hub Sidebar */}
-      <div className="mx-auto max-w-7xl px-6 mt-10 flex flex-col lg:flex-row gap-8 items-start">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 mt-10 flex flex-col lg:flex-row gap-8 items-start">
         {/* Left Sidebar: Publications Hub */}
         <aside className="w-full lg:w-72 shrink-0 lg:sticky lg:top-24 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 shadow-sm space-y-5">
           <div className="flex items-center gap-2.5 border-b border-zinc-200 dark:border-zinc-800 pb-3.5">
@@ -534,7 +534,7 @@ function PublicationsPage() {
         </aside>
 
         {/* Right Main Content */}
-        <div className="flex-1 min-w-0 space-y-10">
+        <div className="w-full flex-1 min-w-0 space-y-10">
           {/* Featured Publication Carousels: Left Dual-Carousel (National) + Right Stacked (International & Participated) */}
           {carouselData.length > 0 && (() => {
             const nationalGroup =
