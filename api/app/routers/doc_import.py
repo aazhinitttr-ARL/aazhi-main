@@ -7,7 +7,7 @@ from typing import Any, Dict, List
 import requests
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 
-from app.dependencies import require_admin
+from app.dependencies import get_current_user
 from app.models import User
 
 router = APIRouter(prefix="/import", tags=["document-import"])
@@ -193,7 +193,7 @@ def _parse_rule_based(text: str) -> Dict[str, List[Dict[str, Any]]]:
 @router.post("/parse-document")
 async def parse_document(
     file: UploadFile = File(...),
-    _admin: User = Depends(require_admin),
+    _user: User = Depends(get_current_user),
 ):
     content = await file.read()
     if not content:
