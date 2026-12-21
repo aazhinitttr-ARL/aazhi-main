@@ -518,7 +518,7 @@ function GalleryPage() {
         );
         const swamiItems = GALLERY_RECORDS.filter((item: any) =>
           swamiSectionIds.has(item.sectionId) ||
-          /swaminathan|viswanathan/i.test(`${item.title || ""} ${item.description || ""} ${item.caption || ""}`)
+          /swaminathan|viswanathan/i.test(JSON.stringify(item))
         );
         const swamiImages: string[] = [];
         const swamiCaptions: string[] = [];
@@ -1034,7 +1034,7 @@ const sectionRecs = filteredRecords
     >
       <div className="border-b border-border/25 pb-2 flex items-center justify-between">
         <h2 className="text-xl font-bold tracking-tight text-foreground font-sans">
-          {sec.name.replace(/\bmou\s+(?:with\s+)?(?=.*(?:viswanathan|swaminathan))/i, "")}
+          {sec.name.replace(/\bmou\s+with\s+/i, "").replace(/\bmou\b\s*/i, "")}
         </h2>
 
         <span
