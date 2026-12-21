@@ -934,6 +934,8 @@ function Admin() {
   const researchCarouselSorted = [...researchCarousel].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
   const academicCarousel = useDatasetRecords("academic-carousel", DATA_SEEDS["academic-carousel"]);
   const academicCarouselSorted = [...academicCarousel].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
+  const galleryFeaturedCarousel = useDatasetRecords("gallery-featured-carousel", []) as any[];
+  const galleryFeaturedCarouselSorted = [...galleryFeaturedCarousel].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
 
   // Local config state for awards carousels
   const [carouselConfig, setCarouselConfigState] = useState(getCarouselConfig());
@@ -3463,6 +3465,95 @@ function Admin() {
                 >
                   <Plus className="h-3.5 w-3.5" /> Add Gallery Photo
                 </button>
+              </div>
+
+              <div className="rounded-xl border border-border bg-secondary/10 p-4 mb-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                  <div>
+                    <h4 className="text-sm font-bold text-primary">Featured Top Carousel (M.S. Swaminathan)</h4>
+                    <p className="text-4xs text-text-muted mt-0.5">Images shown in the main big carousel at the top of the Gallery page. If empty, default M.S. Swaminathan gallery photos are used.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setEditingItem({ key: "gallery-featured-carousel", isNew: true, data: { image: "", caption: "", displayOrder: galleryFeaturedCarouselSorted.length + 1 } })}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500 text-teal-950 hover:bg-teal-600 text-4xs font-bold uppercase tracking-wider font-sans cursor-pointer shrink-0 self-start sm:self-auto"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Add Image
+                  </button>
+                </div>
+                {galleryFeaturedCarouselSorted.length === 0 ? (
+                  <p className="text-4xs text-text-muted italic py-2">No custom featured carousel images yet. Click &apos;Add Image&apos; to add or override.</p>
+                ) : (
+                  <div className="overflow-x-auto rounded-lg border border-border bg-background">
+                    <table className="w-full text-xs text-left">
+                      <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                        <tr>
+                          <th className="px-4 py-2 w-16">Preview</th>
+                          <th className="px-4 py-2">Caption</th>
+                          <th className="px-4 py-2 text-center w-28">Reorder</th>
+                          <th className="px-4 py-2 w-20 text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        {galleryFeaturedCarouselSorted.map((item, idx) => (
+                          <tr key={item.id} className="hover:bg-secondary/10">
+                            <td className="px-4 py-2">
+                              <img src={resolveAssetUrl(item.image)} className="h-9 w-16 rounded object-cover border" alt={item.caption || ""} />
+                            </td>
+                            <td className="px-4 py-3 font-semibold leading-snug">
+                              {item.caption || <span className="text-text-muted/65 italic">No caption</span>}
+                            </td>
+                            <td className="px-4 py-3 text-center">
+                              <OrderControls
+                                index={idx}
+                                total={galleryFeaturedCarouselSorted.length}
+                                onMoveUp={() => {
+                                  if (idx > 0) {
+                                    const list = [...galleryFeaturedCarouselSorted];
+                                    const t = list[idx]; list[idx] = list[idx - 1]; list[idx - 1] = t;
+                                    saveDatasetRecords("gallery-featured-carousel", list.map((x, i) => ({ ...x, displayOrder: i + 1 })));
+                                    toast.success("Order updated.");
+                                  }
+                                }}
+                                onMoveDown={() => {
+                                  if (idx < galleryFeaturedCarouselSorted.length - 1) {
+                                    const list = [...galleryFeaturedCarouselSorted];
+                                    const t = list[idx]; list[idx] = list[idx + 1]; list[idx + 1] = t;
+                                    saveDatasetRecords("gallery-featured-carousel", list.map((x, i) => ({ ...x, displayOrder: i + 1 })));
+                                    toast.success("Order updated.");
+                                  }
+                                }}
+                              />
+                            </td>
+                            <td className="px-4 py-3 text-right">
+                              <div className="flex gap-1.5 justify-end">
+                                <button
+                                  type="button"
+                                  onClick={() => setEditingItem({ key: "gallery-featured-carousel", isNew: false, data: item })}
+                                  className="p-1 rounded text-teal-500 hover:bg-teal-500/10 cursor-pointer"
+                                >
+                                  <Pencil className="h-4 w-4" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (confirm("Remove this carousel image?")) {
+                                      saveDatasetRecords("gallery-featured-carousel", galleryFeaturedCarousel.filter((x) => x.id !== item.id));
+                                      toast.success("Image removed.");
+                                    }
+                                  }}
+                                  className="p-1 rounded text-text-muted hover:text-destructive cursor-pointer"
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </div>
 
               <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">

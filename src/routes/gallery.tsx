@@ -381,6 +381,7 @@ function GalleryPage() {
 
   // Shadow GALLERY_RECORDS reactively
   const GALLERY_RECORDS = useDatasetRecords("gallery-records", STATIC_GALLERY_RECORDS) as GalleryRecord[];
+  const featuredCarousel = useDatasetRecords("gallery-featured-carousel", []) as any[];
   
   // Shadow dynamic gallery sections
   const sections = useDatasetRecords("gallery-sections", DATA_SEEDS["gallery-sections"]);
@@ -511,6 +512,22 @@ function GalleryPage() {
 
       {/* Featured M.S. Swaminathan Carousel (Research-page banner format) */}
       {(() => {
+        if (featuredCarousel && featuredCarousel.length > 0) {
+          const customImgs = featuredCarousel.map((c: any) => c.image).filter(Boolean);
+          const customCaps = featuredCarousel.map((c: any) => c.caption || "");
+          if (customImgs.length > 0) {
+            return (
+              <section className="mx-auto max-w-5xl px-6 mt-10 mb-6">
+                <CardImageCarousel
+                  images={customImgs}
+                  captions={customCaps}
+                  title="Dr. M.S. Swaminathan Research Center"
+                  activeColorClass="bg-cyan-500"
+                />
+              </section>
+            );
+          }
+        }
         const swamiSectionIds = new Set(
           (sections || [])
             .filter((s: any) => /swaminathan|viswanathan/i.test(s.name || ""))
