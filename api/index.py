@@ -17,7 +17,7 @@ from app.config import get_settings
 from app.database import engine, Base, SessionLocal
 from app.dependencies import hash_password
 from app.models import User
-from app.routers import auth, users, records, datasets, assets, settings, audit_logs
+from app.routers import auth, users, records, datasets, assets, settings, audit_logs, doc_import
 
 
 def seed_admin():
@@ -67,6 +67,7 @@ app.include_router(datasets.router)
 app.include_router(assets.router)
 app.include_router(settings.router)
 app.include_router(audit_logs.router)
+app.include_router(doc_import.router)
 
 
 @app.get("/")
