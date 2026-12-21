@@ -186,9 +186,10 @@ function MainNav() {
             <Link
               to={item.to}
               activeOptions={{ exact: item.to === "/" }}
-              className={`${NAV_LINK_CLASS} inline-flex items-center gap-1`}
+              className="whitespace-nowrap rounded-lg px-2 py-1.5 text-[10.5px] font-semibold uppercase tracking-wide text-foreground/80 hover:bg-secondary hover:text-foreground transition-colors inline-flex items-center gap-0.5"
               activeProps={{
-                className: `${NAV_LINK_ACTIVE_CLASS} inline-flex items-center gap-1`,
+                className:
+                  "whitespace-nowrap rounded-lg px-2 py-1.5 text-[10.5px] font-bold uppercase tracking-wide bg-sky-500/10 text-sky-700 dark:text-sky-300 inline-flex items-center gap-0.5",
               }}
             >
               {item.label}
