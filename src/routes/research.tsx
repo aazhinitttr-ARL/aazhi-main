@@ -907,13 +907,13 @@ function ResearchPage() {
 
       return matchesSearch && matchesAgency && matchesStatus;
     }).sort((a: any, b: any) => {
-      const getLatestYear = (item: any) => {
+      const getStartYear = (item: any) => {
         const raw = String(item.duration || item.period || item.date || item.year || "");
         const years = raw.match(/\b(?:19|20)\d{2}\b/g);
-        if (years && years.length > 0) return Math.max(...years.map(Number));
+        if (years && years.length > 0) return Number(years[0]);
         return parseDateSafe(raw);
       };
-      return getLatestYear(b) - getLatestYear(a);
+      return getStartYear(b) - getStartYear(a);
     });
   }, [PROJECTS_DATABASE, projectSearch, projectAgency, projectStatus]);
 
