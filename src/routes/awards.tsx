@@ -248,28 +248,28 @@ function AwardColumn({
 
       {/* Table */}
       <div className="overflow-x-auto rounded-lg border border-border bg-card">
-        <table className="w-full text-left text-xs border-collapse">
+        <table className="w-full text-left text-[11px] sm:text-xs border-collapse">
           <thead>
-            <tr className="bg-black text-white text-[10px] font-bold uppercase tracking-wider">
-              <th className="px-4 py-3 whitespace-nowrap">Year</th>
-              <th className="px-4 py-3">Award / Recognition</th>
-              <th className="px-4 py-3">Recipient</th>
-              <th className="px-4 py-3">Awarded By</th>
+            <tr className="bg-black text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">
+              <th className="px-2 py-2.5 sm:px-4 sm:py-3 whitespace-nowrap">Year</th>
+              <th className="px-2 py-2.5 sm:px-4 sm:py-3">Award / Recognition</th>
+              <th className="px-2 py-2.5 sm:px-4 sm:py-3">Recipient</th>
+              <th className="px-2 py-2.5 sm:px-4 sm:py-3">Awarded By</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
             {visibleRows.map((row) => (
               <tr key={row.id} className="hover:bg-secondary/40 transition-colors">
-                <td className="px-4 py-3.5 text-muted-foreground whitespace-nowrap align-top">
+                <td className="px-2 py-2.5 sm:px-4 sm:py-3.5 text-muted-foreground whitespace-nowrap align-top">
                   {row.date}
                 </td>
-                <td className="px-4 py-3.5 font-semibold text-foreground align-top leading-snug">
+                <td className="px-2 py-2.5 sm:px-4 sm:py-3.5 font-semibold text-foreground align-top leading-snug break-words">
                   {row.title}
                 </td>
-                <td className="px-4 py-3.5 italic text-muted-foreground align-top leading-snug">
+                <td className="px-2 py-2.5 sm:px-4 sm:py-3.5 italic text-muted-foreground align-top leading-snug break-words">
                   {row.recipient}
                 </td>
-                <td className="px-4 py-3.5 text-muted-foreground align-top leading-snug">
+                <td className="px-2 py-2.5 sm:px-4 sm:py-3.5 text-muted-foreground align-top leading-snug break-words">
                   {row.organization}
                 </td>
               </tr>

@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Lock } from "lucide-react";
+import { ChevronDown, Lock, Menu, X } from "lucide-react";
 import { useSiteSettings } from "@/lib/admin-store";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { isValidLogo } from "@/lib/asset-validation";
@@ -217,19 +217,104 @@ function MainNav() {
 }
 
 export function SiteHeader() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [expandedNav, setExpandedNav] = useState<string | null>(null);
+
   return (
     <header className="sticky top-0 z-[1000] border-b border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-6 py-3">
-        <nav aria-label="Main navigation" className="flex min-w-0 flex-1">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-2 sm:py-3">
+        {/* Mobile/Tablet hamburger + brand */}
+        <div className="flex lg:hidden items-center gap-2 min-w-0">
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            className="inline-flex items-center justify-center rounded-md border border-[#E2E8F0] p-2 text-[#0F172A] hover:bg-slate-100 transition-colors shrink-0"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+          <Link
+            to="/"
+            onClick={() => setMobileOpen(false)}
+            className="text-xs font-bold tracking-tight text-[#0F172A] truncate"
+          >
+            NITTTR · Aazhi Lab
+          </Link>
+        </div>
+
+        {/* Desktop navigation (unchanged) */}
+        <nav aria-label="Main navigation" className="hidden lg:flex min-w-0 flex-1">
           <MainNav />
         </nav>
+
         <Link
           to="/admin"
-          className="shrink-0 inline-flex items-center gap-1.5 rounded-md bg-[#0B2545] hover:bg-[#0B2545]/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white transition-colors whitespace-nowrap"
+          onClick={() => setMobileOpen(false)}
+          className="shrink-0 inline-flex items-center gap-1.5 rounded-md bg-[#0B2545] hover:bg-[#0B2545]/90 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-white transition-colors whitespace-nowrap"
         >
-          <Lock className="h-3.5 w-3.5" /> Admin Login
+          <Lock className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Admin Login</span>
+          <span className="sm:hidden">Admin</span>
         </Link>
       </div>
+
+      {/* Mobile/Tablet slide-down menu */}
+      {mobileOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="lg:hidden border-t border-[#E2E8F0] bg-[#FFFFFF] px-4 py-3 max-h-[75vh] overflow-y-auto space-y-1 shadow-lg"
+        >
+          {ALL_NAV.map((item) => {
+            const hasSubs = Boolean(item.subItems && item.subItems.length > 0);
+            const isExpanded = expandedNav === item.to;
+            return (
+              <div key={item.to} className="border-b border-slate-100 last:border-b-0 pb-1">
+                <div className="flex items-center justify-between">
+                  <Link
+                    to={item.to}
+                    activeOptions={{ exact: item.to === "/" }}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex-1 py-2 px-2 text-xs font-semibold uppercase tracking-wide text-[#0F172A] hover:text-[#0284C7] rounded-md"
+                    activeProps={{
+                      className:
+                        "flex-1 py-2 px-2 text-xs font-bold uppercase tracking-wide text-[#0284C7] bg-sky-50 rounded-md",
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                  {hasSubs && (
+                    <button
+                      type="button"
+                      onClick={() => setExpandedNav(isExpanded ? null : item.to)}
+                      aria-label={`Toggle ${item.label} submenu`}
+                      className="p-2 text-slate-500 hover:text-[#0284C7]"
+                    >
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform ${isExpanded ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                  )}
+                </div>
+                {hasSubs && isExpanded && (
+                  <div className="pl-4 pb-2 space-y-1">
+                    {item.subItems!.map((sub) => (
+                      <a
+                        key={sub.hash}
+                        href={`${item.to}#${sub.hash}`}
+                        onClick={() => setMobileOpen(false)}
+                        className="block rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-sky-50 hover:text-[#0284C7]"
+                      >
+                        {sub.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </nav>
+      )}
     </header>
   );
 }

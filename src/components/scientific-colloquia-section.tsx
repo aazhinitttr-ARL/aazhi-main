@@ -79,9 +79,9 @@ export function ScientificColloquiaSection({
           <div
             key={disc.id}
             onClick={() => onOpenDetail?.(disc)}
-            className="group relative rounded-xl border border-zinc-200 dark:border-zinc-800 border-t-2 border-t-rose-900 dark:border-t-rose-500 bg-white dark:bg-zinc-950 p-5 transition-all duration-200 hover:border-rose-900/50 hover:shadow-md hover:-translate-y-0.5 select-none flex flex-col justify-between cursor-pointer"
+            className="group relative min-w-0 rounded-xl border border-zinc-200 dark:border-zinc-800 border-t-2 border-t-rose-900 dark:border-t-rose-500 bg-white dark:bg-zinc-950 p-4 sm:p-5 transition-all duration-200 hover:border-rose-900/50 hover:shadow-md hover:-translate-y-0.5 select-none flex flex-col justify-between cursor-pointer"
           >
-            <div>
+            <div className="min-w-0">
               {disc.images && disc.images.length > 0 && (
                 <div className="mb-3">
                   <CardImageCarousel
@@ -92,8 +92,8 @@ export function ScientificColloquiaSection({
                 </div>
               )}
 
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
+              <div className="space-y-2.5 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-900/10 text-rose-900 dark:text-rose-300 border border-rose-900/25 uppercase tracking-wider">
                     Technical Meeting
                   </span>

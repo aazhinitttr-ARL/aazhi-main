@@ -1371,7 +1371,7 @@ function Home() {
             </div>
           </div>
           {settings.heroPhoto && (
-            <div className="order-2 shrink-0">
+            <div className="hidden md:block order-2 shrink-0">
               <img
                 src={resolveAssetUrl(settings.heroPhoto)}
                 alt={settings.heroPhotoAlt || settings.heroName || "Profile photo"}
