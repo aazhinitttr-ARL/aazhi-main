@@ -62,7 +62,7 @@ function renderAttachments(r: RepoRecord) {
 
 const highlightAuthor = (authors?: string): React.ReactNode => {
   if (!authors) return "—";
-  const regex = /(S\.?\s*Sakthivel\s*Murugan|Sakthivel\s*Murugan(?:\s*S\.?)?)/gi;
+  const regex = /(S\.?\s*Sakthivel\s*Murugan(?:\s*Santhanam)?|Sakthivel\s*Murugan(?:\s*(?:Santhanam|S\.?))?)/gi;
   const parts = authors.split(regex);
   return parts.map((part, idx) =>
     regex.test(part) ? (
