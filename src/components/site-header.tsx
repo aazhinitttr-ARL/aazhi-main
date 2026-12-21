@@ -219,15 +219,17 @@ function MainNav() {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-[1000] border-b border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-6 py-3">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-2 sm:py-3">
         <nav aria-label="Main navigation" className="flex min-w-0 flex-1">
           <MainNav />
         </nav>
         <Link
           to="/admin"
-          className="shrink-0 inline-flex items-center gap-1.5 rounded-md bg-[#0B2545] hover:bg-[#0B2545]/90 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white transition-colors whitespace-nowrap"
+          className="shrink-0 inline-flex items-center gap-1.5 rounded-md bg-[#0B2545] hover:bg-[#0B2545]/90 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-white transition-colors whitespace-nowrap"
         >
-          <Lock className="h-3.5 w-3.5" /> Admin Login
+          <Lock className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Admin Login</span>
+          <span className="sm:hidden">Admin</span>
         </Link>
       </div>
     </header>
