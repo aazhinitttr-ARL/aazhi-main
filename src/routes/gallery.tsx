@@ -561,6 +561,10 @@ function GalleryPage() {
           swamiImages.push("/images/swaminathan-lab-discussion.jpg");
           swamiCaptions.push("Dr. M.S. Swaminathan Research Center");
         }
+        if (swamiImages.length >= 2) {
+          swamiImages.splice(1, 1);
+          swamiCaptions.splice(1, 1);
+        }
         if (swamiImages.length === 0) return null;
         return (
           <section className="mx-auto max-w-5xl px-6 mt-10 mb-6">
