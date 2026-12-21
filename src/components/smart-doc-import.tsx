@@ -2,8 +2,6 @@ import { useState } from "react";
 import { Upload, CheckCircle2, FileText, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import {
-  getRecords,
-  saveRecords,
   getDatasetRecords,
   saveDatasetRecords,
   DATA_SEEDS,
@@ -91,8 +89,8 @@ export function SmartDocImport() {
     try {
       let addedCount = 0;
 
-      // 1. Publications & Awards -> main records store
-      const existingRecords = getRecords();
+      // 1. Publications & Awards -> repo-records dataset
+      const existingRecords = getDatasetRecords("repo-records", []);
       const existingTitles = new Set(
         existingRecords.map((r: any) => String(r.title || "").trim().toLowerCase())
       );
@@ -133,7 +131,7 @@ export function SmartDocImport() {
       });
 
       if (newRecords.length > 0) {
-        saveRecords([...newRecords, ...existingRecords]);
+        saveDatasetRecords("repo-records", [...newRecords, ...existingRecords]);
       }
 
       // 2. Projects -> research-projects dataset
