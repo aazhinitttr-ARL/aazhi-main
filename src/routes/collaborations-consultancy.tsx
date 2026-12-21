@@ -523,26 +523,26 @@ function CollaborationsPage() {
           </div>
         </section>
 
-        {/* 4. Consultancy Activities Timeline (Amber Theme - Image-First Grid) */}
+        {/* 4. Consultancy Activities Timeline (Burgundy Theme - 3-Column Grid) */}
         <section id="activities" className="scroll-mt-24 space-y-6">
-          <div className="border-b border-border/40 pb-4">
-            <span className="text-5xs font-mono font-bold uppercase tracking-wider text-amber-500">Consultancy Operations</span>
+          <div className="border-b border-zinc-200 dark:border-zinc-800 pb-4">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-rose-900 dark:text-rose-300">Consultancy Operations</span>
             <h2 className="text-xl font-bold tracking-tight text-foreground mt-0.5 font-sans">Recent Consultancy Activities</h2>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
             {consultancyActivities.map((act) => {
               const imgUrl = act.thumbnail || (act.images && act.images.length > 0 ? act.images[0] : null);
               return (
                 <div
                   key={act.id}
                   onClick={() => openDetail(act, "amber")}
-                  className="group relative rounded-2xl border border-border bg-card/60 p-5 transition-all duration-300 hover:shadow-md hover:translate-y-[-4px] select-none flex flex-col justify-between cursor-pointer hover:border-amber-500/35"
+                  className="group relative rounded-xl border border-zinc-200 dark:border-zinc-800 border-t-2 border-t-rose-900 dark:border-t-rose-500 bg-white dark:bg-zinc-950 p-5 transition-all duration-200 hover:border-rose-900/50 hover:shadow-md hover:-translate-y-0.5 select-none flex flex-col justify-between cursor-pointer"
                 >
                   <div>
                     {/* Image Container */}
                     {isValidImage(imgUrl) && (
-                      <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-border/40 bg-muted mb-4 shadow-inner">
+                      <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-muted mb-3 shadow-inner">
                         <img
                           src={resolveAssetUrl(imgUrl)}
                           alt={act.institution || act.title}
@@ -553,38 +553,38 @@ function CollaborationsPage() {
                     )}
 
                     {/* Content */}
-                    <div className="space-y-3 font-sans">
+                    <div className="space-y-2.5 font-sans">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-5xs font-bold bg-amber-500/10 text-amber-500 border border-amber-500/25 uppercase font-mono tracking-wider">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-900/10 text-rose-900 dark:text-rose-300 border border-rose-900/25 uppercase tracking-wider">
                           Technical Consultancy
                         </span>
-                        <span className="text-5xs text-text-muted font-mono flex items-center gap-1">
-                          <Calendar className="h-3 w-3" /> {act.date}
+                        <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium tabular-nums flex items-center gap-1 shrink-0">
+                          <Calendar className="h-3 w-3 text-rose-900 dark:text-rose-400" /> {act.date}
                         </span>
                       </div>
-                      <h3 className="font-bold text-foreground text-xs leading-snug group-hover:text-amber-500 transition-colors">
+                      <h3 className="font-bold text-zinc-900 dark:text-zinc-100 text-sm leading-snug line-clamp-2 group-hover:text-rose-900 dark:group-hover:text-rose-300 transition-colors">
                         {act.institution || act.title}
                       </h3>
                       
-                      <div className="space-y-2 pt-2 border-t border-border/40 text-xs">
+                      <div className="space-y-2 pt-2 border-t border-zinc-100 dark:border-zinc-800/80 text-xs">
                         {act.participants && (
                           <div>
-                            <span className="text-5xs uppercase tracking-wider text-text-muted block font-semibold">Cohort Participants</span>
-                            <p className="text-foreground font-semibold mt-0.5 leading-snug">{act.participants}</p>
+                            <span className="text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block font-semibold">Cohort Participants</span>
+                            <p className="text-zinc-700 dark:text-zinc-300 font-semibold mt-0.5 leading-snug line-clamp-1">{act.participants}</p>
                           </div>
                         )}
                         {act.purpose && (
                           <div>
-                            <span className="text-5xs uppercase tracking-wider text-text-muted block font-semibold">Purpose</span>
-                            <p className="text-text-secondary font-medium leading-relaxed mt-0.5 line-clamp-3">{act.purpose}</p>
+                            <span className="text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block font-semibold">Purpose</span>
+                            <p className="text-zinc-500 dark:text-zinc-400 font-medium leading-relaxed mt-0.5 line-clamp-3">{act.purpose}</p>
                           </div>
                         )}
                       </div>
                     </div>
                   </div>
 
-                  <div className="pt-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-amber-500 mt-4 border-t border-border/20">
-                    <span>View Consultancy Details</span>
+                  <div className="pt-3 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-rose-900 dark:text-rose-300 mt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                    <span>View Details</span>
                     <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>
