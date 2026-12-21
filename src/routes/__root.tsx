@@ -91,6 +91,9 @@ function RootComponent() {
   const isAdminRoute = useRouterState({
     select: (s) => s.location.pathname.startsWith("/admin"),
   });
+  const isHomeRoute = useRouterState({
+    select: (s) => s.location.pathname === "/",
+  });
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -100,7 +103,7 @@ function RootComponent() {
         <main className="flex-1">
           <Outlet />
         </main>
-        <SiteFooter />
+        {isHomeRoute && <SiteFooter />}
       </div>
     </QueryClientProvider>
   );

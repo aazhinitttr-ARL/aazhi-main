@@ -60,6 +60,21 @@ function renderAttachments(r: RepoRecord) {
   );
 }
 
+const highlightAuthor = (authors?: string): React.ReactNode => {
+  if (!authors) return "—";
+  const regex = /(S\.?\s*Sakthivel\s*Murugan|Sakthivel\s*Murugan(?:\s*S\.?)?)/gi;
+  const parts = authors.split(regex);
+  return parts.map((part, idx) =>
+    regex.test(part) ? (
+      <strong key={idx} className="font-extrabold not-italic text-sky-700 dark:text-sky-300">
+        {part}
+      </strong>
+    ) : (
+      <span key={idx}>{part}</span>
+    )
+  );
+};
+
 function PublicationTable({
   title,
   id,
@@ -682,7 +697,7 @@ function PublicationsPage() {
                       {renderAttachments(r)}
                     </td>
                     <td className="px-4 py-3 align-top text-xs text-muted-foreground italic max-w-xs">
-                      {r.authors || "—"}
+                      {highlightAuthor(r.authors)}
                     </td>
                     <td className="px-4 py-3 align-top text-xs text-muted-foreground max-w-xs">
                       {r.organization || "—"}

@@ -1,29 +1,96 @@
 import { useRef, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Lock } from "lucide-react";
+import { ChevronDown, Lock } from "lucide-react";
 import { useSiteSettings } from "@/lib/admin-store";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { isValidLogo } from "@/lib/asset-validation";
 import { hasContent } from "@/lib/utils";
 
+type NavSubItem = {
+  label: string;
+  hash: string;
+};
+
 type NavItem = {
   label: string;
   to: string;
+  subItems?: NavSubItem[];
 };
 
 const NAV_ROW_1: NavItem[] = [
   { label: "Home", to: "/" },
-  { label: "Research", to: "/research" },
-  { label: "Publications", to: "/publications" },
+  {
+    label: "Research",
+    to: "/research",
+    subItems: [
+      { label: "Field Activities", hash: "field-activities" },
+      { label: "Research Projects", hash: "projects" },
+      { label: "PhD Research", hash: "phd-projects-header" },
+      { label: "Student Projects", hash: "student-projects-header" },
+      { label: "Scientific Colloquia", hash: "discussions" },
+      { label: "Research Groups & Equipment", hash: "facilities" },
+    ],
+  },
+  {
+    label: "Publications",
+    to: "/publications",
+    subItems: [
+      { label: "Journal Publications", hash: "journal" },
+      { label: "Conference Publications", hash: "conference" },
+      { label: "Books / Book Chapters", hash: "book" },
+    ],
+  },
   { label: "Awards", to: "/awards" },
-  { label: "Training", to: "/technical-training" },
+  {
+    label: "Training",
+    to: "/technical-training",
+    subItems: [
+      { label: "PDP as Coordinator", hash: "coord" },
+      { label: "PDP as Resource Person", hash: "pdp" },
+      { label: "HOST Programmes", hash: "host" },
+      { label: "Internships", hash: "internship" },
+    ],
+  },
 ];
 
 const NAV_ROW_2: NavItem[] = [
-  { label: "Academics", to: "/academic-activities" },
-  { label: "People", to: "/people" },
-  { label: "Gallery", to: "/gallery" },
-  { label: "Collaborations", to: "/collaborations-consultancy" },
+  {
+    label: "Academics",
+    to: "/academic-activities",
+    subItems: [
+      { label: "Board of Studies", hash: "bos" },
+      { label: "Doctoral Committee", hash: "dc" },
+      { label: "Guest Lectures", hash: "lectures" },
+    ],
+  },
+  {
+    label: "People",
+    to: "/people",
+    subItems: [
+      { label: "Faculty", hash: "faculty" },
+      { label: "Research Scholars", hash: "scholars" },
+      { label: "Graduated Doctoral Scholars", hash: "graduated" },
+      { label: "Project Staff", hash: "staff" },
+      { label: "UG & PG Alumni", hash: "alumni" },
+    ],
+  },
+  {
+    label: "Gallery",
+    to: "/gallery",
+    subItems: [
+      { label: "Dr. M.S. Swaminathan", hash: "top" },
+      { label: "Photo Archive", hash: "gallery" },
+    ],
+  },
+  {
+    label: "Collaborations",
+    to: "/collaborations-consultancy",
+    subItems: [
+      { label: "MoUs", hash: "mous" },
+      { label: "Partner Institutions", hash: "institutions" },
+      { label: "Consultancy", hash: "consultancy" },
+    ],
+  },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -109,23 +176,46 @@ function MainNav() {
           )}
         </Link>
       )}
-      {/* Scrollable link row */}
+      {/* Scrollable link row with hover dropdowns */}
       <div
         ref={scrollRef}
-        className="flex flex-nowrap items-center gap-0.5 overflow-x-auto scroll-smooth px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex flex-nowrap items-center gap-0.5 overflow-x-auto lg:overflow-visible scroll-smooth px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {ALL_NAV.map((item) => (
-          <Link
-            key={item.to}
-            to={item.to}
-            activeOptions={{ exact: item.to === "/" }}
-            className={NAV_LINK_CLASS}
-            activeProps={{
-              className: NAV_LINK_ACTIVE_CLASS,
-            }}
-          >
-            {item.label}
-          </Link>
+          <div key={item.to} className="relative group shrink-0">
+            <Link
+              to={item.to}
+              activeOptions={{ exact: item.to === "/" }}
+              className={`${NAV_LINK_CLASS} inline-flex items-center gap-1`}
+              activeProps={{
+                className: `${NAV_LINK_ACTIVE_CLASS} inline-flex items-center gap-1`,
+              }}
+            >
+              {item.label}
+              {item.subItems && item.subItems.length > 0 && (
+                <ChevronDown className="h-3 w-3 opacity-60 transition-transform group-hover:rotate-180" />
+              )}
+            </Link>
+
+            {item.subItems && item.subItems.length > 0 && (
+              <div className="hidden group-hover:block absolute left-0 top-full pt-1.5 z-50">
+                <div className="w-60 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md p-2 shadow-xl space-y-1">
+                  {item.subItems.map((sub) => (
+                    <a
+                      key={sub.hash}
+                      href={`${item.to}#${sub.hash}`}
+                      className="group/sub flex items-center justify-between rounded-xl border border-transparent px-3 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:border-sky-500/40 hover:bg-sky-50/80 dark:hover:bg-sky-950/40 hover:text-sky-700 dark:hover:text-sky-300 hover:shadow-xs transition-all duration-150"
+                    >
+                      <span>{sub.label}</span>
+                      <span className="opacity-0 -translate-x-1 group-hover/sub:opacity-100 group-hover/sub:translate-x-0 transition-all text-sky-600 dark:text-sky-400">
+                        →
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         ))}
       </div>
     </div>
@@ -135,7 +225,7 @@ function MainNav() {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-[1000] border-b border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]">
-      <div className="flex w-full items-center justify-between gap-4 px-6">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-6">
         <nav aria-label="Main navigation" className="flex min-w-0 flex-1">
           <MainNav />
         </nav>

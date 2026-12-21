@@ -183,6 +183,11 @@
     border-color: var(--color-border);
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     background-color: #F2F3F5;
     color: #0F172A;

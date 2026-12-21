@@ -489,12 +489,12 @@ function CollaborationsPage() {
             </div>
           </div>
 
-          <div className="grid gap-6 grid-cols-2 sm:grid-cols-3 md:grid-cols-4">
+          <div className="flex flex-wrap justify-center gap-6">
             {filteredInstitutions.map((inst) => (
               <div
                 key={inst.id}
                 onClick={() => openDetail(inst, "sky")}
-                className="p-5 rounded-2xl border border-border bg-card/60 hover:border-sky-500/35 hover:shadow-md hover:translate-y-[-4px] transition duration-300 cursor-pointer flex flex-col items-center text-center justify-between aspect-square group select-none"
+                className="w-[calc(50%-12px)] sm:w-[calc(33.333%-16px)] md:w-[calc(25%-18px)] p-5 rounded-2xl border border-border bg-card/60 hover:border-sky-500/35 hover:shadow-md hover:translate-y-[-4px] transition duration-300 cursor-pointer flex flex-col items-center text-center justify-between aspect-square group select-none"
               >
                 {/* Logo Container */}
                 {isValidImage(inst.thumbnail) && (
