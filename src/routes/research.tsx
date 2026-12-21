@@ -906,7 +906,7 @@ function ResearchPage() {
       const matchesStatus = projectStatus === "All" || p.status === projectStatus;
 
       return matchesSearch && matchesAgency && matchesStatus;
-    });
+    }).sort((a, b) => parseDateSafe(b.period || b.date || b.year || "") - parseDateSafe(a.period || a.date || a.year || ""));
   }, [PROJECTS_DATABASE, projectSearch, projectAgency, projectStatus]);
 
   // Filtered equipment list
