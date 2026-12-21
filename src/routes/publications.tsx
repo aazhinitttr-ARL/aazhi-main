@@ -225,7 +225,7 @@ function CarouselViewport({ items, groupName }: { items: any[]; groupName: strin
   if (items.length === 0) return null;
 
   return (
-    <div className="relative rounded-lg overflow-hidden aspect-video bg-black/10 border border-border/40 select-none">
+    <div className="relative w-full rounded-lg overflow-hidden aspect-video bg-black/10 border border-border/40 select-none">
       {items.map((item: any, idx: number) => (
         <div
           key={item.id || idx}
