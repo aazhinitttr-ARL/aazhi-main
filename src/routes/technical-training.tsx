@@ -292,15 +292,15 @@ function TechnicalTrainingPage() {
       [
         { title: "PDP as Coordinator", items: coordImgs },
         { title: "PDP as Resource Person", items: pdpImgs },
-        { title: "ITEC", items: itecImgs },
-        { title: "HOST Programmes", items: hostImgs },
+        { title: "HOST Programmes", items: [...itecImgs, ...hostImgs] },
         { title: "Internship", items: internshipImgs },
-      ].filter((s) => (s.items || []).length > 0),
+      ],
     [coordImgs, pdpImgs, itecImgs, hostImgs, internshipImgs],
   );
 
   const [q, setQ] = useState("");
   const [sortDesc, setSortDesc] = useState(true);
+  const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
 
   useEffect(() => {
     if (tab) {
@@ -650,50 +650,85 @@ const exportCoordPdf = () => {
         overlayOpacity={settings.trainingHero?.overlayOpacity !== undefined ? settings.trainingHero.overlayOpacity : 60}
       />
 
-      {trainingShowcases.length > 0 && (
-        <div className="mx-auto max-w-6xl px-6 mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {trainingShowcases.map((s) => (
-            <div key={s.title}>
-              <h3 className="mb-2 text-center text-sm font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+      {/* 4 Topic Image Slideshows (2x2 Grid — Click any box to open its table) */}
+      <div className="mx-auto max-w-5xl px-6 mt-10 grid gap-8 grid-cols-1 md:grid-cols-2">
+        {trainingShowcases.map((s) => {
+          const topicMap: Record<string, string> = {
+            "PDP as Coordinator": "coord",
+            "PDP as Resource Person": "pdp",
+            "ITEC": "host",
+            "HOST Programmes": "host",
+            "Internship": "internship",
+          };
+          const topicId = topicMap[s.title] || "coord";
+          return (
+            <div
+              key={s.title}
+              onClick={() => setActiveTopicId(topicId)}
+              className="cursor-pointer group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 shadow-xs hover:border-teal-500/50 hover:shadow-md transition-all"
+            >
+              <h3 className="mb-2 text-center text-sm font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400 group-hover:underline">
                 {s.title}
               </h3>
-              <EventShowcase title={s.title} items={s.items} />
+              {s.items.length > 0 ? (
+                <EventShowcase title={s.title} items={s.items} />
+              ) : (
+                <div className="aspect-video rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-xs font-semibold text-muted-foreground">
+                  No preview images
+                </div>
+              )}
+              <div className="mt-3 pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-center">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300 group-hover:underline">
+                  View Records →
+                </span>
+              </div>
             </div>
-          ))}
-        </div>
-      )}
+          );
+        })}
+      </div>
 
-      <StickySectionNav items={navItems} />
+      <StickySectionNav items={navItems} onItemClick={(id) => setActiveTopicId(id)} />
 
-      {/* Main Content Area */}
-      <div className="mx-auto max-w-6xl px-6 mt-10 space-y-10">
+      {/* Slide-over / Modal Drawer for Active Topic Table */}
+      {activeTopicId && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4 md:p-8"
+          onClick={() => setActiveTopicId(null)}
+        >
+          <div
+            className="relative w-full max-w-6xl max-h-[88vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-background p-6 shadow-2xl space-y-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+              <label className="relative w-full max-w-md">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <input
+                  type="text"
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  placeholder="Search by programme title, code, role or organization..."
+                  className="w-full rounded border border-input bg-background py-2 pl-9 pr-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/30 transition-all"
+                />
+              </label>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setSortDesc((s) => !s)}
+                  className="inline-flex items-center gap-1.5 rounded border border-border bg-background px-3 py-2 text-xs font-semibold text-foreground hover:bg-accent transition-colors cursor-pointer select-none"
+                >
+                  <ArrowUpDown className="h-3.5 w-3.5" />
+                  Sort by Date ({sortDesc ? "Newest first" : "Oldest first"})
+                </button>
+                <button
+                  onClick={() => setActiveTopicId(null)}
+                  className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-3 py-2 text-xs font-bold uppercase tracking-wider cursor-pointer"
+                >
+                  Close ✕
+                </button>
+              </div>
+            </div>
 
-        {/* Global Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-border bg-secondary/20 max-w-6xl mx-auto">
-          <label className="relative w-full max-w-md">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              type="text"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search by programme title, code, role or organization..."
-              className="w-full rounded border border-input bg-background py-2 pl-9 pr-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/30 transition-all"
-            />
-          </label>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setSortDesc((s) => !s)}
-              className="inline-flex items-center gap-1.5 rounded border border-border bg-background px-3 py-2 text-xs font-semibold text-foreground hover:bg-accent transition-colors cursor-pointer select-none"
-            >
-              <ArrowUpDown className="h-3.5 w-3.5" />
-              Sort by Date ({sortDesc ? "Newest first" : "Oldest first"})
-            </button>
-          </div>
-        </div>
-
-        {/* Sections */}
-        <div className="space-y-12">
-          {/* PDP COORDINATOR */}
+            <div className="space-y-8">
+              {activeTopicId === "coord" && (
           <TrainingTable
             title="PDP as Coordinator"
             id="coord"
@@ -725,8 +760,9 @@ const exportCoordPdf = () => {
               </>
             )}
           />
-{/* PDP RESOURCE */}
-<TrainingTable
+          )}
+          {activeTopicId === "pdp" && (
+          <TrainingTable
   title="PDP as Resource Person"
   id="pdp"
   items={pdpItems}
@@ -757,7 +793,10 @@ const exportCoordPdf = () => {
        </>
   )}
 />
+          )}
 
+          {activeTopicId === "host" && (
+          <>
           {/* ITEC */}
 
           {/* ITEC */}
@@ -858,7 +897,11 @@ const exportCoordPdf = () => {
               </>
             )}
           />
+          </>
+          )}
 
+          {activeTopicId === "internship" && (
+          <>
           {/* INTERNSHIPS (mirrored from the People dataset) */}
           <TrainingTable
             title="Internships"
@@ -926,8 +969,12 @@ const exportCoordPdf = () => {
               </>
             )}
           />
+          </>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )};
 

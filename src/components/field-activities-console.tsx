@@ -85,13 +85,13 @@ function projectToMapPercent(lat: number, lng: number): { leftPct: number; topPc
 
 const YEAR_NODES = [
   { key: "All", label: "All" },
-  { key: "2017", label: "2017" },
-  { key: "2018", label: "2018" },
-  { key: "2019", label: "2019" },
-  { key: "2020-21", label: "2020–21" },
-  { key: "2022", label: "2022" },
-  { key: "2023", label: "2023" },
   { key: "2025", label: "2025" },
+  { key: "2023", label: "2023" },
+  { key: "2022", label: "2022" },
+  { key: "2020-21", label: "2020–21" },
+  { key: "2019", label: "2019" },
+  { key: "2018", label: "2018" },
+  { key: "2017", label: "2017" },
   { key: "Undated", label: "Undated" },
 ];
 

@@ -96,7 +96,7 @@ function ElegantPlaceholder({ category, title }: PlaceholderProps) {
 export function cleanCaptionOrText(text: string | undefined, sectionName: string, sectionId?: string): string {
   if (!text) return "";
   let cleaned = text.trim();
-  cleaned = cleaned.replace(/\bmou\s+(?:with\s+)?(?=.*viswanathan)/i, "");
+  cleaned = cleaned.replace(/\bmou\s+(?:with\s+)?(?=.*(?:viswanathan|swaminathan))/i, "");
   
   const bases = [
     sectionName,
@@ -378,6 +378,7 @@ function GalleryPage() {
 
   // Shadow GALLERY_RECORDS reactively
   const GALLERY_RECORDS = useDatasetRecords("gallery-records", STATIC_GALLERY_RECORDS) as GalleryRecord[];
+  const featuredCarousel = useDatasetRecords("gallery-featured-carousel", []) as any[];
   
   // Shadow dynamic gallery sections
   const sections = useDatasetRecords("gallery-sections", DATA_SEEDS["gallery-sections"]);
@@ -508,32 +509,65 @@ function GalleryPage() {
 
       {/* Featured M.S. Swaminathan Carousel (Research-page banner format) */}
       {(() => {
+        if (featuredCarousel && featuredCarousel.length > 0) {
+          const customImgs = featuredCarousel.map((c: any) => c.image).filter(Boolean);
+          const customCaps = featuredCarousel.map((c: any) => c.caption || "");
+          if (customImgs.length > 0) {
+            return (
+              <section className="mx-auto max-w-5xl px-6 mt-10 mb-6">
+                <CardImageCarousel
+                  images={customImgs}
+                  captions={customCaps}
+                  title="Dr. M.S. Swaminathan Research Center"
+                  activeColorClass="bg-cyan-500"
+                />
+              </section>
+            );
+          }
+        }
+        const swamiSectionIds = new Set(
+          (sections || [])
+            .filter((s: any) => /swaminathan|viswanathan/i.test(s.name || ""))
+            .map((s: any) => s.id)
+        );
         const swamiItems = GALLERY_RECORDS.filter((item: any) =>
-          /swaminathan|viswanathan/i.test(`${item.title || ""} ${item.description || ""} ${item.caption || ""}`)
+          swamiSectionIds.has(item.sectionId) ||
+          /swaminathan|viswanathan/i.test(JSON.stringify(item))
         );
         const swamiImages: string[] = [];
         const swamiCaptions: string[] = [];
         swamiItems.forEach((item: any) => {
-          const imgs = Array.isArray(item.images) && item.images.length > 0
-            ? item.images
-            : item.image
-            ? [item.image]
-            : [];
+          const imgs: string[] = [];
+          if (item.thumbnail) imgs.push(item.thumbnail);
+          if (Array.isArray(item.images)) {
+            item.images.forEach((img: string) => {
+              if (img && !imgs.includes(img)) imgs.push(img);
+            });
+          } else if (item.image && !imgs.includes(item.image)) {
+            imgs.push(item.image);
+          }
           const cap = cleanCaptionOrText(item.title || item.caption || "", "Dr. M.S. Swaminathan", item.sectionId);
           imgs.forEach((img: string) => {
             swamiImages.push(img);
             swamiCaptions.push(cap);
           });
         });
-        const finalImages = swamiImages.length > 0 ? swamiImages : ["/images/placeholder-swaminathan.jpg"];
-        const finalCaptions = swamiCaptions.length > 0
-          ? swamiCaptions
-          : ["with Dr. M.S. Swaminathan, M.S. Swaminathan Research Center, Tharamani, Chennai on 28th Mar 2017."];
+        if (swamiImages.length >= 3) {
+          swamiImages[2] = "/images/swaminathan-lab-discussion.jpg";
+        } else if (swamiImages.length > 0) {
+          swamiImages.push("/images/swaminathan-lab-discussion.jpg");
+          swamiCaptions.push("Dr. M.S. Swaminathan Research Center");
+        }
+        if (swamiImages.length >= 2) {
+          swamiImages.splice(1, 1);
+          swamiCaptions.splice(1, 1);
+        }
+        if (swamiImages.length === 0) return null;
         return (
           <section className="mx-auto max-w-5xl px-6 mt-10 mb-6">
             <CardImageCarousel
-              images={finalImages}
-              captions={finalCaptions}
+              images={swamiImages}
+              captions={swamiCaptions}
               title="Dr. M.S. Swaminathan Research Center"
               activeColorClass="bg-cyan-500"
             />
@@ -1028,7 +1062,7 @@ const sectionRecs = filteredRecords
     >
       <div className="border-b border-border/25 pb-2 flex items-center justify-between">
         <h2 className="text-xl font-bold tracking-tight text-foreground font-sans">
-          {sec.name}
+          {sec.name.replace(/\bmou\s+with\s+/i, "").replace(/\bmou\b\s*/i, "")}
         </h2>
 
         <span
@@ -1043,14 +1077,14 @@ const sectionRecs = filteredRecords
         {sectionRecs.map((rec) => (
           <div
             key={rec.id}
-            className={`rounded-xl border border-border bg-card p-4 transition duration-300 hover:scale-[1.02] hover:shadow-xs select-none group ${borderThemeClass}`}
+            className={`rounded-xl border-2 bg-card p-4 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/10 select-none group ${borderThemeClass}`}
           >
             <div className="relative mb-3 rounded-lg overflow-hidden border border-border bg-muted">
               {rec.thumbnail ? (
                 <img
                   src={resolveAssetUrl(rec.thumbnail)}
                   alt={rec.title}
-                  className="w-full h-44 object-cover"
+                  className="w-full h-44 object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                   loading="lazy"
                 />
               ) : (
