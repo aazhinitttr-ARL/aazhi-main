@@ -911,7 +911,7 @@ function ResearchPage() {
         const raw = String(item.duration || item.period || item.date || item.year || "");
         const years = raw.match(/\b(?:19|20)\d{2}\b/g);
         if (years && years.length > 0) return Number(years[0]);
-        return parseDateSafe(raw);
+        return Number(parseDateSafe(raw));
       };
       return getStartYear(b) - getStartYear(a);
     });
