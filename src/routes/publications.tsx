@@ -481,7 +481,7 @@ function PublicationsPage() {
       if (subtype === "Book") label = "Books / Book Chapters";
       else if (subtype === "Journal") label = "Journals";
       else if (subtype === "Conference") label = "Conferences";
-      else if (subtype === "Internship") label = "Publications through Internship";
+      else if (subtype === "Internship") label = "Publications Through Internship";
 
       let icon = BookOpen;
       if (subtype === "Conference") icon = Presentation;
@@ -663,7 +663,7 @@ function PublicationsPage() {
             
             let label = `${subtype} Publications`;
             if (subtype === "Book") label = "Books / Book Chapters";
-            else if (subtype === "Internship") label = "Publications through Internship";
+            else if (subtype === "Internship") label = "Publications Through Internship";
             
             let icon = BookOpen;
             const accentClass = "text-black dark:text-white";

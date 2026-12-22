@@ -4445,7 +4445,7 @@ function Admin() {
                                 : "bg-secondary/60 text-black hover:text-foreground"
                             }`}
                           >
-                            {subtype === "Internship" ? "Publications through Internship" : subtype}
+                            {subtype === "Internship" ? "Publications Through Internship" : subtype}
                           </button>
                         ))}
                         <button
@@ -8101,7 +8101,7 @@ function Admin() {
                               <option value="Conference">Conference</option>
                               <option value="Book">Book</option>
                               <option value="Book Chapter">Book Chapter</option>
-                              <option value="Internship">Publications through Internship</option>
+                              <option value="Internship">Publications Through Internship</option>
                               <option value="Patent">Patent</option>
                             </select>
                           </label>
