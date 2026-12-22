@@ -69,9 +69,9 @@ const NAV_ROW_2: NavItem[] = [
     subItems: [
       { label: "Faculty", hash: "faculty" },
       { label: "Research Scholars", hash: "scholars" },
-      { label: "Graduated Doctoral Scholars", hash: "graduated" },
+      { label: "Graduated Doctoral Scholars", hash: "phd" },
       { label: "Project Staff", hash: "staff" },
-      { label: "UG & PG Alumni", hash: "alumni" },
+      { label: "UG & PG Alumni", hash: "ug-alumni" },
     ],
   },
   { label: "Gallery", to: "/gallery" },
