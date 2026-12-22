@@ -1270,10 +1270,14 @@ function Home() {
           />
         ) : null}
 
-        {/* Smooth White Left-to-Right Fade */}
+        {/* Smooth Feathered White Left-to-Right Fade */}
         <div
-          className="hidden md:block absolute inset-0 bg-gradient-to-r from-white via-white/95 via-45% to-transparent pointer-events-none"
-          style={{ zIndex: 1 }}
+          className="hidden md:block absolute inset-0 pointer-events-none"
+          style={{
+            zIndex: 1,
+            background:
+              "linear-gradient(to right, #ffffff 0%, #ffffff 38%, rgba(255, 255, 255, 0.88) 52%, rgba(255, 255, 255, 0.45) 68%, rgba(255, 255, 255, 0) 88%)",
+          }}
         />
 
         {/* NITTTR Logo at Top-Right Corner */}
