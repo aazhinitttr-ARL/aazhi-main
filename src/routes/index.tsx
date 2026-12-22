@@ -1250,8 +1250,6 @@ function Home() {
     <div
       className="bg-white text-foreground min-h-screen transition-colors duration-300 font-semibold"
     >
-      {/* 1. HERO VIDEO / IMAGE BANNER */}
-      <section 
       {/* 1. UNIFIED SPLIT-FADE HERO WITH RIGHT-SIDE BANNER VIDEO */}
       <section className="relative overflow-hidden border-b border-border bg-white text-slate-900">
         {/* Background Video / Image on Right Side */}
