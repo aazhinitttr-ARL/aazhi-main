@@ -262,7 +262,7 @@ const QUICK_ACCESS_SECTIONS = [
   },
   {
     id: "qa-3",
-    label: "Academic Activities",
+    label: "Academic Roles & Activities",
     to: "/academic-activities",
     icon: "GraduationCap",
     description: "Supervision registries and workshops",
