@@ -1012,6 +1012,7 @@ function Admin() {
   const researchCarouselSorted = [...researchCarousel].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
   const academicCarousel = useDatasetRecords("academic-carousel", DATA_SEEDS["academic-carousel"]);
   const academicCarouselSorted = [...academicCarousel].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
+  const academicResponsibilities = useDatasetRecords("academic-responsibilities", []) as any[];
 
   // Local config state for awards carousels
   const [carouselConfig, setCarouselConfigState] = useState(getCarouselConfig());
@@ -5550,6 +5551,71 @@ function Admin() {
               </div>
 
               <PageHeroEditor settingsKey="academicHero" label="Academic Roles & Activities" />
+
+              {/* Academic Responsibilities Manager */}
+              <div className="rounded-xl border border-border bg-card p-5 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-bold text-foreground">Academic Responsibilities</h3>
+                    <p className="text-4xs text-text-muted mt-0.5">Manage the timeline items shown in the Responsibilities card on the Academics page.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setEditingItem({ key: "academic-responsibilities", isNew: true, data: { year: "", title: "", organization: "", period: "", description: "" } })}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500 text-teal-950 hover:bg-teal-600 text-4xs font-bold uppercase tracking-wider font-sans cursor-pointer shrink-0 self-start sm:self-auto"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Add Responsibility
+                  </button>
+                </div>
+                {academicResponsibilities.length === 0 ? (
+                  <p className="text-4xs text-text-muted italic py-2">Using default responsibilities. Click &apos;Add Responsibility&apos; to add custom entries.</p>
+                ) : (
+                  <div className="overflow-x-auto rounded-lg border border-border">
+                    <table className="w-full text-xs text-left">
+                      <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono border-b border-border">
+                        <tr>
+                          <th className="px-4 py-2 w-20">Year</th>
+                          <th className="px-4 py-2">Title</th>
+                          <th className="px-4 py-2">Organization / Period</th>
+                          <th className="px-4 py-2 w-20 text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        {academicResponsibilities.map((item) => (
+                          <tr key={item.id} className="hover:bg-secondary/10">
+                            <td className="px-4 py-2.5 font-mono font-bold">{item.year || "—"}</td>
+                            <td className="px-4 py-2.5 font-semibold">{item.title}</td>
+                            <td className="px-4 py-2.5 text-text-secondary">{[item.organization, item.period].filter(Boolean).join(" · ") || "—"}</td>
+                            <td className="px-4 py-2.5 text-right">
+                              <div className="flex gap-1.5 justify-end">
+                                <button
+                                  type="button"
+                                  onClick={() => setEditingItem({ key: "academic-responsibilities", isNew: false, data: item })}
+                                  className="p-1 rounded text-teal-500 hover:bg-teal-500/10 cursor-pointer"
+                                >
+                                  <Pencil className="h-4 w-4" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (confirm("Remove this responsibility?")) {
+                                      saveDatasetRecords("academic-responsibilities", academicResponsibilities.filter((x) => x.id !== item.id));
+                                      toast.success("Responsibility removed.");
+                                    }
+                                  }}
+                                  className="p-1 rounded text-text-muted hover:text-destructive cursor-pointer"
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
 
               {/* Academic Roles & Activities Image Carousel */}
               <div className="p-5 rounded-xl border border-border bg-card space-y-4">
