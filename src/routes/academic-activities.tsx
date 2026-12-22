@@ -348,12 +348,33 @@ function AcademicActivitiesPage() {
     }
   };
 
+  const rawTraining = useDatasetRecords("training", DATA_SEEDS["training"] || []) as any[];
+  const pgItems = useMemo(() => {
+    const query = q.trim().toLowerCase();
+    const list = rawTraining.filter((r) => r.type === "pg");
+    const filtered = query
+      ? list.filter((r) =>
+          [r.title, r.code, r.organization, r.duration, r.date]
+            .join(" ")
+            .toLowerCase()
+            .includes(query),
+        )
+      : list;
+    return [...filtered].sort((a, b) => {
+      const da = parseDateSafe(a.date).getTime();
+      const db = parseDateSafe(b.date).getTime();
+      return sortDesc ? db - da : da - db;
+    });
+  }, [rawTraining, q, sortDesc]);
+  const rawPgCount = useMemo(() => rawTraining.filter((r) => r.type === "pg").length, [rawTraining]);
+
   const navItems = useMemo(() => [
+    { label: "PG Courses", id: "pg", icon: GraduationCap, count: rawPgCount, theme: "indigo" as const },
     { label: "Invited Talks", id: "talks", icon: MessagesSquare, count: rawTalkCount, theme: "sky" as const },
     { label: "Workshops", id: "workshops", icon: Presentation, count: rawWorkshopCount, theme: "cyan" as const },
     { label: "Board of Studies", id: "bos", icon: ClipboardList, count: rawBosCount, theme: "emerald" as const },
     { label: "Research Meetings", id: "dc", icon: GraduationCap, count: rawDcCount, theme: "indigo" as const }
-  ], [rawDcCount, rawTalkCount, rawWorkshopCount, rawBosCount]);
+  ], [rawPgCount, rawDcCount, rawTalkCount, rawWorkshopCount, rawBosCount]);
 
   // Admin-managed carousel images (add/delete in the CMS); fall back to images
   // from the academic activity records when none are set.
@@ -431,6 +452,96 @@ function AcademicActivitiesPage() {
 
         {/* Sections */}
         <div className="space-y-12">
+          {/* PG COURSES */}
+          <AcademicTable
+            title="Post Graduate Courses (M.Tech)"
+            id="pg"
+            items={pgItems}
+            icon={GraduationCap}
+            accentClass="text-indigo-600 dark:text-indigo-400"
+            borderClass="border-indigo-500/20"
+            headers={[
+              "Year",
+              "Subject Name",
+              "Subject Code",
+              "Programme",
+              "Semester",
+              "No. of Students",
+            ]}
+            onExportExcel={() => {
+              const exportData = pgItems.map((r) => ({
+                date: r.date || "—",
+                title: r.title,
+                code: r.code || "—",
+                organization: r.organization || "—",
+                duration: r.duration || "—",
+                mode: r.mode || "—",
+              }));
+              import("@/lib/export-helper").then((mod) => {
+                mod.exportToExcel(
+                  exportData,
+                  [
+                    { label: "Year", key: "date" },
+                    { label: "Subject Name", key: "title" },
+                    { label: "Subject Code", key: "code" },
+                    { label: "Programme", key: "organization" },
+                    { label: "Semester", key: "duration" },
+                    { label: "No. of Students", key: "mode" },
+                  ],
+                  "orl_training_pg",
+                );
+              });
+            }}
+            onExportPdf={() => {
+              const exportData = pgItems.map((r) => ({
+                date: r.date || "—",
+                title: r.title,
+                code: r.code || "—",
+                organization: r.organization || "—",
+                duration: r.duration || "—",
+                mode: r.mode || "—",
+              }));
+              import("@/lib/export-helper").then((mod) => {
+                mod.exportToPdf(
+                  "Post Graduate Courses (M.Tech)",
+                  exportData,
+                  [
+                    { label: "Year", key: "date" },
+                    { label: "Subject Name", key: "title" },
+                    { label: "Subject Code", key: "code" },
+                    { label: "Programme", key: "organization" },
+                    { label: "Semester", key: "duration" },
+                    { label: "No. of Students", key: "mode" },
+                  ],
+                  "orl_training_pg",
+                  q,
+                );
+              });
+            }}
+            renderRow={(r) => (
+              <>
+                <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
+                  {String(r.date || "").match(/\d{4}/)?.[0] || r.date || "—"}
+                </td>
+                <td className="px-4 py-3 align-top text-xs font-semibold text-foreground">
+                  {r.title}
+                </td>
+                <td className="px-4 py-3 align-top text-xs text-muted-foreground font-mono">
+                  {r.code || "—"}
+                </td>
+                <td className="px-4 py-3 align-top text-xs text-muted-foreground">
+                  {r.organization || "—"}
+                </td>
+                <td className="px-4 py-3 align-top text-xs text-muted-foreground">
+                  Semester {r.duration || "—"}
+                </td>
+                <td className="px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
+                  {r.mode || "—"}
+                </td>
+              </>
+            )}
+          />
+
           {/* INVITED TALKS */}
           <AcademicTable
             title="Invited Talks & Lectures"
@@ -571,7 +682,7 @@ function AcademicActivitiesPage() {
 
           {/* BOARD OF STUDIES */}
           <AcademicTable
-            title="Board of Studies & Governance"
+            title="Board of Studies"
             id="bos"
             items={bosItems}
             icon={ClipboardList}
@@ -607,7 +718,7 @@ function AcademicActivitiesPage() {
                 summary: r.summary || "—"
               }));
               import("@/lib/export-helper").then(mod => {
-                mod.exportToPdf("Board of Studies & Governance", exportData, [
+                mod.exportToPdf("Board of Studies", exportData, [
                   { label: "Date", key: "date" },
                   { label: "Role ", key: "title" },
                   { label: "Institution / University", key: "organization" },

@@ -58,9 +58,11 @@ const NAV_ROW_2: NavItem[] = [
     label: "Academics",
     to: "/academic-activities",
     subItems: [
+      { label: "Post Graduate Courses (M.Tech)", hash: "pg" },
+      { label: "Invited Talks & Lectures", hash: "talks" },
+      { label: "Workshops, Seminars & Tutorials", hash: "workshops" },
       { label: "Board of Studies", hash: "bos" },
-      { label: "Doctoral Committee", hash: "dc" },
-      { label: "Guest Lectures", hash: "talks" },
+      { label: "Research Meetings", hash: "dc" },
     ],
   },
   {

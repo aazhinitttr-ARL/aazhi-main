@@ -942,49 +942,6 @@ const exportCoordPdf = () => {
               </>
             )}
           />
-
-          {/* PG COURSES */}
-          <TrainingTable
-            title="Post Graduate Courses (M.Tech)"
-            id="pg"
-            items={pgItems}
-            icon={GraduationCap}
-            accentClass="text-indigo-600 dark:text-indigo-400"
-            borderClass="border-indigo-500/20"
-            headers={[
-              "Year",
-              "Subject Name",
-              "Subject Code",
-              "Programme",
-              "Semester",
-              "No. of Students",
-            ]}
-            onExportExcel={exportPgExcel}
-            onExportPdf={exportPgPdf}
-            renderRow={(r) => (
-              <>
-                <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
-                  {extractYear(r.date)}
-                </td>
-                <td className="px-4 py-3 align-top text-xs font-semibold text-foreground">
-                  {r.title}
-                  {renderAttachments(r)}
-                </td>
-                <td className="px-4 py-3 align-top text-xs text-muted-foreground font-mono">
-                  {r.code || "—"}
-                </td>
-                <td className="px-4 py-3 align-top text-xs text-muted-foreground">
-                  {r.organization || "—"}
-                </td>
-                <td className="px-4 py-3 align-top text-xs text-muted-foreground">
-                  Semester {r.duration || "—"}
-                </td>
-                <td className="px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
-                  {r.mode || "—"}
-                </td>
-              </>
-            )}
-          />
           </>
               )}
             </div>

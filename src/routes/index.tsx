@@ -1478,23 +1478,25 @@ function Home() {
                     <td className="py-3.5 px-5 font-semibold align-top border-r border-black">{row.heading}</td>
                     <td className="py-3.5 px-5">
                       {row.description && <span>{row.description} </span>}
-                      {(row.links || []).map((lnk, lIdx) =>
-                        lnk.url?.startsWith("/") ? (
-                          <Link key={lIdx} to={lnk.url as any} className="text-sky-700 hover:underline font-medium mr-2">
-                            [{lnk.label} ?]
-                          </Link>
-                        ) : (
-                          <a
-                            key={lIdx}
-                            href={lnk.url || "#"}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-sky-700 hover:underline font-medium mr-2"
-                          >
-                            [{lnk.label} ?]
-                          </a>
-                        )
-                      )}
+                      {(row.links || [])
+                        .filter((lnk) => lnk.label?.trim() && lnk.url?.trim())
+                        .map((lnk, lIdx) =>
+                          lnk.url.startsWith("/") ? (
+                            <Link key={lIdx} to={lnk.url as any} className="text-sky-700 hover:underline font-medium mr-2">
+                              [{lnk.label}]
+                            </Link>
+                          ) : (
+                            <a
+                              key={lIdx}
+                              href={lnk.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-sky-700 hover:underline font-medium mr-2"
+                            >
+                              [{lnk.label}]
+                            </a>
+                          )
+                        )}
                     </td>
                   </tr>
                 ))}
