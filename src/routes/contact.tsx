@@ -62,32 +62,35 @@ function ContactPage() {
                 </h3>
               </div>
               <div className="p-4 space-y-3">
-                <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
+                <a
+                  href={`mailto:${settings.contactEmail || "orl@nitttrc.ac.in"}`}
+                  className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3 hover:border-teal-500/40 transition-colors"
+                >
                   <div className="h-9 w-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 shrink-0">
                     <Mail className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
                     <span className="text-xs font-bold text-foreground block">Email</span>
-                    <a
-                      href={`mailto:${settings.contactEmail || "orl@nitttrc.ac.in"}`}
-                      className="text-xs text-text-secondary hover:text-teal-600 transition-colors break-all"
-                    >
+                    <span className="text-xs text-text-secondary break-all">
                       {settings.contactEmail || "orl@nitttrc.ac.in"}
-                    </a>
+                    </span>
                   </div>
-                </div>
+                </a>
 
-                <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
+                <a
+                  href={`tel:${(settings.contactPhone || "+91 44 2254 5400").replace(/[^+\d]/g, "")}`}
+                  className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3 hover:border-teal-500/40 transition-colors"
+                >
                   <div className="h-9 w-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 shrink-0">
                     <Phone className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
                     <span className="text-xs font-bold text-foreground block">Office Contact</span>
-                    <p className="text-xs text-text-secondary">
+                    <span className="text-xs text-text-secondary">
                       {settings.contactPhone || "+91 44 2254 5400"}
-                    </p>
+                    </span>
                   </div>
-                </div>
+                </a>
 
                 <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
                   <div className="h-9 w-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 shrink-0">
