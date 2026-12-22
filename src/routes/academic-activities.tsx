@@ -106,41 +106,41 @@ function AcademicTable({
       id={id}
       className={`scroll-mt-28 rounded-xl border border-border bg-card p-6 shadow-sm hover:${borderClass} transition-all duration-300`}
     >
-    <div
-  className={`border-b ${borderClass} pb-3 flex flex-col items-center gap-3`}
->
-  <div className="flex items-center gap-2 justify-center">
-    <Icon className={`h-6 w-6 ${accentClass}`} />
-    <h2 className="text-xl font-bold tracking-tight text-foreground text-center">
-      {title}
-    </h2>
-  </div>
-  <div className="flex items-center gap-3">
-    <div className="flex items-center gap-1.5">
-      {onExportExcel && (
-        <button
-          onClick={onExportExcel}
-          className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground hover:bg-accent hover:text-teal-500 transition-colors cursor-pointer select-none"
-        >
-          <Download className="h-3 w-3" /> Excel
-        </button>
-      )}
-      {onExportPdf && (
-        <button
-          onClick={onExportPdf}
-          className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground hover:bg-accent hover:text-teal-500 transition-colors cursor-pointer select-none"
-        >
-          <FileText className="h-3 w-3" /> PDF
-        </button>
-      )}
-    </div>
-    <span
-      className={`text-xs font-semibold px-2 py-0.5 rounded bg-secondary/80 ${accentClass} font-mono border ${borderClass}`}
-    >
-      {items.length} records
-    </span>
-  </div>
-</div>
+      <div
+        className={`border-b ${borderClass} pb-3 flex flex-col items-center gap-3`}
+      >
+        <div className="flex items-center gap-2 justify-center">
+          <Icon className={`h-6 w-6 ${accentClass}`} />
+          <h2 className="text-xl font-bold tracking-tight text-foreground text-center">
+            {title}
+          </h2>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5">
+            {onExportExcel && (
+              <button
+                onClick={onExportExcel}
+                className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground hover:bg-accent hover:text-teal-500 transition-colors cursor-pointer select-none"
+              >
+                <Download className="h-3 w-3" /> Excel
+              </button>
+            )}
+            {onExportPdf && (
+              <button
+                onClick={onExportPdf}
+                className="inline-flex items-center gap-1 rounded border border-border bg-background px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground hover:bg-accent hover:text-teal-500 transition-colors cursor-pointer select-none"
+              >
+                <FileText className="h-3 w-3" /> PDF
+              </button>
+            )}
+          </div>
+          <span
+            className={`text-xs font-semibold px-2 py-0.5 rounded bg-secondary/80 ${accentClass} font-mono border ${borderClass}`}
+          >
+            {items.length} records
+          </span>
+        </div>
+      </div>
 
       {/* Mobile Card View (fits 100% width, no horizontal scroll) */}
       <div className="mt-4 space-y-3 md:hidden">
@@ -251,7 +251,6 @@ function AcademicTable({
 
 function AcademicActivitiesPage() {
   const settings = useSiteSettings();
-  const pgCourses = useDatasetRecords("academic-pg-courses", []) as any[];
   const { tab } = Route.useSearch();
   const records = useRecords();
 
@@ -330,6 +329,33 @@ function AcademicActivitiesPage() {
     () => rawActivities.filter((r) => r.type === "workshop").length,
     [rawActivities],
   );
+  const defaultResponsibilities = [
+    {
+      id: "resp-1",
+      year: "2021",
+      title: "Academic Coordinator & Post Graduate Mentor",
+      organization: "NITTTR Aazhi Research Laboratory",
+      period: "2021 – Present",
+      description: "Overseeing M.Tech thesis research projects, advising postgraduate students on technical publications, and coordinating academic committee evaluations.",
+    },
+    {
+      id: "resp-2",
+      year: "2019",
+      title: "Research Laboratory In-Charge",
+      organization: "Aazhi Research Lab",
+      period: "2019 – Present",
+      description: "Managing laboratory infrastructure, supervising advanced experimental setups, and handling equipment procurement and research guidelines.",
+    },
+    {
+      id: "resp-3",
+      year: "2018",
+      title: "Curriculum & Workshop Lead",
+      organization: "Postgraduate Programs",
+      period: "2018 – 2022",
+      description: "Designing specialized M.Tech curriculum modules, organizing national-level technical workshops, and fostering academic institutional collaborations.",
+    },
+  ];
+  const responsibilities = useDatasetRecords("academic-responsibilities", defaultResponsibilities) as any[];
   const rawBosCount = useMemo(
     () => rawActivities.filter((r) => r.type === "bos").length,
     [rawActivities],
@@ -355,11 +381,11 @@ function AcademicActivitiesPage() {
     const list = rawTraining.filter((r) => r.type === "pg");
     const filtered = query
       ? list.filter((r) =>
-          [r.title, r.code, r.organization, r.duration, r.date]
-            .join(" ")
-            .toLowerCase()
-            .includes(query),
-        )
+        [r.title, r.code, r.organization, r.duration, r.date]
+          .join(" ")
+          .toLowerCase()
+          .includes(query),
+      )
       : list;
     return [...filtered].sort((a, b) => {
       const da = parseDateSafe(a.date).getTime();
@@ -451,73 +477,9 @@ function AcademicActivitiesPage() {
           </div>
         </div>
 
-        {/* Post Graduate Courses (M.Tech) + Responsibilities 2-Column Grid */}
-        <div className="grid gap-6 lg:grid-cols-2 items-start">
-          <AcademicTable
-            title="Post Graduate Courses (M.Tech)"
-            id="pg-courses"
-            icon={GraduationCap}
-            accentClass="text-indigo-600 dark:text-indigo-400"
-            borderClass="border-indigo-500/30"
-            items={pgCourses}
-            headers={["Year", "Subject Name", "Subject Code", "Programme", "Semester", "No. of Students"]}
-            renderRow={(r) => (
-              <>
-                <td className="px-3 py-2.5 text-xs tabular-nums">{r.year || r.date || "—"}</td>
-                <td className="px-3 py-2.5 text-xs font-semibold">{r.subjectName || r.title || "—"}</td>
-                <td className="px-3 py-2.5 text-xs font-mono">{r.subjectCode || "—"}</td>
-                <td className="px-3 py-2.5 text-xs">{r.programme || "—"}</td>
-                <td className="px-3 py-2.5 text-xs">{r.semester || "—"}</td>
-                <td className="px-3 py-2.5 text-xs tabular-nums">{r.studentsCount || r.students || "—"}</td>
-              </>
-            )}
-          />
-
-          <div
-            id="responsibilities"
-            className="rounded-xl border border-indigo-500/30 bg-card p-6 shadow-xs space-y-4"
-          >
-            <div className="flex items-center justify-center gap-2 border-b-2 border-indigo-500/60 pb-3">
-              <GraduationCap className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
-              <h3 className="text-lg font-bold text-foreground">Responsibilities</h3>
-            </div>
-            <p className="text-xs text-text-secondary leading-relaxed">
-              Key roles, academic stewardship, and leadership responsibilities within NITTTR Aazhi Research Laboratory and postgraduate engineering programs.
-            </p>
-            <ul className="space-y-3 text-xs">
-              <li className="space-y-1">
-                <div className="font-bold text-foreground flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-600 shrink-0" />
-                  Academic Leadership &amp; Mentorship
-                </div>
-                <p className="text-text-secondary pl-3.5 leading-relaxed">
-                  Leading postgraduate research, supervising M.Tech thesis projects, and guiding students in advanced research methodologies and laboratory experiments.
-                </p>
-              </li>
-              <li className="space-y-1">
-                <div className="font-bold text-foreground flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-600 shrink-0" />
-                  Research Lab Oversight
-                </div>
-                <p className="text-text-secondary pl-3.5 leading-relaxed">
-                  Managing state-of-the-art laboratory equipment, research project timelines, industry collaborations, and technical publication reviews.
-                </p>
-              </li>
-              <li className="space-y-1">
-                <div className="font-bold text-foreground flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-600 shrink-0" />
-                  Curriculum &amp; Institutional Duties
-                </div>
-                <p className="text-text-secondary pl-3.5 leading-relaxed">
-                  Contributing to curriculum design, coordinating training workshops, academic committee service, and fostering innovation in engineering education.
-                </p>
-              </li>
-            </ul>
-          </div>
-        </div>
-
         {/* Sections */}
         <div className="space-y-12">
+        <div className="grid gap-6 lg:grid-cols-2 items-start">
           {/* PG COURSES */}
           <AcademicTable
             title="Post Graduate Courses (M.Tech)"
@@ -607,6 +569,49 @@ function AcademicActivitiesPage() {
               </>
             )}
           />
+
+          {/* RESPONSIBILITIES TIMELINE */}
+          <div
+            id="responsibilities"
+            className="rounded-xl border border-indigo-500/30 bg-card p-6 shadow-xs space-y-5"
+          >
+            <div className="flex items-center justify-center gap-2 border-b-2 border-indigo-500/60 pb-3">
+              <GraduationCap className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+              <h3 className="text-lg font-bold text-foreground">Responsibilities</h3>
+            </div>
+            <div className="relative pl-4 space-y-6 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800">
+              {responsibilities.map((item, idx) => (
+                <div key={item.id || idx} className="relative flex items-start gap-3">
+                  <span
+                    className={`absolute -left-4 top-1.5 h-3 w-3 rounded-full border-2 border-white dark:border-zinc-950 ${
+                      idx === 0 ? "bg-indigo-600" : "bg-slate-800 dark:bg-slate-400"
+                    }`}
+                  />
+                  {item.year && (
+                    <span className="shrink-0 rounded-md bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 text-[11px] font-bold tabular-nums">
+                      {item.year}
+                    </span>
+                  )}
+                  <div className="min-w-0 space-y-1">
+                    <h4 className="text-xs font-bold text-foreground leading-snug">
+                      {item.title}
+                    </h4>
+                    {(item.organization || item.period) && (
+                      <p className="text-[11px] text-text-muted">
+                        {[item.organization, item.period].filter(Boolean).join(" · ")}
+                      </p>
+                    )}
+                    {item.description && (
+                      <p className="text-xs text-text-secondary leading-relaxed">
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
 
           {/* INVITED TALKS */}
           <AcademicTable
