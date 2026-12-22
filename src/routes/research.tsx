@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { getDatasetRecords, DATA_SEEDS, useDatasetRecords, useSiteSettings } from "@/lib/admin-store";
 import { StickySectionNav } from "@/components/sticky-section-nav";
@@ -748,6 +748,24 @@ function ResearchPage() {
       [sec]: !prev[sec],
     }));
   };
+
+  useEffect(() => {
+    const openForHash = (hash: string) => {
+      const clean = hash.replace(/^#/, "");
+      if (clean === "phd-projects-header") {
+        setExpandedProjects((prev) => ({ ...prev, phd: true }));
+      } else if (clean === "student-projects-header") {
+        setExpandedProjects((prev) => ({ ...prev, student: true }));
+      }
+    };
+    if (window.location.hash) openForHash(window.location.hash);
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail?.hash) openForHash(detail.hash);
+    };
+    window.addEventListener("uwarl-open-section", handler);
+    return () => window.removeEventListener("uwarl-open-section", handler);
+  }, []);
 
   const scrollToAndExpandSection = (sec: "external" | "internal" | "student" | "phd") => {
     setExpandedProjects((prev) => ({

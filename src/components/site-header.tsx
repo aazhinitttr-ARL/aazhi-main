@@ -98,6 +98,7 @@ const NAV_LINK_ACTIVE_CLASS =
 // appear whenever there is more to scroll in that direction; the native
 // scrollbar is hidden and swipe/drag still works.
 function scrollToHash(hash: string) {
+  window.dispatchEvent(new CustomEvent("uwarl-open-section", { detail: { hash } }));
   const tryScroll = (attemptsLeft: number) => {
     const el = document.getElementById(hash);
     if (el) {
