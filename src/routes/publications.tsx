@@ -566,8 +566,8 @@ function PublicationsPage() {
                       : "text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-900"
                   }`}
                 >
-                  <span className="flex items-center gap-2">
-                    <Icon className="h-3.5 w-3.5 opacity-80" />
+                  <span className="flex items-center gap-2 text-left">
+                    <Icon className="h-3.5 w-3.5 opacity-80 shrink-0" />
                     {item.label === "Books / Book Chapters" ? "Books & Chapters" : item.label}
                   </span>
                   <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-zinc-200/80 dark:bg-zinc-800 text-foreground">
