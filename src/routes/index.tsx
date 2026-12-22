@@ -1299,9 +1299,6 @@ function Home() {
                 />
               )}
               <div className="space-y-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7A1328]/30 bg-[#7A1328]/5 px-3 py-1 text-[11px] font-bold text-[#7A1328]">
-                  ★ {settings.heroBadge || "Professor & Dean (Academics)"}
-                </span>
                 <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#7A1328]">
                   {settings.heroName || "Dr. S. Sakthivel Murugan"}
                 </h1>
@@ -1313,7 +1310,7 @@ function Home() {
             </div>
 
             {/* Bio */}
-            <div className="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <div className="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed text-justify">
               <p className="font-semibold text-slate-900">
                 Founder &amp; Principal Investigator, Aazhi Research Laboratory (ARL). Specializing in Underwater Acoustics, Subsea Robotics, Marine Signal Processing &amp; Ocean Observation.
               </p>
