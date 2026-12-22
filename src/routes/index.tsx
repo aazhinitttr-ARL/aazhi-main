@@ -1276,7 +1276,7 @@ function Home() {
           style={{
             zIndex: 1,
             background:
-              "linear-gradient(to right, #ffffff 0%, #ffffff 38%, rgba(255, 255, 255, 0.88) 52%, rgba(255, 255, 255, 0.45) 68%, rgba(255, 255, 255, 0) 88%)",
+              "linear-gradient(to right, #ffffff 0%, #ffffff 42%, rgba(255, 255, 255, 0.7) 49%, rgba(255, 255, 255, 0) 56%)",
           }}
         />
 
