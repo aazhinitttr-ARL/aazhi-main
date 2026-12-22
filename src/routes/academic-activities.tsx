@@ -678,6 +678,71 @@ function AcademicActivitiesPage() {
             )}
           />
 
+          {/* BOARD OF STUDIES */}
+          <AcademicTable
+            title="Board of Studies"
+            id="bos"
+            items={bosItems}
+            icon={ClipboardList}
+            accentClass="text-emerald-600 dark:text-emerald-400"
+            borderClass="border-emerald-500/20"
+            headers={[
+              "Date",
+              "Role ",
+              "Institution / University",
+              "Details ",
+            ]}
+            onExportExcel={() => {
+              const exportData = bosItems.map(r => ({
+                date: formatDate(r.date),
+                title: r.title,
+                organization: r.organization || "—",
+                summary: r.summary || "—"
+              }));
+              import("@/lib/export-helper").then(mod => {
+                mod.exportToExcel(exportData, [
+                  { label: "Date", key: "date" },
+                  { label: "Role", key: "title" },
+                  { label: "Institution / University", key: "organization" },
+                  { label: "Details ", key: "summary" }
+                ], "orl_academic_bos");
+              });
+            }}
+            onExportPdf={() => {
+              const exportData = bosItems.map(r => ({
+                date: formatDate(r.date),
+                title: r.title,
+                organization: r.organization || "—",
+                summary: r.summary || "—"
+              }));
+              import("@/lib/export-helper").then(mod => {
+                mod.exportToPdf("Board of Studies", exportData, [
+                  { label: "Date", key: "date" },
+                  { label: "Role ", key: "title" },
+                  { label: "Institution / University", key: "organization" },
+                  { label: "Details", key: "summary" }
+                ], "orl_academic_bos", q);
+              });
+            }}
+            renderRow={(r) => (
+              <>
+                <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
+                  {formatDate(r.date)}
+                </td>
+                <td className="px-4 py-3 align-top text-xs font-semibold text-foreground leading-snug">
+                  {r.title}
+                  {renderAttachments(r)}
+                </td>
+                <td className="px-4 py-3 align-top text-xs text-muted-foreground">
+                  {r.organization}
+                </td>
+                <td className="px-4 py-3 align-top text-xs text-muted-foreground max-w-sm whitespace-normal leading-relaxed">
+                  {r.summary || "—"}
+                </td>
+              </>
+            )}
+          />
+
           {/* WORKSHOPS */}
           <AcademicTable
             title="Workshops, Seminars & Tutorials"
@@ -746,71 +811,6 @@ function AcademicActivitiesPage() {
                 </td>
                 <td className="px-4 py-3 align-top text-xs text-muted-foreground">
                   {r.mode || "—"}
-                </td>
-              </>
-            )}
-          />
-
-          {/* BOARD OF STUDIES */}
-          <AcademicTable
-            title="Board of Studies"
-            id="bos"
-            items={bosItems}
-            icon={ClipboardList}
-            accentClass="text-emerald-600 dark:text-emerald-400"
-            borderClass="border-emerald-500/20"
-            headers={[
-              "Date",
-              "Role ",
-              "Institution / University",
-              "Details ",
-            ]}
-            onExportExcel={() => {
-              const exportData = bosItems.map(r => ({
-                date: formatDate(r.date),
-                title: r.title,
-                organization: r.organization || "—",
-                summary: r.summary || "—"
-              }));
-              import("@/lib/export-helper").then(mod => {
-                mod.exportToExcel(exportData, [
-                  { label: "Date", key: "date" },
-                  { label: "Role", key: "title" },
-                  { label: "Institution / University", key: "organization" },
-                  { label: "Details ", key: "summary" }
-                ], "orl_academic_bos");
-              });
-            }}
-            onExportPdf={() => {
-              const exportData = bosItems.map(r => ({
-                date: formatDate(r.date),
-                title: r.title,
-                organization: r.organization || "—",
-                summary: r.summary || "—"
-              }));
-              import("@/lib/export-helper").then(mod => {
-                mod.exportToPdf("Board of Studies", exportData, [
-                  { label: "Date", key: "date" },
-                  { label: "Role ", key: "title" },
-                  { label: "Institution / University", key: "organization" },
-                  { label: "Details", key: "summary" }
-                ], "orl_academic_bos", q);
-              });
-            }}
-            renderRow={(r) => (
-              <>
-                <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
-                  {formatDate(r.date)}
-                </td>
-                <td className="px-4 py-3 align-top text-xs font-semibold text-foreground leading-snug">
-                  {r.title}
-                  {renderAttachments(r)}
-                </td>
-                <td className="px-4 py-3 align-top text-xs text-muted-foreground">
-                  {r.organization}
-                </td>
-                <td className="px-4 py-3 align-top text-xs text-muted-foreground max-w-sm whitespace-normal leading-relaxed">
-                  {r.summary || "—"}
                 </td>
               </>
             )}
