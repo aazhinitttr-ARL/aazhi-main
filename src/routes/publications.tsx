@@ -445,8 +445,9 @@ function PublicationsPage() {
   // Extract publication subtypes dynamically from the database records
   const subtypes = useMemo(() => {
     const set = new Set(rawPublications.map((r) => r.subtype || "Other"));
+    set.add("Internship");
     const list = Array.from(set);
-    const order = ["Journal", "Conference", "Book"];
+    const order = ["Journal", "Conference", "Book", "Internship"];
     return list.sort((a, b) => {
       const idxA = order.indexOf(a);
       const idxB = order.indexOf(b);
@@ -480,6 +481,7 @@ function PublicationsPage() {
       if (subtype === "Book") label = "Books / Book Chapters";
       else if (subtype === "Journal") label = "Journals";
       else if (subtype === "Conference") label = "Conferences";
+      else if (subtype === "Internship") label = "Publications through Internship";
 
       let icon = BookOpen;
       if (subtype === "Conference") icon = Presentation;

@@ -872,7 +872,7 @@ function Admin() {
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [activeSubTabPub, setActiveSubTabPub] = useState<"catalog" | "groups" | "items" | "hero">("catalog");
   const [pubSearch, setPubSearch] = useState("");
-  const [pubSubtypeFilter, setPubSubtypeFilter] = useState<"All" | "Journal" | "Conference" | "Book">("All");
+  const [pubSubtypeFilter, setPubSubtypeFilter] = useState<"All" | "Journal" | "Conference" | "Book" | "Internship">("All");
   const [pubSortOrder, setPubSortOrder] = useState<"newest" | "oldest">("newest");
   const [pubPage, setPubPage] = useState(1);
   const [pubToDelete, setPubToDelete] = useState<{ id: string; title: string } | null>(null);
@@ -4432,7 +4432,7 @@ function Admin() {
                         className="w-full sm:w-72 rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-teal-500"
                       />
                       <div className="flex flex-wrap items-center gap-1.5">
-                        {(["All", "Journal", "Conference", "Book"] as const).map((subtype) => (
+                        {(["All", "Journal", "Conference", "Book", "Internship"] as const).map((subtype) => (
                           <button
                             key={subtype}
                             type="button"
@@ -8101,6 +8101,7 @@ function Admin() {
                               <option value="Conference">Conference</option>
                               <option value="Book">Book</option>
                               <option value="Book Chapter">Book Chapter</option>
+                              <option value="Internship">Publications through Internship</option>
                               <option value="Patent">Patent</option>
                             </select>
                           </label>

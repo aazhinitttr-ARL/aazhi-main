@@ -38,6 +38,7 @@ const NAV_ROW_1: NavItem[] = [
       { label: "Journal Publications", hash: "journal" },
       { label: "Conference Publications", hash: "conference" },
       { label: "Books / Book Chapters", hash: "book" },
+      { label: "Publications through Internship", hash: "internship" },
     ],
   },
   { label: "Awards", to: "/awards" },
