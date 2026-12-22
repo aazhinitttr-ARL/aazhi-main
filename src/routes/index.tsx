@@ -1252,23 +1252,115 @@ function Home() {
     >
       {/* 1. HERO VIDEO / IMAGE BANNER */}
       <section 
-        className="relative overflow-hidden bg-[#0A192F] h-[260px] sm:h-[340px] md:h-[400px]"
-        style={heroBg ? { backgroundImage: `url(${heroBg})`, backgroundSize: 'cover', backgroundPosition: 'center 25%' } : {}}
-      >
-        {heroVid && (
-          <video 
+      {/* 1. UNIFIED SPLIT-FADE HERO WITH RIGHT-SIDE BANNER VIDEO */}
+      <section className="relative overflow-hidden border-b border-border bg-white text-slate-900">
+        {/* Background Video / Image on Right Side */}
+        {heroVid ? (
+          <video
             src={heroVid}
             autoPlay
             loop
             muted
             playsInline
-            className="absolute inset-0 w-full h-full object-cover object-[50%_25%]"
+            className="hidden md:block absolute inset-y-0 right-0 w-3/4 h-full object-cover object-[50%_25%]"
             style={{ zIndex: 0 }}
           />
-        )}
+        ) : heroBg ? (
+          <div
+            className="hidden md:block absolute inset-y-0 right-0 w-3/4 h-full bg-cover bg-center"
+            style={{ backgroundImage: `url(${heroBg})`, zIndex: 0 }}
+          />
+        ) : null}
+
+        {/* Smooth White Left-to-Right Fade */}
+        <div
+          className="hidden md:block absolute inset-0 bg-gradient-to-r from-white via-white/95 via-45% to-transparent pointer-events-none"
+          style={{ zIndex: 1 }}
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-10 md:py-14">
+          <div className="max-w-2xl space-y-6">
+            {/* Top Row: Profile Photo + Name & Title */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+              {settings.heroPhoto && (
+                <img
+                  src={resolveAssetUrl(settings.heroPhoto)}
+                  alt={settings.heroPhotoAlt || settings.heroName || "Dr. S. Sakthivel Murugan"}
+                  className="h-32 w-28 sm:h-36 sm:w-32 rounded-xl border-2 border-[#7A1328]/30 object-cover shadow-md shrink-0"
+                />
+              )}
+              <div className="space-y-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7A1328]/30 bg-[#7A1328]/5 px-3 py-1 text-[11px] font-bold text-[#7A1328]">
+                  ★ {settings.heroBadge || "Professor & Dean (Academics)"}
+                </span>
+                <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#7A1328]">
+                  {settings.heroName || "Dr. S. Sakthivel Murugan"}
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-600 leading-snug">
+                  {settings.heroSubtitle ||
+                    "Department of Electronics and Communication Engineering · National Institute of Technical Teachers Training and Research (NITTTR), Chennai"}
+                </p>
+              </div>
+            </div>
+
+            {/* Bio */}
+            <div className="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p className="font-semibold text-slate-900">
+                Founder &amp; Principal Investigator, Aazhi Research Laboratory (ARL). Specializing in Underwater Acoustics, Subsea Robotics, Marine Signal Processing &amp; Ocean Observation.
+              </p>
+              <p>
+                {settings.heroDescription ||
+                  "With over 25 years of distinguished experience in teaching, research, and technical faculty development, Dr. S. Sakthivel Murugan leads pioneering research in shallow-water ambient noise modeling, indigenous ROV/AUV navigation (ORCA ROV), and AI-driven underwater image restoration."}
+              </p>
+            </div>
+
+            {/* Stats Bar */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm p-4 shadow-xs">
+              <div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#7A1328]">25+</div>
+                <div className="text-[11px] text-slate-600">Years Experience</div>
+              </div>
+              <div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#7A1328]">210+</div>
+                <div className="text-[11px] text-slate-600">Peer-Reviewed Publications</div>
+              </div>
+              <div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#7A1328]">15+</div>
+                <div className="text-[11px] text-slate-600">Funded Ocean Projects</div>
+              </div>
+              <div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#7A1328]">Dean</div>
+                <div className="text-[11px] text-slate-600">Academics &amp; Faculty Development</div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/research"
+                className="inline-flex items-center gap-2 rounded-md bg-[#7A1328] hover:bg-[#5E0E1F] text-white font-bold text-xs uppercase px-5 py-2.5 transition-colors"
+              >
+                Explore Research <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/publications"
+                className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs uppercase px-4 py-2.5 transition-colors"
+              >
+                View Publications
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs uppercase px-4 py-2.5 transition-colors"
+              >
+                Contact Me
+              </Link>
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* 1B. HERO CONTENT MOVED BELOW BANNER */}
+      {/* Legacy hero container hidden */}
+      {false && (
       <section className="relative border-b border-border bg-[#F2F3F5] text-slate-900 py-14 md:py-16 px-6">
         {isValidLogo(settings.institutionLogo) && (
           <div className="relative mx-auto mb-4 lg:mb-0 lg:mx-0 lg:absolute lg:top-6 lg:left-6 z-20 h-20 sm:h-24 lg:h-32 max-w-40 sm:max-w-50 lg:max-w-75 w-auto select-none pointer-events-none flex items-center justify-center lg:justify-start">
@@ -1367,6 +1459,7 @@ function Home() {
           )}
         </div>
       </section>
+      )}
 
       {/* 2. ABOUT ARL SECTION — moved to the Research & Facilities page; hidden on home */}
       {false && (
