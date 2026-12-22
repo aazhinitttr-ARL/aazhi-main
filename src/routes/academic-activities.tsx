@@ -402,7 +402,7 @@ function AcademicActivitiesPage() {
   return (
     <div className="min-h-screen bg-background text-foreground pb-16 transition-colors duration-300 page-academic-activities">
       <PageHero
-        title={settings.academicHero?.title || "Academic Roles & Activities"}
+        title={settings.academicHero?.title && settings.academicHero.title !== "Academic Activities" ? settings.academicHero.title : "Academic Roles & Activities"}
         subtitle={settings.academicHero?.subtitle || "Workshops, Seminars, & Technical Events"}
         description={settings.academicHero?.description || "Explore doctoral research supervision, academic committee memberships, invited presentations, keynotes, workshops, and educational governance roles managed by ARL members."}
         mediaType={settings.academicHero?.mediaType || "none"}
