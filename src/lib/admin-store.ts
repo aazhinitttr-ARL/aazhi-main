@@ -154,6 +154,8 @@ export interface SiteSettings {
   siteName: string;
   siteDescription: string;
   contactEmail: string;
+  googleScholarUrl?: string;
+  vidwanUrl?: string;
   contactPhone: string;
   workingHours: string;
   footerContent: string;
@@ -955,7 +957,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     overlayOpacity: 60
   },
   academicHero: {
-    title: "Academic Activities",
+    title: "Academic Roles & Activities",
     subtitle: "Workshops, Seminars, & Technical Events",
     description: "Explore doctoral research supervision, academic committee memberships, invited presentations, keynotes, workshops, and educational governance roles managed by ARL members.",
     mediaType: "none",
@@ -1250,7 +1252,7 @@ const INITIAL_HOME_QUICK_ACCESS: GenericEntity[] = ([
   { label: "Research & Facilities", to: "/research", icon: "Compass", description: "Acoustics modeling and test tank facilities", color: "sky", displayOrder: 1 },
   { label: "Publications", to: "/publications", icon: "FileText", description: "Peer-reviewed journals and books", color: "sky", displayOrder: 2 },
   { label: "Technical Training", to: "/technical-training", icon: "Briefcase", description: "ITEC international and PDP courses", color: "indigo", displayOrder: 3 },
-  { label: "Academic Activities", to: "/academic-activities", icon: "GraduationCap", description: "Supervision registries and workshops", color: "violet", displayOrder: 4 },
+  { label: "Academic Roles & Activities", to: "/academic-activities", icon: "GraduationCap", description: "Supervision registries and workshops", color: "violet", displayOrder: 4 },
   { label: "Awards & Recognition", to: "/awards", icon: "Award", description: "National and institutional recognitions", color: "amber", displayOrder: 5 },
   { label: "People", to: "/people", icon: "Users", description: "Faculty, scholars, staff, and alumni", color: "indigo", displayOrder: 6 },
     { label: "Gallery", to: "/gallery", icon: "Camera", description: "Photo archives of underwater trials", color: "cyan", displayOrder: 7 },

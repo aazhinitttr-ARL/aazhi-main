@@ -62,32 +62,35 @@ function ContactPage() {
                 </h3>
               </div>
               <div className="p-4 space-y-3">
-                <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
+                <a
+                  href={`mailto:${settings.contactEmail || "orl@nitttrc.ac.in"}`}
+                  className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3 hover:border-teal-500/40 transition-colors"
+                >
                   <div className="h-9 w-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 shrink-0">
                     <Mail className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
                     <span className="text-xs font-bold text-foreground block">Email</span>
-                    <a
-                      href={`mailto:${settings.contactEmail || "orl@nitttrc.ac.in"}`}
-                      className="text-xs text-text-secondary hover:text-teal-600 transition-colors break-all"
-                    >
+                    <span className="text-xs text-text-secondary break-all">
                       {settings.contactEmail || "orl@nitttrc.ac.in"}
-                    </a>
+                    </span>
                   </div>
-                </div>
+                </a>
 
-                <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
+                <a
+                  href={`tel:${(settings.contactPhone || "+91 44 2254 5400").replace(/[^+\d]/g, "")}`}
+                  className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3 hover:border-teal-500/40 transition-colors"
+                >
                   <div className="h-9 w-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 shrink-0">
                     <Phone className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
                     <span className="text-xs font-bold text-foreground block">Office Contact</span>
-                    <p className="text-xs text-text-secondary">
+                    <span className="text-xs text-text-secondary">
                       {settings.contactPhone || "+91 44 2254 5400"}
-                    </p>
+                    </span>
                   </div>
-                </div>
+                </a>
 
                 <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
                   <div className="h-9 w-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 shrink-0">
@@ -141,17 +144,22 @@ function ContactPage() {
                   </div>
                 </a>
 
-                <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
+                <a
+                  href={settings.googleScholarUrl || "https://scholar.google.com"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3 hover:border-sky-500/40 transition-colors"
+                >
                   <div className="h-9 w-9 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-600 font-extrabold text-xs shrink-0">
                     GS
                   </div>
                   <div className="min-w-0">
                     <span className="text-xs font-bold text-foreground block">Google Scholar</span>
-                    <span className="text-xs text-text-secondary">
-                      Aazhi Research Lab, NITTTR Chennai
+                    <span className="text-xs text-text-secondary break-all">
+                      {settings.googleScholarUrl || "Aazhi Research Lab, NITTTR Chennai"}
                     </span>
                   </div>
-                </div>
+                </a>
 
                 <a
                   href="https://www.researchgate.net/lab/Aazhi-Research-Lab"
@@ -170,17 +178,22 @@ function ContactPage() {
                   </div>
                 </a>
 
-                <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
+                <a
+                  href={settings.vidwanUrl || "https://vidwan.inflibnet.ac.in/profile/246810"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3 hover:border-slate-500/40 transition-colors"
+                >
                   <div className="h-9 w-9 rounded-lg bg-slate-500/10 border border-slate-500/20 flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold text-xs shrink-0">
                     ID
                   </div>
                   <div className="min-w-0">
                     <span className="text-xs font-bold text-foreground block">Vidwan Profile ID</span>
-                    <span className="text-xs text-text-secondary">
-                      Vidwan ID: NITTTR-ARL / 246810
+                    <span className="text-xs text-text-secondary break-all">
+                      {settings.vidwanUrl || "Vidwan ID: NITTTR-ARL / 246810"}
                     </span>
                   </div>
-                </div>
+                </a>
               </div>
             </div>
           </div>

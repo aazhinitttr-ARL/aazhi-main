@@ -445,8 +445,9 @@ function PublicationsPage() {
   // Extract publication subtypes dynamically from the database records
   const subtypes = useMemo(() => {
     const set = new Set(rawPublications.map((r) => r.subtype || "Other"));
+    set.add("Internship");
     const list = Array.from(set);
-    const order = ["Journal", "Conference", "Book"];
+    const order = ["Journal", "Conference", "Book", "Internship"];
     return list.sort((a, b) => {
       const idxA = order.indexOf(a);
       const idxB = order.indexOf(b);
@@ -480,6 +481,7 @@ function PublicationsPage() {
       if (subtype === "Book") label = "Books / Book Chapters";
       else if (subtype === "Journal") label = "Journals";
       else if (subtype === "Conference") label = "Conferences";
+      else if (subtype === "Internship") label = "Publications Through Internship";
 
       let icon = BookOpen;
       if (subtype === "Conference") icon = Presentation;
@@ -564,8 +566,8 @@ function PublicationsPage() {
                       : "text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-900"
                   }`}
                 >
-                  <span className="flex items-center gap-2">
-                    <Icon className="h-3.5 w-3.5 opacity-80" />
+                  <span className="flex items-center gap-2 text-left">
+                    <Icon className="h-3.5 w-3.5 opacity-80 shrink-0" />
                     {item.label === "Books / Book Chapters" ? "Books & Chapters" : item.label}
                   </span>
                   <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-zinc-200/80 dark:bg-zinc-800 text-foreground">
@@ -661,6 +663,7 @@ function PublicationsPage() {
             
             let label = `${subtype} Publications`;
             if (subtype === "Book") label = "Books / Book Chapters";
+            else if (subtype === "Internship") label = "Publications Through Internship";
             
             let icon = BookOpen;
             const accentClass = "text-black dark:text-white";

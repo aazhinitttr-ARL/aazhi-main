@@ -170,7 +170,7 @@ export function FieldActivitiesConsole({ activities, onOpenDetail }: FieldActivi
         <div className="border-b border-zinc-200 dark:border-zinc-800 px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-zinc-50/70 dark:bg-zinc-900/40">
           <div className="space-y-3">
             <h2 className="text-lg md:text-xl font-bold tracking-tight text-foreground">
-              Field Activities &amp; Underwater Deployments
+              Field Activities for Underwater Data Collection
             </h2>
             {/* Clean Segmented Year Timeline */}
             <div className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-1">

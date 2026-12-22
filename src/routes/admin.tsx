@@ -872,7 +872,7 @@ function Admin() {
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [activeSubTabPub, setActiveSubTabPub] = useState<"catalog" | "groups" | "items" | "hero">("catalog");
   const [pubSearch, setPubSearch] = useState("");
-  const [pubSubtypeFilter, setPubSubtypeFilter] = useState<"All" | "Journal" | "Conference" | "Book">("All");
+  const [pubSubtypeFilter, setPubSubtypeFilter] = useState<"All" | "Journal" | "Conference" | "Book" | "Internship">("All");
   const [pubSortOrder, setPubSortOrder] = useState<"newest" | "oldest">("newest");
   const [pubPage, setPubPage] = useState(1);
   const [pubToDelete, setPubToDelete] = useState<{ id: string; title: string } | null>(null);
@@ -1030,7 +1030,7 @@ function Admin() {
     { id: "publications", label: "Publications", icon: BookOpen },
     { id: "awards", label: "Awards & Recognition", icon: Award },
     { id: "training", label: "Technical Training", icon: GraduationCap },
-    { id: "activities", label: "Academic Activities", icon: FileText },
+    { id: "activities", label: "Academic Roles & Activities", icon: FileText },
     { id: "collaborations", label: "Collaborations & Consultancy", icon: Network },
     { id: "people", label: "People", icon: Users },
     { id: "gallery", label: "Photo Gallery", icon: ImageIcon },
@@ -4432,7 +4432,7 @@ function Admin() {
                         className="w-full sm:w-72 rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-teal-500"
                       />
                       <div className="flex flex-wrap items-center gap-1.5">
-                        {(["All", "Journal", "Conference", "Book"] as const).map((subtype) => (
+                        {(["All", "Journal", "Conference", "Book", "Internship"] as const).map((subtype) => (
                           <button
                             key={subtype}
                             type="button"
@@ -4443,9 +4443,9 @@ function Admin() {
                             className={`px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${pubSubtypeFilter === subtype
                                 ? "bg-[#561C24] text-white"
                                 : "bg-secondary/60 text-black hover:text-foreground"
-                              }`}
+                            }`}
                           >
-                            {subtype}
+                            {subtype === "Internship" ? "Publications Through Internship" : subtype}
                           </button>
                         ))}
                         <button
@@ -5543,20 +5543,20 @@ function Admin() {
           {activeTab === "activities" && (
             <div className="space-y-8">
               <div>
-                <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Academic Activities Manager</h1>
+                <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Academic Roles & Activities Manager</h1>
                 <p className="text-xs text-black mt-1">
                   Maintain timelines of research meetings, keynote talk invitations, workshops, and Board of Studies (BoS) listings.
                 </p>
               </div>
 
-              <PageHeroEditor settingsKey="academicHero" label="Academic Activities" />
+              <PageHeroEditor settingsKey="academicHero" label="Academic Roles & Activities" />
 
-              {/* Academic Activities Image Carousel */}
+              {/* Academic Roles & Activities Image Carousel */}
               <div className="p-5 rounded-xl border border-border bg-card space-y-4">
                 <div className="flex justify-between items-center border-b border-border/40 pb-2 gap-3">
                   <div>
                     <h3 className="font-extrabold text-xs text-foreground uppercase">Image Carousel</h3>
-                    <p className="text-4xs text-black mt-1">16:9 image carousel shown at the top of the public Academic Activities page. If empty, images from the academic records are used.</p>
+                    <p className="text-4xs text-black mt-1">16:9 image carousel shown at the top of the public Academic Roles & Activities page. If empty, images from the academic records are used.</p>
                   </div>
                   <button
                     onClick={() => setEditingItem({ key: "academic-carousel", isNew: true, data: { image: "", caption: "", displayOrder: academicCarouselSorted.length + 1 } })}
@@ -5917,6 +5917,26 @@ function Admin() {
                         type="email"
                         value={settings.contactEmail || ""}
                         onChange={(e) => saveSettings({ ...settings, contactEmail: e.target.value })}
+                        className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
+                      />
+                    </label>
+                    <label className="block space-y-1">
+                      <span className="text-[10px] font-bold text-black uppercase">Google Scholar URL</span>
+                      <input
+                        type="url"
+                        placeholder="https://scholar.google.com/..."
+                        value={settings.googleScholarUrl || ""}
+                        onChange={(e) => saveSettings({ ...settings, googleScholarUrl: e.target.value })}
+                        className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
+                      />
+                    </label>
+                    <label className="block space-y-1">
+                      <span className="text-[10px] font-bold text-black uppercase">Vidwan Profile URL</span>
+                      <input
+                        type="url"
+                        placeholder="https://vidwan.inflibnet.ac.in/profile/..."
+                        value={settings.vidwanUrl || ""}
+                        onChange={(e) => saveSettings({ ...settings, vidwanUrl: e.target.value })}
                         className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
                       />
                     </label>
@@ -8081,6 +8101,7 @@ function Admin() {
                               <option value="Conference">Conference</option>
                               <option value="Book">Book</option>
                               <option value="Book Chapter">Book Chapter</option>
+                              <option value="Internship">Publications Through Internship</option>
                               <option value="Patent">Patent</option>
                             </select>
                           </label>

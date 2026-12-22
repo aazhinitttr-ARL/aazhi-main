@@ -21,7 +21,7 @@ const SECTION_LABELS: Record<keyof ParsedSections, string> = {
   projects: "Research Projects",
   awards: "Awards & Recognitions",
   training: "Training & Workshops",
-  academics: "Academic Activities (Talks / BoS / DC)",
+  academics: "Academic Roles & Activities (Talks / BoS / DC)",
   collaborations: "Collaborations & MoUs",
 };
 
