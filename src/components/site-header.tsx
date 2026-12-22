@@ -56,7 +56,7 @@ const NAV_ROW_1: NavItem[] = [
 
 const NAV_ROW_2: NavItem[] = [
   {
-    label: "Academic Roles & Activities",
+    label: "Academics",
     to: "/academic-activities",
     subItems: [
       { label: "Post Graduate Courses (M.Tech)", hash: "pg" },
