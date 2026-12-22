@@ -60,7 +60,7 @@ const NAV_ROW_2: NavItem[] = [
     subItems: [
       { label: "Board of Studies", hash: "bos" },
       { label: "Doctoral Committee", hash: "dc" },
-      { label: "Guest Lectures", hash: "lectures" },
+      { label: "Guest Lectures", hash: "talks" },
     ],
   },
   {
