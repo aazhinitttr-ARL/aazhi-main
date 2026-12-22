@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ChevronDown, Lock, Menu, X } from "lucide-react";
 import { useSiteSettings } from "@/lib/admin-store";
 import { resolveAssetUrl } from "@/lib/storage-service";
@@ -97,7 +97,22 @@ const NAV_LINK_ACTIVE_CLASS =
 // available width (on both mobile and desktop). Clickable left/right arrows
 // appear whenever there is more to scroll in that direction; the native
 // scrollbar is hidden and swipe/drag still works.
+function scrollToHash(hash: string) {
+  const tryScroll = (attemptsLeft: number) => {
+    const el = document.getElementById(hash);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (attemptsLeft > 0) {
+      setTimeout(() => tryScroll(attemptsLeft - 1), 100);
+    }
+  };
+  tryScroll(10);
+}
+
 function MainNav() {
+  const navigate = useNavigate();
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(false);
@@ -198,6 +213,12 @@ function MainNav() {
                     <a
                       key={sub.hash}
                       href={`${item.to}#${sub.hash}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate({ to: item.to as any }).then(() => {
+                          scrollToHash(sub.hash);
+                        });
+                      }}
                       className="group/sub flex items-center justify-between rounded-xl border border-transparent px-3 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:border-sky-500/40 hover:bg-sky-50/80 dark:hover:bg-sky-950/40 hover:text-sky-700 dark:hover:text-sky-300 hover:shadow-xs transition-all duration-150"
                     >
                       <span>{sub.label}</span>
@@ -217,6 +238,7 @@ function MainNav() {
 }
 
 export function SiteHeader() {
+  const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expandedNav, setExpandedNav] = useState<string | null>(null);
 
@@ -302,7 +324,13 @@ export function SiteHeader() {
                       <a
                         key={sub.hash}
                         href={`${item.to}#${sub.hash}`}
-                        onClick={() => setMobileOpen(false)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          setMobileOpen(false);
+                          navigate({ to: item.to as any }).then(() => {
+                            scrollToHash(sub.hash);
+                          });
+                        }}
                         className="block rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-sky-50 hover:text-[#0284C7]"
                       >
                         {sub.label}
