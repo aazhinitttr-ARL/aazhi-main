@@ -40,8 +40,111 @@ export interface PeopleStatSetting {
   displayOrder?: number;
 }
 
+export interface DossierLink {
+  label: string;
+  url: string;
+}
+
+export interface DossierRow {
+  id: string;
+  heading: string;
+  description: string;
+  links: DossierLink[];
+}
+
+export const DEFAULT_DOSSIER_ROWS: DossierRow[] = [
+  {
+    id: "dossier_1",
+    heading: "Full Name",
+    description: "Dr. S. Sakthivel Murugan (Sakthivel Murugan Santhanam)",
+    links: [],
+  },
+  {
+    id: "dossier_2",
+    heading: "Current Role & Designation",
+    description: "Professor & Dean (Academics), Department of Electronics and Communication Engineering (ECE)",
+    links: [{ label: "Official Home Page", url: "/" }],
+  },
+  {
+    id: "dossier_3",
+    heading: "Current Institution",
+    description: "National Institute of Technical Teachers Training and Research (NITTTR), Taramani, Chennai (Professor since September 2024)",
+    links: [{ label: "Official Website", url: "https://www.nitttrc.ac.in" }],
+  },
+  {
+    id: "dossier_4",
+    heading: "Career History & Background",
+    description: "Over 25 years in teaching, research, and faculty development; previously at Dept. of ECE, SSN College of Engineering, Chennai (June 2001 – Sept 2024). B.E. in ECE (Madras University, 1999), M.E./M.Tech in ECE (Pondicherry University, 2001), Ph.D. in ECE (Anna University, 2015)",
+    links: [
+      { label: "Official Home Page", url: "/" },
+      { label: "UWARL-SSN Profile", url: "/people" },
+      { label: "ResearchGate Profile", url: "https://www.researchgate.net" },
+    ],
+  },
+  {
+    id: "dossier_5",
+    heading: "Research & Facilities",
+    description: "Indoor transparent test tanks, ROVITO-4 ROV, ORCA Remotely Operated Vehicle, SOFAR Trident drone, side-scan sonar, SV profilers, and hydrophone calibration testbed",
+    links: [{ label: "Facilities Page", url: "/research#facilities" }],
+  },
+  {
+    id: "dossier_6",
+    heading: "Funded Projects & Grants",
+    description: "Completed and ongoing research projects funded by MoES, DST-SSTP, TNSCST, NIOT, and SSN Trust (exceeding 200+ Lakhs total)",
+    links: [
+      { label: "Projects & Grants", url: "/research#projects" },
+      { label: "ResearchGate Profile", url: "https://www.researchgate.net" },
+    ],
+  },
+  {
+    id: "dossier_7",
+    heading: "Publications & Books",
+    description: "169 Publications: 62 Peer-Reviewed International Journal Articles, 97 Conference Papers, and 10 Book Chapters",
+    links: [
+      { label: "Publications Catalog", url: "/publications" },
+      { label: "Google Scholar", url: "https://scholar.google.com" },
+    ],
+  },
+  {
+    id: "dossier_8",
+    heading: "Awards & Memberships",
+    description: "Young Researcher Award (2015), Best Teacher Awards (2), Best Paper Awards (8); Member: LMISTE, LMOSI, M ASA (Acoustical Society of America)",
+    links: [{ label: "Awards & Recognition", url: "/awards" }],
+  },
+  {
+    id: "dossier_9",
+    heading: "Laboratory & Vision",
+    description: "Founder & Principal Investigator, Aazhi Research Laboratory (ARL); focused on indigenous underwater acoustics, subsea systems, marine sensing, and sustainable Blue Economy development",
+    links: [{ label: "ARL Laboratory", url: "/" }],
+  },
+  {
+    id: "dossier_10",
+    heading: "Core Research Domains",
+    description: "Underwater Acoustics; Acoustic Signal Processing; Underwater Image Processing; Subsea Robotics, Multi-Carrier Telemetry (MIMO), Energy Harvesting & AUV/ROV Control Systems",
+    links: [
+      { label: "Research Focus", url: "/research" },
+      { label: "Google Scholar", url: "https://scholar.google.com" },
+    ],
+  },
+  {
+    id: "dossier_11",
+    heading: "Quick Navigation Links",
+    description: "",
+    links: [
+      { label: "Home", url: "/" },
+      { label: "Research & Facilities", url: "/research" },
+      { label: "Publications", url: "/publications" },
+      { label: "Technical Training", url: "/technical-training" },
+      { label: "Google Scholar", url: "https://scholar.google.com" },
+      { label: "ResearchGate", url: "https://www.researchgate.net" },
+    ],
+  },
+];
+
 // ----------------- LIGHTWEIGHT SETTINGS SCHEMA -----------------
 export interface SiteSettings {
+  dossierTitle?: string;
+  dossierRows?: DossierRow[];
   navCornerLogo?: string;
   navCornerTitle?: string;
   navCornerSubtitle?: string;

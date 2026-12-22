@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, useMemo } from "react";
-import { useSiteSettings, useDatasetRecords, exportSiteBackup } from "@/lib/admin-store";
+import { useSiteSettings, useDatasetRecords, exportSiteBackup, DEFAULT_DOSSIER_ROWS } from "@/lib/admin-store";
 import { exportProfileCvToWord } from "@/lib/export-helper";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { isValidLogo } from "@/lib/asset-validation";
@@ -1455,12 +1455,11 @@ function Home() {
       <section
         className="bg-white py-14 px-6 border-b border-border"
         id="biodata-dossier"
-       
       >
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-8">
             <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-wider text-slate-900">
-              Dossier
+              {settings.dossierTitle || "Dossier"}
             </h2>
             <div className="mx-auto mt-2 h-0.5 w-12 bg-amber-600/60 rounded-full" />
           </div>
@@ -1474,89 +1473,31 @@ function Home() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 text-black">
-                <tr className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Full Name</td>
-                  <td className="py-3.5 px-5">Dr. S. Sakthivel Murugan (Sakthivel Murugan Santhanam)</td>
-                </tr>
-                <tr className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Current Role &amp; Designation</td>
-                  <td className="py-3.5 px-5">
-                    Professor &amp; Dean (Academics), Department of Electronics and Communication Engineering (ECE){" "}
-                    <Link to="/" className="text-sky-700 hover:underline font-medium">[Official Home Page ↗]</Link>
-                  </td>
-                </tr>
-                <tr className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Current Institution</td>
-                  <td className="py-3.5 px-5">
-                    National Institute of Technical Teachers Training and Research (NITTTR), Taramani, Chennai (Professor since September 2024){" "}
-                    <a href="https://www.nitttrc.ac.in" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[Official Website ↗]</a>
-                  </td>
-                </tr>
-                <tr className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Career History &amp; Background</td>
-                  <td className="py-3.5 px-5">
-                    Over 25 years in teaching, research, and faculty development; previously at Dept. of ECE, SSN College of Engineering, Chennai (June 2001 – Sept 2024). B.E. in ECE (Madras University, 1999), M.E./M.Tech in ECE (Pondicherry University, 2001), Ph.D. in ECE (Anna University, 2015){" "}
-                    <Link to="/" className="text-sky-700 hover:underline font-medium">[Official Home Page ↗]</Link>{" "}
-                    <Link to="/people" className="text-sky-700 hover:underline font-medium">[UWARL-SSN Profile ↗]</Link>{" "}
-                    <a href="https://www.researchgate.net" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[ResearchGate Profile ↗]</a>
-                  </td>
-                </tr>
-                <tr className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Research &amp; Facilities</td>
-                  <td className="py-3.5 px-5">
-                    Indoor transparent test tanks, ROVITO-4 ROV, ORCA Remotely Operated Vehicle, SOFAR Trident drone, side-scan sonar, SV profilers, and hydrophone calibration testbed{" "}
-                    <Link to="/research" className="text-sky-700 hover:underline font-medium">[Facilities Page ↗]</Link>
-                  </td>
-                </tr>
-                <tr className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Funded Projects &amp; Grants</td>
-                  <td className="py-3.5 px-5">
-                    Completed and ongoing research projects funded by MoES, DST-SSTP, TNSCST, NIOT, and SSN Trust (exceeding 200+ Lakhs total){" "}
-                    <Link to="/research" className="text-sky-700 hover:underline font-medium">[Projects &amp; Grants ↗]</Link>{" "}
-                    <a href="https://www.researchgate.net" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[ResearchGate Profile ↗]</a>
-                  </td>
-                </tr>
-                <tr className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Publications &amp; Books</td>
-                  <td className="py-3.5 px-5">
-                    169 Publications: 62 Peer-Reviewed International Journal Articles, 97 Conference Papers, and 10 Book Chapters{" "}
-                    <Link to="/publications" className="text-sky-700 hover:underline font-medium">[Publications Catalog ↗]</Link>{" "}
-                    <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[Google Scholar ↗]</a>
-                  </td>
-                </tr>
-                <tr className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Awards &amp; Memberships</td>
-                  <td className="py-3.5 px-5">
-                    Young Researcher Award (2015), Best Teacher Awards (2), Best Paper Awards (8); Member: LMISTE, LMOSI, M ASA (Acoustical Society of America){" "}
-                    <Link to="/awards" className="text-sky-700 hover:underline font-medium">[Awards &amp; Recognition ↗]</Link>
-                  </td>
-                </tr>
-                <tr className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Laboratory &amp; Vision</td>
-                  <td className="py-3.5 px-5">
-                    Founder &amp; Principal Investigator, Aazhi Research Laboratory (ARL); focused on indigenous underwater acoustics, subsea systems, marine sensing, and sustainable Blue Economy development{" "}
-                    <a href="#vision-mission" className="text-sky-700 hover:underline font-medium">[ARL Laboratory ↗]</a>
-                  </td>
-                </tr>
-                <tr className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Core Research Domains</td>
-                  <td className="py-3.5 px-5">
-                    Underwater Acoustics; Acoustic Signal Processing; Underwater Image Processing; Subsea Robotics, Multi-Carrier Telemetry (MIMO), Energy Harvesting &amp; AUV/ROV Control Systems{" "}
-                    <Link to="/research" className="text-sky-700 hover:underline font-medium">[Research Focus ↗]</Link>{" "}
-                    <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[Google Scholar ↗]</a>
-                  </td>
-                </tr>
-                <tr className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold align-top border-r border-black">Quick Navigation Links</td>
-                  <td className="py-3.5 px-5 flex flex-wrap gap-x-3 gap-y-1">
-                    <Link to="/" className="text-sky-700 hover:underline font-medium">[Home ↗]</Link>
-                    <Link to="/research" className="text-sky-700 hover:underline font-medium">[Research &amp; Facilities ↗]</Link>
-                    <Link to="/publications" className="text-sky-700 hover:underline font-medium">[Publications ↗]</Link>
-                    <Link to="/technical-training" className="text-sky-700 hover:underline font-medium">[Technical Training ↗]</Link>
-                    <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[Google Scholar ↗]</a>
-                    <a href="https://www.researchgate.net" target="_blank" rel="noopener noreferrer" className="text-sky-700 hover:underline font-medium">[ResearchGate ↗]</a>
-                  </td>
-                </tr>
+                {(settings.dossierRows?.length ? settings.dossierRows : DEFAULT_DOSSIER_ROWS).map((row, idx) => (
+                  <tr key={row.id || idx} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="py-3.5 px-5 font-semibold align-top border-r border-black">{row.heading}</td>
+                    <td className="py-3.5 px-5">
+                      {row.description && <span>{row.description} </span>}
+                      {(row.links || []).map((lnk, lIdx) =>
+                        lnk.url?.startsWith("/") ? (
+                          <Link key={lIdx} to={lnk.url as any} className="text-sky-700 hover:underline font-medium mr-2">
+                            [{lnk.label} ?]
+                          </Link>
+                        ) : (
+                          <a
+                            key={lIdx}
+                            href={lnk.url || "#"}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sky-700 hover:underline font-medium mr-2"
+                          >
+                            [{lnk.label} ?]
+                          </a>
+                        )
+                      )}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>

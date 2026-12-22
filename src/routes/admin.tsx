@@ -63,7 +63,9 @@ import {
   type SiteSettings,
   type GenericEntity,
   type PeopleStatSetting,
-  type PageHeroConfig
+  type PageHeroConfig,
+  DEFAULT_DOSSIER_ROWS,
+  type DossierRow,
 } from "@/lib/admin-store";
 import { resolveAssetUrl, registerAsset, getAssets, type UploadedAsset, type Attachment } from "@/lib/storage-service";
 import { cleanCaptionOrText } from "./gallery";
@@ -1928,6 +1930,171 @@ function Admin() {
                 </div>
               </div>
 
+              {/* Dossier Section Settings */}
+              <div className="p-5 rounded-xl border border-border bg-card space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/40 pb-2">
+                  <div>
+                    <h3 className="font-extrabold text-xs text-foreground uppercase">Dossier Section Settings</h3>
+                    <p className="text-[11px] text-black mt-0.5">Manage the Dossier table rows, descriptions, and redirecting links shown on the Home page.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const currentRows: DossierRow[] = settings.dossierRows?.length ? [...settings.dossierRows] : [...DEFAULT_DOSSIER_ROWS];
+                      currentRows.push({
+                        id: `dossier_${Date.now()}`,
+                        heading: "",
+                        description: "",
+                        links: [],
+                      });
+                      saveSettings({ ...settings, dossierRows: currentRows });
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#561C24] hover:bg-[#3D1218] text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Add Dossier Row
+                  </button>
+                </div>
+
+                <label className="block space-y-1 max-w-md">
+                  <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Dossier Section Heading</span>
+                  <input
+                    type="text"
+                    value={settings.dossierTitle ?? "Dossier"}
+                    onChange={(e) => saveSettings({ ...settings, dossierTitle: e.target.value })}
+                    placeholder="Dossier"
+                    className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                  />
+                </label>
+
+                <div className="space-y-4">
+                  {(settings.dossierRows?.length ? settings.dossierRows : DEFAULT_DOSSIER_ROWS).map((row, rIdx, allRows) => {
+                    const updateRow = (patch: Partial<DossierRow>) => {
+                      const next = allRows.map((r, i) => (i === rIdx ? { ...r, ...patch } : r));
+                      saveSettings({ ...settings, dossierRows: next });
+                    };
+                    const moveRow = (dir: -1 | 1) => {
+                      const target = rIdx + dir;
+                      if (target < 0 || target >= allRows.length) return;
+                      const next = [...allRows];
+                      [next[rIdx], next[target]] = [next[target], next[rIdx]];
+                      saveSettings({ ...settings, dossierRows: next });
+                    };
+                    const deleteRow = () => {
+                      const next = allRows.filter((_, i) => i !== rIdx);
+                      saveSettings({ ...settings, dossierRows: next });
+                    };
+                    return (
+                      <div key={row.id || rIdx} className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest font-mono">
+                            Row #{rIdx + 1} {row.heading ? `— ${row.heading}` : ""}
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              disabled={rIdx === 0}
+                              onClick={() => moveRow(-1)}
+                              className="px-2 py-1 rounded border border-border bg-background text-[10px] font-bold text-black disabled:opacity-40 cursor-pointer"
+                              title="Move Up"
+                            >
+                              ↑
+                            </button>
+                            <button
+                              type="button"
+                              disabled={rIdx === allRows.length - 1}
+                              onClick={() => moveRow(1)}
+                              className="px-2 py-1 rounded border border-border bg-background text-[10px] font-bold text-black disabled:opacity-40 cursor-pointer"
+                              title="Move Down"
+                            >
+                              ↓
+                            </button>
+                            <button
+                              type="button"
+                              onClick={deleteRow}
+                              className="p-1.5 rounded border border-border bg-background text-black hover:bg-red-50 hover:text-red-600 transition cursor-pointer"
+                              title="Delete Row"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          <label className="block space-y-1">
+                            <span className="text-4xs font-bold text-black uppercase">Row Heading (Profile Section)</span>
+                            <input
+                              type="text"
+                              value={row.heading}
+                              onChange={(e) => updateRow({ heading: e.target.value })}
+                              placeholder="e.g., Full Name"
+                              className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                            />
+                          </label>
+                          <label className="block space-y-1 sm:col-span-2">
+                            <span className="text-4xs font-bold text-black uppercase">Description (Detailed Information)</span>
+                            <textarea
+                              rows={2}
+                              value={row.description}
+                              onChange={(e) => updateRow({ description: e.target.value })}
+                              placeholder="Enter detailed information..."
+                              className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                            />
+                          </label>
+                        </div>
+
+                        <div className="space-y-2 pt-1">
+                          <div className="flex items-center justify-between">
+                            <span className="text-4xs font-bold text-black uppercase">Redirecting Links</span>
+                            <button
+                              type="button"
+                              onClick={() => updateRow({ links: [...(row.links || []), { label: "", url: "" }] })}
+                              className="inline-flex items-center gap-1 rounded border border-[#561C24] px-2 py-0.5 text-[10px] font-bold text-[#561C24] hover:bg-[#561C24] hover:text-white transition cursor-pointer"
+                            >
+                              <Plus className="h-3 w-3" /> Add Link
+                            </button>
+                          </div>
+                          {(row.links || []).map((lnk, lIdx) => (
+                            <div key={lIdx} className="grid gap-2 sm:grid-cols-[1fr_1fr_auto] items-center">
+                              <input
+                                type="text"
+                                value={lnk.label}
+                                onChange={(e) => {
+                                  const nextLinks = row.links.map((item, i) => (i === lIdx ? { ...item, label: e.target.value } : item));
+                                  updateRow({ links: nextLinks });
+                                }}
+                                placeholder="Link Label (e.g., Official Website)"
+                                className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                              />
+                              <input
+                                type="text"
+                                value={lnk.url}
+                                onChange={(e) => {
+                                  const nextLinks = row.links.map((item, i) => (i === lIdx ? { ...item, url: e.target.value } : item));
+                                  updateRow({ links: nextLinks });
+                                }}
+                                placeholder="Redirect URL (e.g., /research or https://...)"
+                                className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const nextLinks = row.links.filter((_, i) => i !== lIdx);
+                                  updateRow({ links: nextLinks });
+                                }}
+                                className="p-1.5 rounded border border-border bg-background text-black hover:bg-red-50 hover:text-red-600 transition cursor-pointer"
+                                title="Remove Link"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
             </div>
           )}
 
@@ -2562,6 +2729,171 @@ function Admin() {
                       ))}
                     </tbody>
                   </table>
+                </div>
+              </div>
+
+              {/* Dossier Section Settings */}
+              <div className="p-5 rounded-xl border border-border bg-card space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/40 pb-2">
+                  <div>
+                    <h3 className="font-extrabold text-xs text-foreground uppercase">Dossier Section Settings</h3>
+                    <p className="text-[11px] text-black mt-0.5">Manage the Dossier table rows, descriptions, and redirecting links shown on the Home page.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const currentRows: DossierRow[] = settings.dossierRows?.length ? [...settings.dossierRows] : [...DEFAULT_DOSSIER_ROWS];
+                      currentRows.push({
+                        id: `dossier_${Date.now()}`,
+                        heading: "",
+                        description: "",
+                        links: [],
+                      });
+                      saveSettings({ ...settings, dossierRows: currentRows });
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#561C24] hover:bg-[#3D1218] text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Add Dossier Row
+                  </button>
+                </div>
+
+                <label className="block space-y-1 max-w-md">
+                  <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Dossier Section Heading</span>
+                  <input
+                    type="text"
+                    value={settings.dossierTitle ?? "Dossier"}
+                    onChange={(e) => saveSettings({ ...settings, dossierTitle: e.target.value })}
+                    placeholder="Dossier"
+                    className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                  />
+                </label>
+
+                <div className="space-y-4">
+                  {(settings.dossierRows?.length ? settings.dossierRows : DEFAULT_DOSSIER_ROWS).map((row, rIdx, allRows) => {
+                    const updateRow = (patch: Partial<DossierRow>) => {
+                      const next = allRows.map((r, i) => (i === rIdx ? { ...r, ...patch } : r));
+                      saveSettings({ ...settings, dossierRows: next });
+                    };
+                    const moveRow = (dir: -1 | 1) => {
+                      const target = rIdx + dir;
+                      if (target < 0 || target >= allRows.length) return;
+                      const next = [...allRows];
+                      [next[rIdx], next[target]] = [next[target], next[rIdx]];
+                      saveSettings({ ...settings, dossierRows: next });
+                    };
+                    const deleteRow = () => {
+                      const next = allRows.filter((_, i) => i !== rIdx);
+                      saveSettings({ ...settings, dossierRows: next });
+                    };
+                    return (
+                      <div key={row.id || rIdx} className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest font-mono">
+                            Row #{rIdx + 1} {row.heading ? `— ${row.heading}` : ""}
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              disabled={rIdx === 0}
+                              onClick={() => moveRow(-1)}
+                              className="px-2 py-1 rounded border border-border bg-background text-[10px] font-bold text-black disabled:opacity-40 cursor-pointer"
+                              title="Move Up"
+                            >
+                              ↑
+                            </button>
+                            <button
+                              type="button"
+                              disabled={rIdx === allRows.length - 1}
+                              onClick={() => moveRow(1)}
+                              className="px-2 py-1 rounded border border-border bg-background text-[10px] font-bold text-black disabled:opacity-40 cursor-pointer"
+                              title="Move Down"
+                            >
+                              ↓
+                            </button>
+                            <button
+                              type="button"
+                              onClick={deleteRow}
+                              className="p-1.5 rounded border border-border bg-background text-black hover:bg-red-50 hover:text-red-600 transition cursor-pointer"
+                              title="Delete Row"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          <label className="block space-y-1">
+                            <span className="text-4xs font-bold text-black uppercase">Row Heading (Profile Section)</span>
+                            <input
+                              type="text"
+                              value={row.heading}
+                              onChange={(e) => updateRow({ heading: e.target.value })}
+                              placeholder="e.g., Full Name"
+                              className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                            />
+                          </label>
+                          <label className="block space-y-1 sm:col-span-2">
+                            <span className="text-4xs font-bold text-black uppercase">Description (Detailed Information)</span>
+                            <textarea
+                              rows={2}
+                              value={row.description}
+                              onChange={(e) => updateRow({ description: e.target.value })}
+                              placeholder="Enter detailed information..."
+                              className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                            />
+                          </label>
+                        </div>
+
+                        <div className="space-y-2 pt-1">
+                          <div className="flex items-center justify-between">
+                            <span className="text-4xs font-bold text-black uppercase">Redirecting Links</span>
+                            <button
+                              type="button"
+                              onClick={() => updateRow({ links: [...(row.links || []), { label: "", url: "" }] })}
+                              className="inline-flex items-center gap-1 rounded border border-[#561C24] px-2 py-0.5 text-[10px] font-bold text-[#561C24] hover:bg-[#561C24] hover:text-white transition cursor-pointer"
+                            >
+                              <Plus className="h-3 w-3" /> Add Link
+                            </button>
+                          </div>
+                          {(row.links || []).map((lnk, lIdx) => (
+                            <div key={lIdx} className="grid gap-2 sm:grid-cols-[1fr_1fr_auto] items-center">
+                              <input
+                                type="text"
+                                value={lnk.label}
+                                onChange={(e) => {
+                                  const nextLinks = row.links.map((item, i) => (i === lIdx ? { ...item, label: e.target.value } : item));
+                                  updateRow({ links: nextLinks });
+                                }}
+                                placeholder="Link Label (e.g., Official Website)"
+                                className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                              />
+                              <input
+                                type="text"
+                                value={lnk.url}
+                                onChange={(e) => {
+                                  const nextLinks = row.links.map((item, i) => (i === lIdx ? { ...item, url: e.target.value } : item));
+                                  updateRow({ links: nextLinks });
+                                }}
+                                placeholder="Redirect URL (e.g., /research or https://...)"
+                                className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const nextLinks = row.links.filter((_, i) => i !== lIdx);
+                                  updateRow({ links: nextLinks });
+                                }}
+                                className="p-1.5 rounded border border-border bg-background text-black hover:bg-red-50 hover:text-red-600 transition cursor-pointer"
+                                title="Remove Link"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -3234,6 +3566,171 @@ function Admin() {
                 </div>
               </div>
 
+              {/* Dossier Section Settings */}
+              <div className="p-5 rounded-xl border border-border bg-card space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/40 pb-2">
+                  <div>
+                    <h3 className="font-extrabold text-xs text-foreground uppercase">Dossier Section Settings</h3>
+                    <p className="text-[11px] text-black mt-0.5">Manage the Dossier table rows, descriptions, and redirecting links shown on the Home page.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const currentRows: DossierRow[] = settings.dossierRows?.length ? [...settings.dossierRows] : [...DEFAULT_DOSSIER_ROWS];
+                      currentRows.push({
+                        id: `dossier_${Date.now()}`,
+                        heading: "",
+                        description: "",
+                        links: [],
+                      });
+                      saveSettings({ ...settings, dossierRows: currentRows });
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#561C24] hover:bg-[#3D1218] text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Add Dossier Row
+                  </button>
+                </div>
+
+                <label className="block space-y-1 max-w-md">
+                  <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Dossier Section Heading</span>
+                  <input
+                    type="text"
+                    value={settings.dossierTitle ?? "Dossier"}
+                    onChange={(e) => saveSettings({ ...settings, dossierTitle: e.target.value })}
+                    placeholder="Dossier"
+                    className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                  />
+                </label>
+
+                <div className="space-y-4">
+                  {(settings.dossierRows?.length ? settings.dossierRows : DEFAULT_DOSSIER_ROWS).map((row, rIdx, allRows) => {
+                    const updateRow = (patch: Partial<DossierRow>) => {
+                      const next = allRows.map((r, i) => (i === rIdx ? { ...r, ...patch } : r));
+                      saveSettings({ ...settings, dossierRows: next });
+                    };
+                    const moveRow = (dir: -1 | 1) => {
+                      const target = rIdx + dir;
+                      if (target < 0 || target >= allRows.length) return;
+                      const next = [...allRows];
+                      [next[rIdx], next[target]] = [next[target], next[rIdx]];
+                      saveSettings({ ...settings, dossierRows: next });
+                    };
+                    const deleteRow = () => {
+                      const next = allRows.filter((_, i) => i !== rIdx);
+                      saveSettings({ ...settings, dossierRows: next });
+                    };
+                    return (
+                      <div key={row.id || rIdx} className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest font-mono">
+                            Row #{rIdx + 1} {row.heading ? `— ${row.heading}` : ""}
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              disabled={rIdx === 0}
+                              onClick={() => moveRow(-1)}
+                              className="px-2 py-1 rounded border border-border bg-background text-[10px] font-bold text-black disabled:opacity-40 cursor-pointer"
+                              title="Move Up"
+                            >
+                              ↑
+                            </button>
+                            <button
+                              type="button"
+                              disabled={rIdx === allRows.length - 1}
+                              onClick={() => moveRow(1)}
+                              className="px-2 py-1 rounded border border-border bg-background text-[10px] font-bold text-black disabled:opacity-40 cursor-pointer"
+                              title="Move Down"
+                            >
+                              ↓
+                            </button>
+                            <button
+                              type="button"
+                              onClick={deleteRow}
+                              className="p-1.5 rounded border border-border bg-background text-black hover:bg-red-50 hover:text-red-600 transition cursor-pointer"
+                              title="Delete Row"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          <label className="block space-y-1">
+                            <span className="text-4xs font-bold text-black uppercase">Row Heading (Profile Section)</span>
+                            <input
+                              type="text"
+                              value={row.heading}
+                              onChange={(e) => updateRow({ heading: e.target.value })}
+                              placeholder="e.g., Full Name"
+                              className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                            />
+                          </label>
+                          <label className="block space-y-1 sm:col-span-2">
+                            <span className="text-4xs font-bold text-black uppercase">Description (Detailed Information)</span>
+                            <textarea
+                              rows={2}
+                              value={row.description}
+                              onChange={(e) => updateRow({ description: e.target.value })}
+                              placeholder="Enter detailed information..."
+                              className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                            />
+                          </label>
+                        </div>
+
+                        <div className="space-y-2 pt-1">
+                          <div className="flex items-center justify-between">
+                            <span className="text-4xs font-bold text-black uppercase">Redirecting Links</span>
+                            <button
+                              type="button"
+                              onClick={() => updateRow({ links: [...(row.links || []), { label: "", url: "" }] })}
+                              className="inline-flex items-center gap-1 rounded border border-[#561C24] px-2 py-0.5 text-[10px] font-bold text-[#561C24] hover:bg-[#561C24] hover:text-white transition cursor-pointer"
+                            >
+                              <Plus className="h-3 w-3" /> Add Link
+                            </button>
+                          </div>
+                          {(row.links || []).map((lnk, lIdx) => (
+                            <div key={lIdx} className="grid gap-2 sm:grid-cols-[1fr_1fr_auto] items-center">
+                              <input
+                                type="text"
+                                value={lnk.label}
+                                onChange={(e) => {
+                                  const nextLinks = row.links.map((item, i) => (i === lIdx ? { ...item, label: e.target.value } : item));
+                                  updateRow({ links: nextLinks });
+                                }}
+                                placeholder="Link Label (e.g., Official Website)"
+                                className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                              />
+                              <input
+                                type="text"
+                                value={lnk.url}
+                                onChange={(e) => {
+                                  const nextLinks = row.links.map((item, i) => (i === lIdx ? { ...item, url: e.target.value } : item));
+                                  updateRow({ links: nextLinks });
+                                }}
+                                placeholder="Redirect URL (e.g., /research or https://...)"
+                                className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const nextLinks = row.links.filter((_, i) => i !== lIdx);
+                                  updateRow({ links: nextLinks });
+                                }}
+                                className="p-1.5 rounded border border-border bg-background text-black hover:bg-red-50 hover:text-red-600 transition cursor-pointer"
+                                title="Remove Link"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
             </div>
           )}
 
@@ -3456,6 +3953,171 @@ function Admin() {
                       ))}
                     </tbody>
                   </table>
+                </div>
+              </div>
+
+              {/* Dossier Section Settings */}
+              <div className="p-5 rounded-xl border border-border bg-card space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/40 pb-2">
+                  <div>
+                    <h3 className="font-extrabold text-xs text-foreground uppercase">Dossier Section Settings</h3>
+                    <p className="text-[11px] text-black mt-0.5">Manage the Dossier table rows, descriptions, and redirecting links shown on the Home page.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const currentRows: DossierRow[] = settings.dossierRows?.length ? [...settings.dossierRows] : [...DEFAULT_DOSSIER_ROWS];
+                      currentRows.push({
+                        id: `dossier_${Date.now()}`,
+                        heading: "",
+                        description: "",
+                        links: [],
+                      });
+                      saveSettings({ ...settings, dossierRows: currentRows });
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#561C24] hover:bg-[#3D1218] text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Add Dossier Row
+                  </button>
+                </div>
+
+                <label className="block space-y-1 max-w-md">
+                  <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Dossier Section Heading</span>
+                  <input
+                    type="text"
+                    value={settings.dossierTitle ?? "Dossier"}
+                    onChange={(e) => saveSettings({ ...settings, dossierTitle: e.target.value })}
+                    placeholder="Dossier"
+                    className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                  />
+                </label>
+
+                <div className="space-y-4">
+                  {(settings.dossierRows?.length ? settings.dossierRows : DEFAULT_DOSSIER_ROWS).map((row, rIdx, allRows) => {
+                    const updateRow = (patch: Partial<DossierRow>) => {
+                      const next = allRows.map((r, i) => (i === rIdx ? { ...r, ...patch } : r));
+                      saveSettings({ ...settings, dossierRows: next });
+                    };
+                    const moveRow = (dir: -1 | 1) => {
+                      const target = rIdx + dir;
+                      if (target < 0 || target >= allRows.length) return;
+                      const next = [...allRows];
+                      [next[rIdx], next[target]] = [next[target], next[rIdx]];
+                      saveSettings({ ...settings, dossierRows: next });
+                    };
+                    const deleteRow = () => {
+                      const next = allRows.filter((_, i) => i !== rIdx);
+                      saveSettings({ ...settings, dossierRows: next });
+                    };
+                    return (
+                      <div key={row.id || rIdx} className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest font-mono">
+                            Row #{rIdx + 1} {row.heading ? `— ${row.heading}` : ""}
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              disabled={rIdx === 0}
+                              onClick={() => moveRow(-1)}
+                              className="px-2 py-1 rounded border border-border bg-background text-[10px] font-bold text-black disabled:opacity-40 cursor-pointer"
+                              title="Move Up"
+                            >
+                              ↑
+                            </button>
+                            <button
+                              type="button"
+                              disabled={rIdx === allRows.length - 1}
+                              onClick={() => moveRow(1)}
+                              className="px-2 py-1 rounded border border-border bg-background text-[10px] font-bold text-black disabled:opacity-40 cursor-pointer"
+                              title="Move Down"
+                            >
+                              ↓
+                            </button>
+                            <button
+                              type="button"
+                              onClick={deleteRow}
+                              className="p-1.5 rounded border border-border bg-background text-black hover:bg-red-50 hover:text-red-600 transition cursor-pointer"
+                              title="Delete Row"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          <label className="block space-y-1">
+                            <span className="text-4xs font-bold text-black uppercase">Row Heading (Profile Section)</span>
+                            <input
+                              type="text"
+                              value={row.heading}
+                              onChange={(e) => updateRow({ heading: e.target.value })}
+                              placeholder="e.g., Full Name"
+                              className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                            />
+                          </label>
+                          <label className="block space-y-1 sm:col-span-2">
+                            <span className="text-4xs font-bold text-black uppercase">Description (Detailed Information)</span>
+                            <textarea
+                              rows={2}
+                              value={row.description}
+                              onChange={(e) => updateRow({ description: e.target.value })}
+                              placeholder="Enter detailed information..."
+                              className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                            />
+                          </label>
+                        </div>
+
+                        <div className="space-y-2 pt-1">
+                          <div className="flex items-center justify-between">
+                            <span className="text-4xs font-bold text-black uppercase">Redirecting Links</span>
+                            <button
+                              type="button"
+                              onClick={() => updateRow({ links: [...(row.links || []), { label: "", url: "" }] })}
+                              className="inline-flex items-center gap-1 rounded border border-[#561C24] px-2 py-0.5 text-[10px] font-bold text-[#561C24] hover:bg-[#561C24] hover:text-white transition cursor-pointer"
+                            >
+                              <Plus className="h-3 w-3" /> Add Link
+                            </button>
+                          </div>
+                          {(row.links || []).map((lnk, lIdx) => (
+                            <div key={lIdx} className="grid gap-2 sm:grid-cols-[1fr_1fr_auto] items-center">
+                              <input
+                                type="text"
+                                value={lnk.label}
+                                onChange={(e) => {
+                                  const nextLinks = row.links.map((item, i) => (i === lIdx ? { ...item, label: e.target.value } : item));
+                                  updateRow({ links: nextLinks });
+                                }}
+                                placeholder="Link Label (e.g., Official Website)"
+                                className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                              />
+                              <input
+                                type="text"
+                                value={lnk.url}
+                                onChange={(e) => {
+                                  const nextLinks = row.links.map((item, i) => (i === lIdx ? { ...item, url: e.target.value } : item));
+                                  updateRow({ links: nextLinks });
+                                }}
+                                placeholder="Redirect URL (e.g., /research or https://...)"
+                                className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const nextLinks = row.links.filter((_, i) => i !== lIdx);
+                                  updateRow({ links: nextLinks });
+                                }}
+                                className="p-1.5 rounded border border-border bg-background text-black hover:bg-red-50 hover:text-red-600 transition cursor-pointer"
+                                title="Remove Link"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
