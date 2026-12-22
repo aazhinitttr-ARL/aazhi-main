@@ -303,6 +303,22 @@ function TechnicalTrainingPage() {
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
 
   useEffect(() => {
+    const openForHash = (hash: string) => {
+      const clean = hash.replace(/^#/, "");
+      if (["coord", "pdp", "host", "internship"].includes(clean)) {
+        setActiveTopicId(clean);
+      }
+    };
+    if (window.location.hash) openForHash(window.location.hash);
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail?.hash) openForHash(detail.hash);
+    };
+    window.addEventListener("uwarl-open-section", handler);
+    return () => window.removeEventListener("uwarl-open-section", handler);
+  }, []);
+
+  useEffect(() => {
     if (tab) {
       let targetId: string = tab;
       if (tab === "coordinator") targetId = "coord";
