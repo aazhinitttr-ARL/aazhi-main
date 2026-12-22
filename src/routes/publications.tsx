@@ -663,6 +663,7 @@ function PublicationsPage() {
             
             let label = `${subtype} Publications`;
             if (subtype === "Book") label = "Books / Book Chapters";
+            else if (subtype === "Internship") label = "Publications through Internship";
             
             let icon = BookOpen;
             const accentClass = "text-black dark:text-white";

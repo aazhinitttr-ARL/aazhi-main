@@ -4443,9 +4443,9 @@ function Admin() {
                             className={`px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${pubSubtypeFilter === subtype
                                 ? "bg-[#561C24] text-white"
                                 : "bg-secondary/60 text-black hover:text-foreground"
-                              }`}
+                            }`}
                           >
-                            {subtype}
+                            {subtype === "Internship" ? "Publications through Internship" : subtype}
                           </button>
                         ))}
                         <button
