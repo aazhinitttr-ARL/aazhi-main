@@ -81,7 +81,7 @@ const NAV_ROW_2: NavItem[] = [
     subItems: [
       { label: "MoUs", hash: "mous" },
       { label: "Partner Institutions", hash: "institutions" },
-      { label: "Consultancy", hash: "consultancy" },
+      { label: "Consultancy", hash: "activities" },
     ],
   },
   { label: "Contact", to: "/contact" },
