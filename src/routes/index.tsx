@@ -1251,7 +1251,7 @@ function Home() {
       className="bg-white text-foreground min-h-screen transition-colors duration-300 font-semibold"
     >
       {/* 1. UNIFIED SPLIT-FADE HERO WITH RIGHT-SIDE BANNER VIDEO */}
-      <section className="relative overflow-hidden border-b border-border bg-white text-slate-900">
+      <section className="relative overflow-hidden border-b border-border bg-[#EFF6FB] text-slate-900">
         {/* Background Video / Image on Right Side */}
         {heroVid ? (
           <video
@@ -1260,23 +1260,23 @@ function Home() {
             loop
             muted
             playsInline
-            className="hidden md:block absolute inset-y-0 right-0 w-3/4 h-full object-cover object-[50%_25%]"
+            className="hidden md:block absolute inset-y-0 right-0 w-3/5 h-full object-cover object-[50%_25%]"
             style={{ zIndex: 0 }}
           />
         ) : heroBg ? (
           <div
-            className="hidden md:block absolute inset-y-0 right-0 w-3/4 h-full bg-cover bg-center"
+            className="hidden md:block absolute inset-y-0 right-0 w-3/5 h-full bg-cover bg-center"
             style={{ backgroundImage: `url(${heroBg})`, zIndex: 0 }}
           />
         ) : null}
 
-        {/* Smooth Feathered White Left-to-Right Fade */}
+        {/* Smooth Feathered Pastel Sea-Blue Left-to-Right Fade (no hard edge) */}
         <div
           className="hidden md:block absolute inset-0 pointer-events-none"
           style={{
             zIndex: 1,
             background:
-              "linear-gradient(to right, #ffffff 0%, #ffffff 42%, rgba(255, 255, 255, 0.7) 49%, rgba(255, 255, 255, 0) 56%)",
+              "linear-gradient(to right, #EFF6FB 0%, #EFF6FB 40%, rgba(239, 246, 251, 0.82) 48%, rgba(239, 246, 251, 0) 60%)",
           }}
         />
 
