@@ -5921,6 +5921,26 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
+                      <span className="text-[10px] font-bold text-black uppercase">Google Scholar URL</span>
+                      <input
+                        type="url"
+                        placeholder="https://scholar.google.com/..."
+                        value={settings.googleScholarUrl || ""}
+                        onChange={(e) => saveSettings({ ...settings, googleScholarUrl: e.target.value })}
+                        className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
+                      />
+                    </label>
+                    <label className="block space-y-1">
+                      <span className="text-[10px] font-bold text-black uppercase">Vidwan Profile URL</span>
+                      <input
+                        type="url"
+                        placeholder="https://vidwan.inflibnet.ac.in/profile/..."
+                        value={settings.vidwanUrl || ""}
+                        onChange={(e) => saveSettings({ ...settings, vidwanUrl: e.target.value })}
+                        className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
+                      />
+                    </label>
+                    <label className="block space-y-1">
                       <span className="text-[10px] font-bold text-black uppercase">Office Telephone Phone</span>
                       <input
                         type="text"

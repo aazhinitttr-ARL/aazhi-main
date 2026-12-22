@@ -154,6 +154,8 @@ export interface SiteSettings {
   siteName: string;
   siteDescription: string;
   contactEmail: string;
+  googleScholarUrl?: string;
+  vidwanUrl?: string;
   contactPhone: string;
   workingHours: string;
   footerContent: string;
