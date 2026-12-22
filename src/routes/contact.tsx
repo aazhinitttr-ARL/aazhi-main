@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { Mail, Phone, MapPin, Clock, ArrowRight, Map, Briefcase, GraduationCap, FileText } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, ArrowRight, Map, Briefcase, GraduationCap, FileText, Globe } from "lucide-react";
 import { useSiteSettings, DEFAULT_SETTINGS } from "@/lib/admin-store";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { PageHero } from "@/components/page-hero";
@@ -45,100 +45,146 @@ function ContactPage() {
 
       <div className="mx-auto max-w-4xl px-6 mt-12 space-y-16">
         
-        {/* Section 2 – Contact Information Cards (Teal Theme) */}
-        {(hasContent(settings.address) || hasContent(settings.contactEmail) || hasContent(settings.contactPhone) || hasContent(settings.workingHours)) && (
-          <section className="space-y-6">
-            <div className="text-center border-b border-border/40 pb-4">
-              <span className="text-5xs font-mono font-bold uppercase tracking-wider text-teal-500">Channels</span>
-              <h2 className="text-xl font-bold tracking-tight text-foreground mt-0.5 font-sans">Contact Information</h2>
+        {/* Section 2 – Contact Information Cards (2-Column Official + Profiles) */}
+        <section className="space-y-6">
+          <div className="text-center pb-2">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-teal-600">Channels</span>
+            <h2 className="text-2xl font-bold tracking-tight text-foreground mt-1 font-sans">Contact Information</h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {/* Left Card: Official Contact Details */}
+            <div className="rounded-xl border border-teal-500/30 border-t-4 border-t-teal-500 bg-card shadow-sm overflow-hidden">
+              <div className="bg-teal-50/70 dark:bg-teal-950/30 px-5 py-3.5 border-b border-teal-500/20 flex items-center gap-2.5">
+                <Mail className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0" />
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-foreground">
+                  Official Contact Details
+                </h3>
+              </div>
+              <div className="p-4 space-y-3">
+                <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
+                  <div className="h-9 w-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 shrink-0">
+                    <Mail className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-foreground block">Email</span>
+                    <a
+                      href={`mailto:${settings.contactEmail || "orl@nitttrc.ac.in"}`}
+                      className="text-xs text-text-secondary hover:text-teal-600 transition-colors break-all"
+                    >
+                      {settings.contactEmail || "orl@nitttrc.ac.in"}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
+                  <div className="h-9 w-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 shrink-0">
+                    <Phone className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-foreground block">Office Contact</span>
+                    <p className="text-xs text-text-secondary">
+                      {settings.contactPhone || "+91 44 2254 5400"}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
+                  <div className="h-9 w-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 shrink-0">
+                    <Clock className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-foreground block">Working Hours</span>
+                    <p className="text-xs text-text-secondary">
+                      {settings.workingHours || "Monday – Friday: 9:00 AM – 5:30 PM"}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
+                  <div className="h-9 w-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 shrink-0">
+                    <MapPin className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-foreground block">Postal Address</span>
+                    <p className="text-xs text-text-secondary leading-relaxed break-words">
+                      {settings.address || "Department of ECE, NITTTR Chennai, Taramani, Chennai, Tamil Nadu - 600113"}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* Address cards row: Postal + Additional side by side */}
-            {hasContent(settings.address) && (
-              <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
-                {/* Postal Address */}
-                <div className="p-5 rounded-2xl border border-border bg-card flex gap-4 hover:border-teal-500/35 shadow-xs hover:shadow-md hover:translate-y-[-4px] hover:scale-[1.015] transition-all duration-300 group select-none">
-                  <div className="h-10 w-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-500 shrink-0 shadow-xs">
-                    <MapPin className="h-5 w-5" />
+            {/* Right Card: Research & Professional Profiles */}
+            <div className="rounded-xl border border-blue-500/30 border-t-4 border-t-blue-500 bg-card shadow-sm overflow-hidden">
+              <div className="bg-blue-50/70 dark:bg-blue-950/30 px-5 py-3.5 border-b border-blue-500/20 flex items-center gap-2.5">
+                <Globe className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-foreground">
+                  Research &amp; Professional Profiles
+                </h3>
+              </div>
+              <div className="p-4 space-y-3">
+                <a
+                  href="https://www.linkedin.com/company/arl-nitttr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3 hover:border-blue-500/40 transition-colors"
+                >
+                  <div className="h-9 w-9 rounded-lg bg-blue-600/10 border border-blue-600/20 flex items-center justify-center text-blue-600 font-extrabold text-xs shrink-0">
+                    in
                   </div>
-                  <div className="space-y-1 font-sans min-w-0">
-                    <h3 className="font-bold text-foreground text-xs leading-snug group-hover:text-teal-500 transition-colors">
-                      Postal Address
-                    </h3>
-                    <p className="text-3xs text-text-secondary leading-relaxed pt-1 whitespace-pre-line break-words [overflow-wrap:anywhere]">
-                      {settings.address}
-                    </p>
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-foreground block">LinkedIn Profile</span>
+                    <span className="text-xs text-text-secondary break-all">
+                      linkedin.com/company/arl-nitttr
+                    </span>
+                  </div>
+                </a>
+
+                <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
+                  <div className="h-9 w-9 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-600 font-extrabold text-xs shrink-0">
+                    GS
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-foreground block">Google Scholar</span>
+                    <span className="text-xs text-text-secondary">
+                      Aazhi Research Lab, NITTTR Chennai
+                    </span>
                   </div>
                 </div>
 
-                {/* Additional Address (falls back to the postal address when not set) */}
-                <div className="p-5 rounded-2xl border border-border bg-card flex gap-4 hover:border-teal-500/35 shadow-xs hover:shadow-md hover:translate-y-[-4px] hover:scale-[1.015] transition-all duration-300 group select-none">
-                  <div className="h-10 w-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-500 shrink-0 shadow-xs">
-                    <MapPin className="h-5 w-5" />
+                <a
+                  href="https://www.researchgate.net/lab/Aazhi-Research-Lab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3 hover:border-emerald-500/40 transition-colors"
+                >
+                  <div className="h-9 w-9 rounded-lg bg-emerald-500 text-white flex items-center justify-center font-bold text-xs shrink-0">
+                    R<sup className="text-[8px]">G</sup>
                   </div>
-                  <div className="space-y-1 font-sans min-w-0">
-                    <h3 className="font-bold text-foreground text-xs leading-snug group-hover:text-teal-500 transition-colors">
-                      Additional Address
-                    </h3>
-                    <p className="text-3xs text-text-secondary leading-relaxed pt-1 whitespace-pre-line break-words [overflow-wrap:anywhere]">
-                      {settings.additionalAddress || settings.address}
-                    </p>
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-foreground block">ResearchGate ID</span>
+                    <span className="text-xs text-text-secondary break-all">
+                      researchgate.net/lab/Aazhi-Research-Lab
+                    </span>
+                  </div>
+                </a>
+
+                <div className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3">
+                  <div className="h-9 w-9 rounded-lg bg-slate-500/10 border border-slate-500/20 flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold text-xs shrink-0">
+                    ID
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-foreground block">Vidwan Profile ID</span>
+                    <span className="text-xs text-text-secondary">
+                      Vidwan ID: NITTTR-ARL / 246810
+                    </span>
                   </div>
                 </div>
               </div>
-            )}
-
-            {/* Email / Office Contact / Working Hours row */}
-            {(hasContent(settings.contactEmail) || hasContent(settings.contactPhone) || hasContent(settings.workingHours)) && (
-              <div className="grid gap-4 grid-cols-1 sm:grid-cols-3">
-                {/* Email Card */}
-                {hasContent(settings.contactEmail) && (
-                  <div className="p-5 rounded-2xl border border-border bg-card flex items-center gap-3.5 hover:border-teal-500/35 shadow-xs hover:shadow-md hover:translate-y-[-4px] hover:scale-[1.015] transition-all duration-300 group select-none">
-                    <div className="h-9 w-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-500 shrink-0 shadow-xs">
-                      <Mail className="h-4.5 w-4.5" />
-                    </div>
-                    <div className="min-w-0">
-                      <span className="text-5xs uppercase tracking-wider text-text-muted block font-semibold">Email</span>
-                      <a href={`mailto:${settings.contactEmail}`} className="text-xs font-bold text-foreground hover:text-teal-500 transition-colors break-all">
-                        {settings.contactEmail}
-                      </a>
-                    </div>
-                  </div>
-                )}
-
-                {/* Phone Card */}
-                {hasContent(settings.contactPhone) && (
-                  <div className="p-5 rounded-2xl border border-border bg-card flex items-center gap-3.5 hover:border-teal-500/35 shadow-xs hover:shadow-md hover:translate-y-[-4px] hover:scale-[1.015] transition-all duration-300 group select-none">
-                    <div className="h-9 w-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-500 shrink-0 shadow-xs">
-                      <Phone className="h-4.5 w-4.5" />
-                    </div>
-                    <div className="min-w-0">
-                      <span className="text-5xs uppercase tracking-wider text-text-muted block font-semibold">Office Contact</span>
-                      <p className="text-xs font-mono font-bold text-foreground leading-none">
-                        {settings.contactPhone}
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {/* Working Hours Card */}
-                {hasContent(settings.workingHours) && (
-                  <div className="p-5 rounded-2xl border border-border bg-card flex items-center gap-3.5 hover:border-teal-500/35 shadow-xs hover:shadow-md hover:translate-y-[-4px] hover:scale-[1.015] transition-all duration-300 group select-none">
-                    <div className="h-9 w-9 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-500 shrink-0 shadow-xs">
-                      <Clock className="h-4.5 w-4.5" />
-                    </div>
-                    <div className="min-w-0">
-                      <span className="text-5xs uppercase tracking-wider text-text-muted block font-semibold">Working Hours</span>
-                      <p className="text-xs font-sans font-bold text-foreground leading-none">
-                        {settings.workingHours}
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </section>
-        )}
+            </div>
+          </div>
+        </section>
 
         {/* Section 3 – Lab Location */}
         {hasContent(mapEmbedUrl) && (
