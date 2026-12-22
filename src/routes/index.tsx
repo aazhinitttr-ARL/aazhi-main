@@ -1276,6 +1276,17 @@ function Home() {
           style={{ zIndex: 1 }}
         />
 
+        {/* NITTTR Logo at Top-Right Corner */}
+        {isValidLogo(settings.institutionLogo) && (
+          <div className="hidden sm:flex absolute top-5 right-6 z-20 h-16 sm:h-20 lg:h-24 w-auto select-none pointer-events-none items-center justify-end">
+            <img
+              src={resolveAssetUrl(settings.institutionLogo)}
+              alt={settings.institutionLogoAlt || "NITTTR Chennai Logo"}
+              className="h-full w-auto object-contain drop-shadow-sm"
+            />
+          </div>
+        )}
+
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-10 md:py-14">
           <div className="max-w-2xl space-y-6">
             {/* Top Row: Profile Photo + Name & Title */}
@@ -1352,6 +1363,16 @@ function Home() {
               >
                 Contact Me
               </Link>
+              <button
+                type="button"
+                onClick={async () => {
+                  const data = exportSiteBackup();
+                  await exportProfileCvToWord(data, "sakthivel_murugan_cv");
+                }}
+                className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs uppercase px-4 py-2.5 transition-colors cursor-pointer select-none"
+              >
+                <Download className="h-4 w-4" /> Download CV
+              </button>
             </div>
           </div>
         </div>
