@@ -1250,31 +1250,26 @@ function Home() {
     <div
       className="bg-white text-foreground min-h-screen transition-colors duration-300 font-semibold"
     >
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO VIDEO / IMAGE BANNER */}
       <section 
-        className="relative overflow-hidden border-b border-border bg-[#F2F3F5] text-slate-900 pt-20 md:pt-16 pb-24 md:pb-32 px-6"
-        style={heroBg ? { backgroundImage: `linear-gradient(to bottom, rgba(242, 243, 245, 0.85), rgba(242, 243, 245, 0.95)), url(${heroBg})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}}
+        className="relative overflow-hidden bg-[#0A192F] h-[260px] sm:h-[340px] md:h-[400px]"
+        style={heroBg ? { backgroundImage: `url(${heroBg})`, backgroundSize: 'cover', backgroundPosition: 'center 25%' } : {}}
       >
-
         {heroVid && (
-          <>
-            <video 
-              src={heroVid}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="absolute inset-0 w-full h-full object-cover"
-              style={{ zIndex: 0 }}
-            />
-            <div 
-              className="absolute inset-0 bg-linear-to-b from-[#020712]/75 via-[#060D1E]/85 to-[#0A192F]/95" 
-              style={{ zIndex: 0 }}
-            />
-          </>
+          <video 
+            src={heroVid}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover object-[50%_25%]"
+            style={{ zIndex: 0 }}
+          />
         )}
-        <div className="light-caustics" />
-        <HeroCanvas />
+      </section>
+
+      {/* 1B. HERO CONTENT MOVED BELOW BANNER */}
+      <section className="relative border-b border-border bg-[#F2F3F5] text-slate-900 py-14 md:py-16 px-6">
         {isValidLogo(settings.institutionLogo) && (
           <div className="relative mx-auto mb-4 lg:mb-0 lg:mx-0 lg:absolute lg:top-6 lg:left-6 z-20 h-20 sm:h-24 lg:h-32 max-w-40 sm:max-w-50 lg:max-w-75 w-auto select-none pointer-events-none flex items-center justify-center lg:justify-start">
             <img
@@ -1295,87 +1290,78 @@ function Home() {
         )}
         <div className="relative mx-auto max-w-[1200px] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 z-10">
           <div className="order-1 flex-1 max-w-2xl text-center flex flex-col items-center">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl leading-tight drop-shadow-md mb-3">
-            {settings.heroName
-              || (typeof settings.heroTitle === "object" ? settings.heroTitle.en : settings.heroTitle)
-              || "Dr. S. Sakthivel Murugan"}
-          </h1>
-          {(settings.heroDesignation || settings.heroDepartment || settings.heroInstitution) && (
-            <div className="space-y-1.5 mb-2 text-white">
-              {settings.heroDesignation && (
-                <p className="text-lg sm:text-xl md:text-2xl font-semibold text-white tracking-wide">
-                  {settings.heroDesignation}
-                </p>
-              )}
-              {settings.heroDepartment && (
-                <p className="text-base sm:text-lg md:text-xl text-white tracking-wide">
-                  {settings.heroDepartment}
-                </p>
-              )}
-              {settings.heroInstitution && (
-                <p className="text-base sm:text-lg md:text-xl font-medium text-white tracking-wide">
-                  {settings.heroInstitution}
-                </p>
-              )}
-            </div>
-          )}
-          <div className="mt-8 w-full max-w-3xl border-t border-white/30 pt-6 text-center text-white">
-            <p className="text-base md:text-lg text-white leading-relaxed font-semibold whitespace-pre-line text-justify">
-              {settings.heroSubtitle || `Aazhi Research Laboratory, National Institute of Technical Teachers Training and Research (NITTTR), Chennai.\nA Pioneering Center for Ocean Engineering, Underwater Acoustics & Marine Technology`}
-            </p>
-            <p className="mt-5 text-base md:text-lg text-white leading-relaxed max-w-3xl mx-auto font-semibold whitespace-pre-line text-justify">
-              {typeof settings.heroDescription === "object" ? settings.heroDescription.en || "" : settings.heroDescription || "The Aazhi Research Laboratory (ARL) at NITTTR Chennai is dedicated to advancing underwater acoustics, ocean engineering, marine sensing technologies, and subsea exploration systems through research, innovation, technical training, and field validation."}
-            </p>
-
-           {settings.heroPhoto && (
-  <div className="mt-8 flex justify-center md:hidden">
-    <img
-      src={resolveAssetUrl(settings.heroPhoto)}
-      alt={settings.heroPhotoAlt || settings.heroName || "Profile photo"}
-      className="h-48 w-48 sm:h-56 sm:w-56 rounded-2xl border-2 border-sky-500/30 object-cover shadow-2xl"
-    />
-  </div>
-)}
-
-            {(settings.heroPrimaryBtnText || settings.heroSecondaryBtnText) && (
-              <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
-                {settings.heroPrimaryBtnText && (
-                  <Link
-                    to={settings.heroPrimaryBtnLink || "/research"}
-                    className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0B2545] hover:bg-[#0B2545]/90 text-white font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
-                  >
-                    {settings.heroPrimaryBtnText} <ArrowRight className="h-4 w-4" />
-                  </Link>
+            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl leading-tight mb-3">
+              {settings.heroName
+                || (typeof settings.heroTitle === "object" ? settings.heroTitle.en : settings.heroTitle)
+                || "Dr. S. Sakthivel Murugan"}
+            </h1>
+            {(settings.heroDesignation || settings.heroDepartment || settings.heroInstitution) && (
+              <div className="space-y-1.5 mb-2 text-slate-800">
+                {settings.heroDesignation && (
+                  <p className="text-lg sm:text-xl md:text-2xl font-semibold text-slate-800 tracking-wide">
+                    {settings.heroDesignation}
+                  </p>
                 )}
-                {settings.heroSecondaryBtnText && (
-                  <Link
-                    to={settings.heroSecondaryBtnLink || "/contact"}
-                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-slate-50 text-[#0F172A] font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
-                  >
-                    {settings.heroSecondaryBtnText}
-                  </Link>
+                {settings.heroDepartment && (
+                  <p className="text-base sm:text-lg md:text-xl text-slate-700 tracking-wide">
+                    {settings.heroDepartment}
+                  </p>
                 )}
-                <button
-                  type="button"
-                  onClick={async () => {
-                    const data = exportSiteBackup();
-                    await exportProfileCvToWord(data, "sakthivel_murugan_cv");
-                  }}
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-slate-50 text-[#0F172A] font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
-                >
-                  <Download className="h-4 w-4" /> Download CV
-                </button>
+                {settings.heroInstitution && (
+                  <p className="text-base sm:text-lg md:text-xl font-medium text-slate-700 tracking-wide">
+                    {settings.heroInstitution}
+                  </p>
+                )}
               </div>
             )}
-
+            <div className="mt-6 w-full max-w-3xl border-t border-slate-300 pt-6 text-center text-slate-800">
+              <p className="text-base md:text-lg text-slate-800 leading-relaxed font-semibold whitespace-pre-line text-justify">
+                {settings.heroSubtitle || `Aazhi Research Laboratory, National Institute of Technical Teachers Training and Research (NITTTR), Chennai.\nA Pioneering Center for Ocean Engineering, Underwater Acoustics & Marine Technology`}
+              </p>
+              <p className="mt-5 text-base md:text-lg text-slate-700 leading-relaxed max-w-3xl mx-auto font-semibold whitespace-pre-line text-justify">
+                {typeof settings.heroDescription === "object"
+                  ? settings.heroDescription.en || ""
+                  : settings.heroDescription ||
+                    "The Aazhi Research Laboratory (ARL) at NITTTR Chennai is dedicated to advancing underwater acoustics, ocean engineering, marine sensing technologies, and subsea exploration systems through research, innovation, technical training, and field validation."}
+              </p>
+              {(settings.heroPrimaryBtnText || settings.heroSecondaryBtnText) && (
+                <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
+                  {settings.heroPrimaryBtnText && (
+                    <Link
+                      to={settings.heroPrimaryBtnLink || "/research"}
+                      className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0B2545] hover:bg-[#0B2545]/90 text-white font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
+                    >
+                      {settings.heroPrimaryBtnText} <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  )}
+                  {settings.heroSecondaryBtnText && (
+                    <Link
+                      to={settings.heroSecondaryBtnLink || "/contact"}
+                      className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-slate-50 text-[#0F172A] font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
+                    >
+                      {settings.heroSecondaryBtnText}
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const data = exportSiteBackup();
+                      await exportProfileCvToWord(data, "sakthivel_murugan_cv");
+                    }}
+                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-slate-50 text-[#0F172A] font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
+                  >
+                    <Download className="h-4 w-4" /> Download CV
+                  </button>
+                </div>
+              )}
             </div>
           </div>
           {settings.heroPhoto && (
-            <div className="hidden md:block order-2 shrink-0">
+            <div className="order-2 shrink-0 flex flex-col items-center">
               <img
                 src={resolveAssetUrl(settings.heroPhoto)}
                 alt={settings.heroPhotoAlt || settings.heroName || "Profile photo"}
-                className="h-36 w-36 sm:h-44 sm:w-44 lg:h-60 lg:w-60 rounded-md border border-[#E2E8F0] object-cover"
+                className="h-48 w-48 sm:h-56 sm:w-56 lg:h-60 lg:w-60 rounded-md border border-[#E2E8F0] object-cover shadow-sm"
               />
             </div>
           )}
@@ -1480,23 +1466,57 @@ function Home() {
                       {row.description && <span>{row.description} </span>}
                       {(row.links || [])
                         .filter((lnk) => lnk.label?.trim() && lnk.url?.trim())
-                        .map((lnk, lIdx) =>
-                          lnk.url.startsWith("/") ? (
-                            <Link key={lIdx} to={lnk.url as any} className="text-sky-700 hover:underline font-medium mr-2">
+                        .map((lnk, lIdx) => {
+                          const rawUrl = lnk.url.trim();
+                          let isExternal = true;
+                          let toPath = "/";
+                          let hashVal = "";
+
+                          if (rawUrl.startsWith("/")) {
+                            isExternal = false;
+                            const [pathPart, hashPart] = rawUrl.split("#");
+                            toPath = pathPart || "/";
+                            hashVal = hashPart || "";
+                          } else {
+                            try {
+                              const parsed = new URL(rawUrl);
+                              const host = parsed.hostname.toLowerCase();
+                              const isSameSite =
+                                (typeof window !== "undefined" && parsed.origin === window.location.origin) ||
+                                host === "sakthivelmurugan.com" ||
+                                host === "www.sakthivelmurugan.com" ||
+                                host === "localhost";
+                              if (isSameSite) {
+                                isExternal = false;
+                                toPath = parsed.pathname || "/";
+                                hashVal = parsed.hash.replace(/^#/, "");
+                              }
+                            } catch {
+                              // Keep as external if URL parsing fails
+                            }
+                          }
+
+                          return !isExternal ? (
+                            <Link
+                              key={lIdx}
+                              to={toPath as any}
+                              hash={hashVal || undefined}
+                              className="text-sky-700 hover:underline font-medium mr-2"
+                            >
                               [{lnk.label}]
                             </Link>
                           ) : (
                             <a
                               key={lIdx}
-                              href={lnk.url}
+                              href={rawUrl}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="text-sky-700 hover:underline font-medium mr-2"
                             >
                               [{lnk.label}]
                             </a>
-                          )
-                        )}
+                          );
+                        })}
                     </td>
                   </tr>
                 ))}

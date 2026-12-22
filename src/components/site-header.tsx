@@ -55,7 +55,7 @@ const NAV_ROW_1: NavItem[] = [
 
 const NAV_ROW_2: NavItem[] = [
   {
-    label: "Academics",
+    label: "Academic Roles & Activities",
     to: "/academic-activities",
     subItems: [
       { label: "Post Graduate Courses (M.Tech)", hash: "pg" },
@@ -161,9 +161,9 @@ function MainNav() {
   const cornerLogoUrl = settings.navCornerLogo ? resolveAssetUrl(settings.navCornerLogo, "image") : "";
 
   return (
-    <div className="relative flex min-w-0 flex-1 items-center">
+    <div className="relative flex min-w-0 flex-1 items-center justify-center">
       {(cornerLogoUrl || settings.navCornerTitle) && (
-        <Link to="/" className="mr-3 flex shrink-0 items-center gap-2 pr-2 border-r border-border/50">
+        <Link to="/" className="mr-auto flex shrink-0 items-center gap-2 pr-2 border-r border-border/50">
           {cornerLogoUrl && (
             <img
               src={cornerLogoUrl}
@@ -190,7 +190,7 @@ function MainNav() {
       {/* Scrollable link row with hover dropdowns */}
       <div
         ref={scrollRef}
-        className="flex flex-nowrap items-center gap-0.5 overflow-x-auto lg:overflow-visible scroll-smooth px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mr-auto flex flex-nowrap items-center gap-0.5 overflow-x-auto lg:overflow-visible scroll-smooth px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {ALL_NAV.map((item) => (
           <div key={item.to} className="relative group shrink-0">
@@ -203,7 +203,14 @@ function MainNav() {
                   "whitespace-nowrap rounded-lg px-2 py-1.5 text-[10.5px] font-bold uppercase tracking-wide bg-sky-500/10 text-sky-700 dark:text-sky-300 inline-flex items-center gap-0.5",
               }}
             >
-              {item.label}
+              {item.label === "Academic Roles & Activities" ? (
+                <span className="flex flex-col items-center leading-tight text-center">
+                  <span>Academic Roles &amp;</span>
+                  <span>Activities</span>
+                </span>
+              ) : (
+                item.label
+              )}
               {item.subItems && item.subItems.length > 0 && (
                 <ChevronDown className="h-3 w-3 opacity-60 transition-transform group-hover:rotate-180" />
               )}
@@ -247,7 +254,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-[1000] border-b border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-2 sm:py-3">
+      <div className="flex w-full items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-3 sm:py-4">
         {/* Mobile/Tablet hamburger + brand */}
         <div className="flex lg:hidden items-center gap-2 min-w-0">
           <button
@@ -269,7 +276,7 @@ export function SiteHeader() {
         </div>
 
         {/* Desktop navigation (unchanged) */}
-        <nav aria-label="Main navigation" className="hidden lg:flex min-w-0 flex-1">
+        <nav aria-label="Main navigation" className="hidden lg:flex min-w-0 flex-1 justify-center">
           <MainNav />
         </nav>
 
@@ -306,7 +313,14 @@ export function SiteHeader() {
                         "flex-1 py-2 px-2 text-xs font-bold uppercase tracking-wide text-[#0284C7] bg-sky-50 rounded-md",
                     }}
                   >
-                    {item.label}
+                    {item.label === "Academic Roles & Activities" ? (
+                <span className="flex flex-col items-center leading-tight text-center">
+                  <span>Academic Roles &amp;</span>
+                  <span>Activities</span>
+                </span>
+              ) : (
+                item.label
+              )}
                   </Link>
                   {hasSubs && (
                     <button

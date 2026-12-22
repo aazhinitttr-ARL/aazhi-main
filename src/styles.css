@@ -700,3 +700,8 @@
   color: rgba(255, 255, 255, 0.95) !important;
 }
 
+
+/* Ensure anchor/hash navigation leaves room for the sticky header so section titles stay visible */
+[id] {
+  scroll-margin-top: 6rem;
+}
