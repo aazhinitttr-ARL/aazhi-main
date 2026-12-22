@@ -251,6 +251,7 @@ function AcademicTable({
 
 function AcademicActivitiesPage() {
   const settings = useSiteSettings();
+  const pgCourses = useDatasetRecords("academic-pg-courses", []) as any[];
   const { tab } = Route.useSearch();
   const records = useRecords();
 
@@ -447,6 +448,71 @@ function AcademicActivitiesPage() {
               <ArrowUpDown className="h-3.5 w-3.5" />
               Sort by Date ({sortDesc ? "Newest first" : "Oldest first"})
             </button>
+          </div>
+        </div>
+
+        {/* Post Graduate Courses (M.Tech) + Responsibilities 2-Column Grid */}
+        <div className="grid gap-6 lg:grid-cols-2 items-start">
+          <AcademicTable
+            title="Post Graduate Courses (M.Tech)"
+            id="pg-courses"
+            icon={GraduationCap}
+            accentClass="text-indigo-600 dark:text-indigo-400"
+            borderClass="border-indigo-500/30"
+            items={pgCourses}
+            headers={["Year", "Subject Name", "Subject Code", "Programme", "Semester", "No. of Students"]}
+            renderRow={(r) => (
+              <>
+                <td className="px-3 py-2.5 text-xs tabular-nums">{r.year || r.date || "—"}</td>
+                <td className="px-3 py-2.5 text-xs font-semibold">{r.subjectName || r.title || "—"}</td>
+                <td className="px-3 py-2.5 text-xs font-mono">{r.subjectCode || "—"}</td>
+                <td className="px-3 py-2.5 text-xs">{r.programme || "—"}</td>
+                <td className="px-3 py-2.5 text-xs">{r.semester || "—"}</td>
+                <td className="px-3 py-2.5 text-xs tabular-nums">{r.studentsCount || r.students || "—"}</td>
+              </>
+            )}
+          />
+
+          <div
+            id="responsibilities"
+            className="rounded-xl border border-indigo-500/30 bg-card p-6 shadow-xs space-y-4"
+          >
+            <div className="flex items-center justify-center gap-2 border-b-2 border-indigo-500/60 pb-3">
+              <GraduationCap className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+              <h3 className="text-lg font-bold text-foreground">Responsibilities</h3>
+            </div>
+            <p className="text-xs text-text-secondary leading-relaxed">
+              Key roles, academic stewardship, and leadership responsibilities within NITTTR Aazhi Research Laboratory and postgraduate engineering programs.
+            </p>
+            <ul className="space-y-3 text-xs">
+              <li className="space-y-1">
+                <div className="font-bold text-foreground flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-600 shrink-0" />
+                  Academic Leadership &amp; Mentorship
+                </div>
+                <p className="text-text-secondary pl-3.5 leading-relaxed">
+                  Leading postgraduate research, supervising M.Tech thesis projects, and guiding students in advanced research methodologies and laboratory experiments.
+                </p>
+              </li>
+              <li className="space-y-1">
+                <div className="font-bold text-foreground flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-600 shrink-0" />
+                  Research Lab Oversight
+                </div>
+                <p className="text-text-secondary pl-3.5 leading-relaxed">
+                  Managing state-of-the-art laboratory equipment, research project timelines, industry collaborations, and technical publication reviews.
+                </p>
+              </li>
+              <li className="space-y-1">
+                <div className="font-bold text-foreground flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-600 shrink-0" />
+                  Curriculum &amp; Institutional Duties
+                </div>
+                <p className="text-text-secondary pl-3.5 leading-relaxed">
+                  Contributing to curriculum design, coordinating training workshops, academic committee service, and fostering innovation in engineering education.
+                </p>
+              </li>
+            </ul>
           </div>
         </div>
 
