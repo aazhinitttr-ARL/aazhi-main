@@ -16,7 +16,6 @@ import {
   Users,
   Briefcase,
   Award,
-  Users,
   BookOpen,
   Calendar,
   Clock,
