@@ -112,14 +112,18 @@ export function SmartDocImport() {
       const data = await res.json();
       setParseSource(data.source || "rule_based");
 
+      const safeList = (key: string, seed: any[] = []) => {
+        const res = getDatasetRecords(key, Array.isArray(seed) ? seed : []);
+        return Array.isArray(res) ? res : [];
+      };
       const existingTitles = new Set<string>();
       [
-        ...getDatasetRecords("repo-records", []),
-        ...getDatasetRecords("research-projects", DATA_SEEDS["research-projects"]),
-        ...getDatasetRecords("training-coord", DATA_SEEDS["training-coord"]),
-        ...getDatasetRecords("academic-talks", DATA_SEEDS["academic-talks"]),
-        ...getDatasetRecords("people-faculty", DATA_SEEDS["people-faculty"]),
-        ...getDatasetRecords("collaborations-mous", DATA_SEEDS["collaborations-mous"]),
+        ...safeList("repo-records", []),
+        ...safeList("research-projects", DATA_SEEDS["research-projects"]),
+        ...safeList("training-coord", DATA_SEEDS["training-coord"]),
+        ...safeList("academic-talks", DATA_SEEDS["academic-talks"]),
+        ...safeList("people-faculty", DATA_SEEDS["people-faculty"]),
+        ...safeList("collaborations-mous", DATA_SEEDS["collaborations-mous"]),
       ].forEach((r: any) => {
         const n = normalizeTitle(r.title || r.name || "");
         if (n) existingTitles.add(n);
