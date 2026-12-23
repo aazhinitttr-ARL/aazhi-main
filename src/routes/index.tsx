@@ -1307,7 +1307,7 @@ function Home() {
                   {settings.heroName || "Dr. S. Sakthivel Murugan"}
                 </h1>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7A1328]/30 bg-[#7A1328]/5 px-3 py-1 text-xs font-bold text-[#7A1328]">
-                  ★ {settings.heroBadge || "Professor & Dean (Academics)"}
+                  ★ {settings.heroBadge || "Dean & Professor (Academics)"}
                 </span>
               </div>
             </div>
@@ -1380,173 +1380,173 @@ function Home() {
 
       {/* Legacy hero container hidden */}
       {false && (
-      <section className="relative border-b border-border bg-[#F2F3F5] text-slate-900 py-14 md:py-16 px-6">
-        {isValidLogo(settings.institutionLogo) && (
-          <div className="relative mx-auto mb-4 lg:mb-0 lg:mx-0 lg:absolute lg:top-6 lg:left-6 z-20 h-20 sm:h-24 lg:h-32 max-w-40 sm:max-w-50 lg:max-w-75 w-auto select-none pointer-events-none flex items-center justify-center lg:justify-start">
-            <img
-              src={resolveAssetUrl(settings.institutionLogo)}
-              alt={settings.institutionLogoAlt || "NITTTR Chennai Logo"}
-              className="h-full w-auto object-contain"
-            />
-          </div>
-        )}
-        {isValidLogo(settings.websiteLogo) && (
-          <div className="hidden xl:flex absolute top-8 right-10 z-20 h-24 max-w-60 w-auto select-none pointer-events-none items-center justify-center">
-            <img
-              src={resolveAssetUrl(settings.websiteLogo)}
-              alt={settings.websiteLogoAlt || "ARL Website Logo"}
-              className="h-full w-auto object-contain"
-            />
-          </div>
-        )}
-        <div className="relative mx-auto max-w-[1200px] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 z-10">
-          <div className="order-1 flex-1 max-w-2xl text-center flex flex-col items-center">
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl leading-tight mb-3">
-              {settings.heroName
-                || (typeof settings.heroTitle === "object" ? settings.heroTitle.en : settings.heroTitle)
-                || "Dr. S. Sakthivel Murugan"}
-            </h1>
-            {(settings.heroDesignation || settings.heroDepartment || settings.heroInstitution) && (
-              <div className="space-y-1.5 mb-2 text-slate-800">
-                {settings.heroDesignation && (
-                  <p className="text-lg sm:text-xl md:text-2xl font-semibold text-slate-800 tracking-wide">
-                    {settings.heroDesignation}
-                  </p>
-                )}
-                {settings.heroDepartment && (
-                  <p className="text-base sm:text-lg md:text-xl text-slate-700 tracking-wide">
-                    {settings.heroDepartment}
-                  </p>
-                )}
-                {settings.heroInstitution && (
-                  <p className="text-base sm:text-lg md:text-xl font-medium text-slate-700 tracking-wide">
-                    {settings.heroInstitution}
-                  </p>
-                )}
-              </div>
-            )}
-            <div className="mt-6 w-full max-w-3xl border-t border-slate-300 pt-6 text-center text-slate-800">
-              <p className="text-base md:text-lg text-slate-800 leading-relaxed font-semibold whitespace-pre-line text-justify">
-                {settings.heroSubtitle || `Aazhi Research Laboratory, National Institute of Technical Teachers Training and Research (NITTTR), Chennai.\nA Pioneering Center for Ocean Engineering, Underwater Acoustics & Marine Technology`}
-              </p>
-              <p className="mt-5 text-base md:text-lg text-slate-700 leading-relaxed max-w-3xl mx-auto font-semibold whitespace-pre-line text-justify">
-                {typeof settings.heroDescription === "object"
-                  ? settings.heroDescription.en || ""
-                  : settings.heroDescription ||
-                    "The Aazhi Research Laboratory (ARL) at NITTTR Chennai is dedicated to advancing underwater acoustics, ocean engineering, marine sensing technologies, and subsea exploration systems through research, innovation, technical training, and field validation."}
-              </p>
-              {(settings.heroPrimaryBtnText || settings.heroSecondaryBtnText) && (
-                <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
-                  {settings.heroPrimaryBtnText && (
-                    <Link
-                      to={settings.heroPrimaryBtnLink || "/research"}
-                      className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0B2545] hover:bg-[#0B2545]/90 text-white font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
-                    >
-                      {settings.heroPrimaryBtnText} <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  )}
-                  {settings.heroSecondaryBtnText && (
-                    <Link
-                      to={settings.heroSecondaryBtnLink || "/contact"}
-                      className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-slate-50 text-[#0F172A] font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
-                    >
-                      {settings.heroSecondaryBtnText}
-                    </Link>
-                  )}
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      const data = exportSiteBackup();
-                      await exportProfileCvToWord(data, "sakthivel_murugan_cv");
-                    }}
-                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-slate-50 text-[#0F172A] font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
-                  >
-                    <Download className="h-4 w-4" /> Download CV
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-          {settings.heroPhoto && (
-            <div className="order-2 shrink-0 flex flex-col items-center">
+        <section className="relative border-b border-border bg-[#F2F3F5] text-slate-900 py-14 md:py-16 px-6">
+          {isValidLogo(settings.institutionLogo) && (
+            <div className="relative mx-auto mb-4 lg:mb-0 lg:mx-0 lg:absolute lg:top-6 lg:left-6 z-20 h-20 sm:h-24 lg:h-32 max-w-40 sm:max-w-50 lg:max-w-75 w-auto select-none pointer-events-none flex items-center justify-center lg:justify-start">
               <img
-                src={resolveAssetUrl(settings.heroPhoto)}
-                alt={settings.heroPhotoAlt || settings.heroName || "Profile photo"}
-                className="h-48 w-48 sm:h-56 sm:w-56 lg:h-60 lg:w-60 rounded-md border border-[#E2E8F0] object-cover shadow-sm"
+                src={resolveAssetUrl(settings.institutionLogo)}
+                alt={settings.institutionLogoAlt || "NITTTR Chennai Logo"}
+                className="h-full w-auto object-contain"
               />
             </div>
           )}
-        </div>
-      </section>
+          {isValidLogo(settings.websiteLogo) && (
+            <div className="hidden xl:flex absolute top-8 right-10 z-20 h-24 max-w-60 w-auto select-none pointer-events-none items-center justify-center">
+              <img
+                src={resolveAssetUrl(settings.websiteLogo)}
+                alt={settings.websiteLogoAlt || "ARL Website Logo"}
+                className="h-full w-auto object-contain"
+              />
+            </div>
+          )}
+          <div className="relative mx-auto max-w-[1200px] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 z-10">
+            <div className="order-1 flex-1 max-w-2xl text-center flex flex-col items-center">
+              <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl leading-tight mb-3">
+                {settings.heroName
+                  || (typeof settings.heroTitle === "object" ? settings.heroTitle.en : settings.heroTitle)
+                  || "Dr. S. Sakthivel Murugan"}
+              </h1>
+              {(settings.heroDesignation || settings.heroDepartment || settings.heroInstitution) && (
+                <div className="space-y-1.5 mb-2 text-slate-800">
+                  {settings.heroDesignation && (
+                    <p className="text-lg sm:text-xl md:text-2xl font-semibold text-slate-800 tracking-wide">
+                      {settings.heroDesignation}
+                    </p>
+                  )}
+                  {settings.heroDepartment && (
+                    <p className="text-base sm:text-lg md:text-xl text-slate-700 tracking-wide">
+                      {settings.heroDepartment}
+                    </p>
+                  )}
+                  {settings.heroInstitution && (
+                    <p className="text-base sm:text-lg md:text-xl font-medium text-slate-700 tracking-wide">
+                      {settings.heroInstitution}
+                    </p>
+                  )}
+                </div>
+              )}
+              <div className="mt-6 w-full max-w-3xl border-t border-slate-300 pt-6 text-center text-slate-800">
+                <p className="text-base md:text-lg text-slate-800 leading-relaxed font-semibold whitespace-pre-line text-justify">
+                  {settings.heroSubtitle || `Aazhi Research Laboratory, National Institute of Technical Teachers Training and Research (NITTTR), Chennai.\nA Pioneering Center for Ocean Engineering, Underwater Acoustics & Marine Technology`}
+                </p>
+                <p className="mt-5 text-base md:text-lg text-slate-700 leading-relaxed max-w-3xl mx-auto font-semibold whitespace-pre-line text-justify">
+                  {typeof settings.heroDescription === "object"
+                    ? settings.heroDescription.en || ""
+                    : settings.heroDescription ||
+                    "The Aazhi Research Laboratory (ARL) at NITTTR Chennai is dedicated to advancing underwater acoustics, ocean engineering, marine sensing technologies, and subsea exploration systems through research, innovation, technical training, and field validation."}
+                </p>
+                {(settings.heroPrimaryBtnText || settings.heroSecondaryBtnText) && (
+                  <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
+                    {settings.heroPrimaryBtnText && (
+                      <Link
+                        to={settings.heroPrimaryBtnLink || "/research"}
+                        className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0B2545] hover:bg-[#0B2545]/90 text-white font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
+                      >
+                        {settings.heroPrimaryBtnText} <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    )}
+                    {settings.heroSecondaryBtnText && (
+                      <Link
+                        to={settings.heroSecondaryBtnLink || "/contact"}
+                        className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-slate-50 text-[#0F172A] font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
+                      >
+                        {settings.heroSecondaryBtnText}
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const data = exportSiteBackup();
+                        await exportProfileCvToWord(data, "sakthivel_murugan_cv");
+                      }}
+                      className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-slate-50 text-[#0F172A] font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
+                    >
+                      <Download className="h-4 w-4" /> Download CV
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+            {settings.heroPhoto && (
+              <div className="order-2 shrink-0 flex flex-col items-center">
+                <img
+                  src={resolveAssetUrl(settings.heroPhoto)}
+                  alt={settings.heroPhotoAlt || settings.heroName || "Profile photo"}
+                  className="h-48 w-48 sm:h-56 sm:w-56 lg:h-60 lg:w-60 rounded-md border border-[#E2E8F0] object-cover shadow-sm"
+                />
+              </div>
+            )}
+          </div>
+        </section>
       )}
 
       {/* 2. ABOUT ARL SECTION — moved to the Research & Facilities page; hidden on home */}
       {false && (
-      <section className="mx-auto max-w-6xl px-6 py-16" id="about">
-        <div className="grid gap-12 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="h-0.5 w-8 bg-accent"></span>
-              <span className="text-xs font-bold uppercase tracking-widest text-accent">
-                About the Laboratory
-              </span>
+        <section className="mx-auto max-w-6xl px-6 py-16" id="about">
+          <div className="grid gap-12 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-7 flex flex-col justify-center">
+              <div className="flex items-center gap-2 mb-4">
+                <span className="h-0.5 w-8 bg-accent"></span>
+                <span className="text-xs font-bold uppercase tracking-widest text-accent">
+                  About the Laboratory
+                </span>
+              </div>
+              <h2 className="text-3xl font-bold text-foreground tracking-tight mb-5">
+                {settings.aboutLabTitle || "Advancing Deep-Ocean Exploration"}
+              </h2>
+              <div className="space-y-4 text-sm md:text-base text-text-secondary leading-relaxed">
+                <p className="whitespace-pre-line">
+                  {settings.aboutLabDesc || "The Aazhi Research Laboratory (ARL) is a multidisciplinary research facility focused on underwater acoustics, ocean observation, subsea systems, marine instrumentation, and technical education."}
+                </p>
+                {!settings.aboutLabDesc && (
+                  <ul className="space-y-2.5 text-xs md:text-sm text-text-secondary pl-1 mt-4">
+                    <li className="flex items-start gap-2.5">
+                      <span className="text-accent text-sm mt-0.5">•</span>
+                      <span>Supports capacity building, educators' training, and defense consultancies.</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="text-accent text-sm mt-0.5">•</span>
+                      <span>Fosters post-graduate academic research and mechanical deployment trials.</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="text-accent text-sm mt-0.5">•</span>
+                      <span>Established in 2015 and currently operating in the ECE Department at NITTTR Chennai.</span>
+                    </li>
+                  </ul>
+                )}
+              </div>
             </div>
-            <h2 className="text-3xl font-bold text-foreground tracking-tight mb-5">
-              {settings.aboutLabTitle || "Advancing Deep-Ocean Exploration"}
-            </h2>
-            <div className="space-y-4 text-sm md:text-base text-text-secondary leading-relaxed">
-              <p className="whitespace-pre-line">
-                {settings.aboutLabDesc || "The Aazhi Research Laboratory (ARL) is a multidisciplinary research facility focused on underwater acoustics, ocean observation, subsea systems, marine instrumentation, and technical education."}
-              </p>
-              {!settings.aboutLabDesc && (
-                <ul className="space-y-2.5 text-xs md:text-sm text-text-secondary pl-1 mt-4">
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-accent text-sm mt-0.5">•</span>
-                    <span>Supports capacity building, educators' training, and defense consultancies.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-accent text-sm mt-0.5">•</span>
-                    <span>Fosters post-graduate academic research and mechanical deployment trials.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-accent text-sm mt-0.5">•</span>
-                    <span>Established in 2015 and currently operating in the ECE Department at NITTTR Chennai.</span>
-                  </li>
-                </ul>
-              )}
-            </div>
-          </div>
- 
-          <div className="lg:col-span-5 flex">
-            <div className="w-full rounded-2xl border border-border bg-card p-6 relative overflow-hidden shadow-sm flex flex-col justify-between">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-2xl pointer-events-none"></div>
-              <div>
-                <div className="flex items-center gap-3 border-b border-border pb-3 mb-4">
-                  <Info className="h-5 w-5 text-accent" />
-                  <h3 className="text-sm font-bold text-foreground tracking-wide">
-                    Key Laboratory Facts
-                  </h3>
-                </div>
-                <div className="mb-3 flex items-start gap-2.5 rounded-lg border-l-2 border-sky-500 bg-sky-500/5 px-3 py-2.5">
-                  <Waves className="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
-                  <p className="text-xs font-normal leading-relaxed text-sky-900 dark:text-sky-200">
-                    Towards achieving excellence in Sustainable Development Goals (SDG), particularly Life Below Water.
-                  </p>
-                </div>
-                <div className="mb-4 border-b border-border"></div>
-                <div className="space-y-3">
-                  {sortedFacts.map((fact, fIdx) => (
-                    <div key={fact.id || fIdx} className={`flex justify-between items-start ${fIdx < sortedFacts.length - 1 ? 'border-b border-border/40 pb-2' : ''} text-xs`}>
-                      <span className="text-text-muted font-semibold">{fact.title}</span>
-                      <span className="font-bold text-foreground text-right ml-2">{fact.value}</span>
-                    </div>
-                  ))}
+
+            <div className="lg:col-span-5 flex">
+              <div className="w-full rounded-2xl border border-border bg-card p-6 relative overflow-hidden shadow-sm flex flex-col justify-between">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-2xl pointer-events-none"></div>
+                <div>
+                  <div className="flex items-center gap-3 border-b border-border pb-3 mb-4">
+                    <Info className="h-5 w-5 text-accent" />
+                    <h3 className="text-sm font-bold text-foreground tracking-wide">
+                      Key Laboratory Facts
+                    </h3>
+                  </div>
+                  <div className="mb-3 flex items-start gap-2.5 rounded-lg border-l-2 border-sky-500 bg-sky-500/5 px-3 py-2.5">
+                    <Waves className="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
+                    <p className="text-xs font-normal leading-relaxed text-sky-900 dark:text-sky-200">
+                      Towards achieving excellence in Sustainable Development Goals (SDG), particularly Life Below Water.
+                    </p>
+                  </div>
+                  <div className="mb-4 border-b border-border"></div>
+                  <div className="space-y-3">
+                    {sortedFacts.map((fact, fIdx) => (
+                      <div key={fact.id || fIdx} className={`flex justify-between items-start ${fIdx < sortedFacts.length - 1 ? 'border-b border-border/40 pb-2' : ''} text-xs`}>
+                        <span className="text-text-muted font-semibold">{fact.title}</span>
+                        <span className="font-bold text-foreground text-right ml-2">{fact.value}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
       )}
 
       {/* 2B. COMPREHENSIVE ACADEMIC BIODATA & DOSSIER */}
@@ -1642,7 +1642,7 @@ function Home() {
       <section
         className="relative mx-auto max-w-6xl px-6 py-16"
         id="research-focus"
-       
+
       >
         <div className="grid gap-10 lg:grid-cols-2 items-stretch">
           {/* RESEARCH FOCUS AREAS (2x2) - RIGHT ON DESKTOP */}
