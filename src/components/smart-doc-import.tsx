@@ -441,33 +441,63 @@ export function SmartDocImport() {
             </div>
           </div>
 
-          {/* Category Tabs */}
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setActiveTab("all")}
-              className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
-                activeTab === "all" ? "bg-[#1E3A6D] text-white" : "bg-secondary text-foreground"
-              }`}
-            >
-              All ({items.length})
-            </button>
-            {(Object.keys(CATEGORY_LABELS) as CategoryKey[]).map((cat) => {
-              const count = items.filter((i) => i.category === cat).length;
-              if (count === 0) return null;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveTab(cat)}
-                  className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
-                    activeTab === cat ? "bg-[#1E3A6D] text-white" : "bg-secondary text-foreground"
-                  }`}
-                >
-                  {CATEGORY_LABELS[cat]} ({count})
-                </button>
-              );
-            })}
+          {/* Category Tabs + Select/Deselect All */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setActiveTab("all")}
+                className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
+                  activeTab === "all" ? "bg-[#1E3A6D] text-white" : "bg-secondary text-foreground"
+                }`}
+              >
+                All ({items.length})
+              </button>
+              {(Object.keys(CATEGORY_LABELS) as CategoryKey[]).map((cat) => {
+                const count = items.filter((i) => i.category === cat).length;
+                if (count === 0) return null;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveTab(cat)}
+                    className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
+                      activeTab === cat ? "bg-[#1E3A6D] text-white" : "bg-secondary text-foreground"
+                    }`}
+                  >
+                    {CATEGORY_LABELS[cat]} ({count})
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() =>
+                  setItems((prev) =>
+                    prev.map((x) =>
+                      activeTab === "all" || x.category === activeTab ? { ...x, selected: true } : x,
+                    ),
+                  )
+                }
+                className="px-2.5 py-1 rounded-md border border-border bg-background hover:bg-secondary text-[11px] font-bold text-foreground cursor-pointer"
+              >
+                Select All
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setItems((prev) =>
+                    prev.map((x) =>
+                      activeTab === "all" || x.category === activeTab ? { ...x, selected: false } : x,
+                    ),
+                  )
+                }
+                className="px-2.5 py-1 rounded-md border border-border bg-background hover:bg-secondary text-[11px] font-bold text-foreground cursor-pointer"
+              >
+                Deselect All
+              </button>
+            </div>
           </div>
 
           {/* Editable Records List (Grouped by Section) */}
