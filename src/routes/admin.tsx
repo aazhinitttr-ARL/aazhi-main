@@ -6394,27 +6394,27 @@ function Admin() {
                   const mode = /online/i.test(title) ? "Online" : "Contact";
                   if (sub.includes("resource")) {
                     setEditingItem({
-                      key: "training-pdp",
+                      key: "repo-records",
                       isNew: true,
-                      data: { title, institution: "NITTTR Chennai", code: "", duration: date, role: "Resource Person", mode, date },
+                      data: { type: "pdp", title, organization: "NITTTR Chennai", code: "", duration: date, role: "Resource Person", mode, date, attachments: [] },
                     });
                   } else if (sub.includes("internship")) {
                     setEditingItem({
-                      key: "training-internship",
+                      key: "repo-records",
                       isNew: true,
-                      data: { name: title, college: "", duration: date, status: "Completed" },
+                      data: { type: "internship", title, organization: "", duration: date, mode, date, attachments: [] },
                     });
                   } else if (sub.includes("host")) {
                     setEditingItem({
-                      key: "training-host",
+                      key: "repo-records",
                       isNew: true,
-                      data: { title, institution: "NITTTR Chennai", date, description: raw },
+                      data: { type: "host", title, organization: "NITTTR Chennai", date, summary: raw, attachments: [] },
                     });
                   } else {
                     setEditingItem({
-                      key: "training-coord",
+                      key: "repo-records",
                       isNew: true,
-                      data: { title, institution: "NITTTR Chennai", code: "", duration: date, role: "Coordinator", mode, date },
+                      data: { type: "training", title, organization: "NITTTR Chennai", code: "", duration: date, role: "Coordinator", mode, date, attachments: [] },
                     });
                   }
                 } else if (item.category === "academics") {
