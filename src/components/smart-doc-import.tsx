@@ -246,24 +246,48 @@ export function SmartDocImport() {
         return;
       }
 
-      // 1. Publications & Awards -> repo-records
-      const repoRecs = getDatasetRecords("repo-records", []);
+      const safeList = (key: string, seed: any[] = []) => {
+        const res = getDatasetRecords(key, Array.isArray(seed) ? seed : []);
+        return Array.isArray(res) ? res : [];
+      };
+
+      // 1. Publications, Awards & Academics -> repo-records (used by /publications, /awards, /academic-activities)
+      const repoRecs = safeList("repo-records", (DATA_SEEDS as any)["repo-records"] || []);
       const newRepo: any[] = [];
       approved
-        .filter((i) => i.category === "publications" || i.category === "awards")
+        .filter((i) => i.category === "publications" || i.category === "awards" || i.category === "academics")
         .forEach((i, idx) => {
-          newRepo.push({
-            id: `${i.category}-imp-${Date.now()}-${idx}`,
-            type: i.category === "publications" ? "publication" : "award",
-            subtype: i.subtype || "Journal",
-            category: i.awardCategory || "faculty",
-            title: i.title,
-            authors: i.authors || "",
-            journal: i.journal || "",
-            recipient: i.recipient || "",
-            organization: i.organization || "",
-            date: i.date || "",
-          });
+          if (i.category === "academics") {
+            const low = i.title.toLowerCase();
+            const acadType = low.includes("doctoral committee")
+              ? "dc"
+              : low.includes("board of studies")
+                ? "bos"
+                : low.includes("workshop")
+                  ? "workshop"
+                  : "talk";
+            newRepo.push({
+              id: `acad-imp-${Date.now()}-${idx}`,
+              type: acadType,
+              title: i.title,
+              organization: i.institution || "",
+              date: i.date || "",
+              summary: i.description || i.raw_text || "",
+            });
+          } else {
+            newRepo.push({
+              id: `${i.category}-imp-${Date.now()}-${idx}`,
+              type: i.category === "publications" ? "publication" : "award",
+              subtype: i.subtype || "Journal",
+              category: i.awardCategory || "faculty",
+              title: i.title,
+              authors: i.authors || "",
+              journal: i.journal || "",
+              recipient: i.recipient || "",
+              organization: i.organization || "",
+              date: i.date || "",
+            });
+          }
           savedCount++;
         });
       if (newRepo.length > 0) {
@@ -289,37 +313,41 @@ export function SmartDocImport() {
         savedCount += newProj.length;
       }
 
-      // 3. Training -> training-coord
-      const trnRecs = getDatasetRecords("training-coord", DATA_SEEDS["training-coord"]);
-      const newTrn = approved
+      // 3. Training -> route to training-coord / training-pdp / training-host / training-internship
+      const trainingGroups: Record<string, any[]> = {
+        "training-coord": [],
+        "training-pdp": [],
+        "training-host": [],
+        "training-internship": [],
+      };
+      approved
         .filter((i) => i.category === "training")
-        .map((i, idx) => ({
-          id: `trn-imp-${Date.now()}-${idx}`,
-          title: i.title,
-          venue: i.venue || "",
-          date: i.date || "",
-          description: i.description || i.raw_text || "",
-        }));
-      if (newTrn.length > 0) {
-        saveDatasetRecords("training-coord", [...newTrn, ...trnRecs]);
-        savedCount += newTrn.length;
-      }
+        .forEach((i, idx) => {
+          const sub = String(i.subSection || "").toLowerCase();
+          const targetKey = sub.includes("resource")
+            ? "training-pdp"
+            : sub.includes("internship")
+              ? "training-internship"
+              : sub.includes("host")
+                ? "training-host"
+                : "training-coord";
+          trainingGroups[targetKey].push({
+            id: `trn-imp-${Date.now()}-${idx}`,
+            title: i.title,
+            venue: i.venue || "",
+            date: i.date || "",
+            description: i.description || i.raw_text || "",
+          });
+          savedCount++;
+        });
+      Object.entries(trainingGroups).forEach(([key, list]) => {
+        if (list.length > 0) {
+          const existing = getDatasetRecords(key, (DATA_SEEDS as any)[key] || []);
+          saveDatasetRecords(key, [...list, ...existing]);
+        }
+      });
 
-      // 4. Academics -> academic-talks
-      const acadRecs = getDatasetRecords("academic-talks", DATA_SEEDS["academic-talks"]);
-      const newAcad = approved
-        .filter((i) => i.category === "academics")
-        .map((i, idx) => ({
-          id: `acad-imp-${Date.now()}-${idx}`,
-          title: i.title,
-          institution: i.institution || "",
-          date: i.date || "",
-          description: i.description || i.raw_text || "",
-        }));
-      if (newAcad.length > 0) {
-        saveDatasetRecords("academic-talks", [...newAcad, ...acadRecs]);
-        savedCount += newAcad.length;
-      }
+      // 4. Academics already saved to repo-records above for /academic-activities
 
       // 5. People -> people-faculty
       const pplRecs = getDatasetRecords("people-faculty", DATA_SEEDS["people-faculty"]);
@@ -364,9 +392,11 @@ export function SmartDocImport() {
       };
       saveDatasetRecords("smart-import-history", [historyEntry, ...importHistory.slice(0, 19)]);
 
-      toast.success(`Saved ${savedCount} approved record(s) to the database.`);
+      toast.success(`Updated successfully! Saved ${savedCount} record(s).`);
       setItems([]);
       setSelectedFile(null);
+    } catch (err: any) {
+      toast.error(`Updation failed: ${err?.message || "Could not save records."}`);
     } finally {
       setSaving(false);
     }
@@ -426,9 +456,8 @@ export function SmartDocImport() {
           const f = e.dataTransfer.files?.[0];
           if (f) processFile(f);
         }}
-        className={`rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
-          dragActive ? "border-[#1E3A6D] bg-[#EEF3FA]/60" : "border-border bg-secondary/10"
-        }`}
+        className={`rounded-xl border-2 border-dashed p-6 text-center transition-colors ${dragActive ? "border-[#1E3A6D] bg-[#EEF3FA]/60" : "border-border bg-secondary/10"
+          }`}
       >
         {selectedFile ? (
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs">
@@ -511,118 +540,169 @@ export function SmartDocImport() {
             </div>
           </div>
 
-          {/* Category Tabs */}
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setActiveTab("all")}
-              className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
-                activeTab === "all" ? "bg-[#1E3A6D] text-white" : "bg-secondary text-foreground"
-              }`}
-            >
-              All ({items.length})
-            </button>
-            {(Object.keys(CATEGORY_LABELS) as CategoryKey[]).map((cat) => {
-              const count = items.filter((i) => i.category === cat).length;
-              if (count === 0) return null;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveTab(cat)}
-                  className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
-                    activeTab === cat ? "bg-[#1E3A6D] text-white" : "bg-secondary text-foreground"
+          {/* Category Tabs + Select/Deselect All */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setActiveTab("all")}
+                className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${activeTab === "all" ? "bg-[#1E3A6D] text-white" : "bg-secondary text-foreground"
                   }`}
-                >
-                  {CATEGORY_LABELS[cat]} ({count})
-                </button>
-              );
-            })}
+              >
+                All ({items.length})
+              </button>
+              {(Object.keys(CATEGORY_LABELS) as CategoryKey[]).map((cat) => {
+                const count = items.filter((i) => i.category === cat).length;
+                if (count === 0) return null;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveTab(cat)}
+                    className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${activeTab === cat ? "bg-[#1E3A6D] text-white" : "bg-secondary text-foreground"
+                      }`}
+                  >
+                    {CATEGORY_LABELS[cat]} ({count})
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() =>
+                  setItems((prev) =>
+                    prev.map((x) =>
+                      activeTab === "all" || x.category === activeTab ? { ...x, selected: true } : x,
+                    ),
+                  )
+                }
+                className="px-2.5 py-1 rounded-md border border-border bg-background hover:bg-secondary text-[11px] font-bold text-foreground cursor-pointer"
+              >
+                Select All
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setItems((prev) =>
+                    prev.map((x) =>
+                      activeTab === "all" || x.category === activeTab ? { ...x, selected: false } : x,
+                    ),
+                  )
+                }
+                className="px-2.5 py-1 rounded-md border border-border bg-background hover:bg-secondary text-[11px] font-bold text-foreground cursor-pointer"
+              >
+                Deselect All
+              </button>
+            </div>
           </div>
 
-          {/* Editable Records List */}
-          <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
-            {visibleItems.map((item) => (
-              <div key={item._uid} className="rounded-lg border border-border p-3 space-y-2 bg-background">
-                <div className="flex flex-wrap items-center gap-2">
-                  <input
-                    type="checkbox"
-                    checked={item.selected}
-                    onChange={(e) =>
-                      setItems((prev) =>
-                        prev.map((x) => (x._uid === item._uid ? { ...x, selected: e.target.checked } : x)),
-                      )
-                    }
-                  />
-                  <select
-                    value={item.category}
-                    onChange={(e) =>
-                      setItems((prev) =>
-                        prev.map((x) =>
-                          x._uid === item._uid ? { ...x, category: e.target.value as CategoryKey } : x,
-                        ),
-                      )
-                    }
-                    className="rounded border border-border bg-secondary/30 px-2 py-1 text-[11px] font-semibold"
-                  >
-                    {(Object.keys(CATEGORY_LABELS) as CategoryKey[]).map((c) => (
-                      <option key={c} value={c}>
-                        {CATEGORY_LABELS[c]}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    type="text"
-                    value={item.title}
-                    onChange={(e) =>
-                      setItems((prev) =>
-                        prev.map((x) => (x._uid === item._uid ? { ...x, title: e.target.value } : x)),
-                      )
-                    }
-                    className="flex-1 min-w-[200px] rounded border border-border px-2 py-1 text-xs font-semibold"
-                  />
-                  <input
-                    type="text"
-                    value={item.date || ""}
-                    placeholder="Year"
-                    onChange={(e) =>
-                      setItems((prev) =>
-                        prev.map((x) => (x._uid === item._uid ? { ...x, date: e.target.value } : x)),
-                      )
-                    }
-                    className="w-20 rounded border border-border px-2 py-1 text-xs"
-                  />
-                  {item.duplicate_status !== "new" && (
-                    <span className="inline-flex items-center gap-1 rounded bg-amber-500/15 text-amber-700 px-2 py-0.5 text-[10px] font-bold">
-                      <AlertTriangle className="h-3 w-3" />
-                      {item.duplicate_status === "exact_duplicate" ? "Exact Duplicate" : "Possible Duplicate"}
+          {/* Editable Records List (Grouped by Section) */}
+          <div className="space-y-4 max-h-[520px] overflow-y-auto pr-1">
+            {(activeTab === "all"
+              ? (Object.keys(CATEGORY_LABELS) as CategoryKey[]).filter((cat) =>
+                items.some((i) => i.category === cat),
+              )
+              : [activeTab]
+            ).map((cat) => {
+              const catItems = visibleItems.filter((i) => i.category === cat);
+              if (catItems.length === 0) return null;
+              return (
+                <div key={cat} className="rounded-xl border border-border bg-secondary/10 p-3 space-y-2">
+                  <div className="flex items-center justify-between px-1 pb-1 border-b border-border/60">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#1E3A6D]">
+                      {CATEGORY_LABELS[cat]} ({catItems.length})
                     </span>
-                  )}
-                  {item.source_page && (
-                    <span className="text-[10px] text-text-muted font-mono">p.{item.source_page}</span>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setExpandedRaw(expandedRaw === item._uid ? null : item._uid)}
-                    className="text-[11px] text-sky-600 hover:underline cursor-pointer"
-                  >
-                    Raw
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setItems((prev) => prev.filter((x) => x._uid !== item._uid))}
-                    className="p-1 text-text-muted hover:text-destructive cursor-pointer"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+                  </div>
+                  {catItems.map((item) => (
+                    <div key={item._uid} className="rounded-lg border border-border p-3 space-y-2 bg-background">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={item.selected}
+                          onChange={(e) =>
+                            setItems((prev) =>
+                              prev.map((x) => (x._uid === item._uid ? { ...x, selected: e.target.checked } : x)),
+                            )
+                          }
+                        />
+                        <select
+                          value={item.category}
+                          onChange={(e) =>
+                            setItems((prev) =>
+                              prev.map((x) =>
+                                x._uid === item._uid ? { ...x, category: e.target.value as CategoryKey } : x,
+                              ),
+                            )
+                          }
+                          className="rounded border border-border bg-secondary/30 px-2 py-1 text-[11px] font-semibold"
+                        >
+                          {(Object.keys(CATEGORY_LABELS) as CategoryKey[]).map((c) => (
+                            <option key={c} value={c}>
+                              {CATEGORY_LABELS[c]}
+                            </option>
+                          ))}
+                        </select>
+                        {item.subSection && (
+                          <span className="inline-flex items-center rounded bg-[#EEF3FA] border border-[#C5D3E8] text-[#1E3A6D] px-2 py-0.5 text-[10px] font-bold">
+                            {item.subSection}
+                          </span>
+                        )}
+                        <input
+                          type="text"
+                          value={item.title}
+                          onChange={(e) =>
+                            setItems((prev) =>
+                              prev.map((x) => (x._uid === item._uid ? { ...x, title: e.target.value } : x)),
+                            )
+                          }
+                          className="flex-1 min-w-[200px] rounded border border-border px-2 py-1 text-xs font-semibold"
+                        />
+                        <input
+                          type="text"
+                          value={item.date || ""}
+                          placeholder="Year"
+                          onChange={(e) =>
+                            setItems((prev) =>
+                              prev.map((x) => (x._uid === item._uid ? { ...x, date: e.target.value } : x)),
+                            )
+                          }
+                          className="w-20 rounded border border-border px-2 py-1 text-xs"
+                        />
+                        {item.duplicate_status !== "new" && (
+                          <span className="inline-flex items-center gap-1 rounded bg-amber-500/15 text-amber-700 px-2 py-0.5 text-[10px] font-bold">
+                            <AlertTriangle className="h-3 w-3" />
+                            {item.duplicate_status === "exact_duplicate" ? "Exact Duplicate" : "Possible Duplicate"}
+                          </span>
+                        )}
+                        {item.source_page && (
+                          <span className="text-[10px] text-text-muted font-mono">p.{item.source_page}</span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setExpandedRaw(expandedRaw === item._uid ? null : item._uid)}
+                          className="text-[11px] text-sky-600 hover:underline cursor-pointer"
+                        >
+                          Raw
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setItems((prev) => prev.filter((x) => x._uid !== item._uid))}
+                          className="p-1 text-text-muted hover:text-destructive cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      {expandedRaw === item._uid && item.raw_text && (
+                        <p className="text-[11px] text-text-muted bg-secondary/20 p-2 rounded border border-border/50">
+                          {item.raw_text}
+                        </p>
+                      )}
+                    </div>
+                  ))}
                 </div>
-                {expandedRaw === item._uid && item.raw_text && (
-                  <p className="text-[11px] text-text-muted bg-secondary/20 p-2 rounded border border-border/50">
-                    {item.raw_text}
-                  </p>
-                )}
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
