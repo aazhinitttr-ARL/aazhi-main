@@ -1019,11 +1019,22 @@ export async function exportProfileCvToWord(
   addSubList("Field Activities & Ocean Deployments", fieldActivities, fmtSimpleText);
   addSubList("Major Lab Equipment", equipmentList, fmtSimpleText);
 
-  addSection("Publications");
-  addSubList("Books Authored", booksAuthored, fmtPubText);
-  addSubList("Textbooks Reviewed", booksReviewed, fmtPubText);
-  addSubList("Refereed Journal Articles", journalPubs, fmtPubText);
-  addSubList("Refereed Conference Papers", confPubs, fmtPubText);
+  const otherPubs = rawPubs.filter(
+    (p) =>
+      !booksAuthored.includes(p) &&
+      !booksReviewed.includes(p) &&
+      !journalPubs.includes(p) &&
+      !confPubs.includes(p)
+  );
+
+  if (booksAuthored.length + booksReviewed.length + journalPubs.length + confPubs.length + otherPubs.length > 0) {
+    addSection("Publications");
+    addSubList("Books Authored", booksAuthored, fmtPubText);
+    addSubList("Textbooks Reviewed", booksReviewed, fmtPubText);
+    addSubList("Refereed Journal Articles", journalPubs, fmtPubText);
+    addSubList("Refereed Conference Papers", confPubs, fmtPubText);
+    addSubList("Other Publications", otherPubs, fmtPubText);
+  }
 
   if (eduList.length > 0) {
     addSection("Educational Qualifications");

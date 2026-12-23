@@ -153,9 +153,6 @@ export interface SiteSettings {
   navCornerLogo?: string;
   navCornerTitle?: string;
   navCornerSubtitle?: string;
-  adminHeaderLogo?: string;
-  adminHeaderTitle?: string;
-  adminHeaderSubtitle?: string;
   siteName: string;
   siteDescription: string;
   contactEmail: string;
@@ -341,7 +338,8 @@ function getStoredData<T>(key: string, fallback: T[]): T[] {
       } catch (err) {
         if (err instanceof SyntaxError) {
           console.error(`[LocalStorage Corruption] Corrupted JSON detected for key: ${dbKey}`, err);
-          alert(`Warning: Local storage data for '${dbKey}' is corrupted. Falling back to default data.`);
+          console.warn(`Warning: Local storage data for '${dbKey}' is corrupted. Falling back to default data.`);
+          try { localStorage.removeItem(dbKey); } catch {}
         }
         throw err;
       }
@@ -1123,7 +1121,8 @@ export function getSettings(): SiteSettings {
       } catch (err) {
         if (err instanceof SyntaxError) {
           console.error(`[LocalStorage Corruption] Corrupted JSON detected for key: ${key}`, err);
-          alert(`Warning: Local storage data for '${key}' is corrupted. Falling back to default site settings.`);
+          console.warn(`Warning: Local storage data for '${key}' is corrupted. Falling back to default site settings.`);
+          try { localStorage.removeItem(key); } catch {}
         }
         throw err;
       }
@@ -1311,7 +1310,8 @@ export function exportSiteBackup(): string {
     "home-facts",
     "media-library",
     "publication-carousel-groups",
-    "publication-carousel-items"
+    "publication-carousel-items",
+    "records"
   ];
   
   keys.forEach(key => {
@@ -1413,7 +1413,8 @@ export function resetSiteToDefaults(): void {
     "repo-records-v3",
     "repo-carousels-v1",
     "publication-carousel-groups",
-    "publication-carousel-items"
+    "publication-carousel-items",
+    "records"
   ];
   keys.forEach(k => {
     localStorage.removeItem(`uwarl-db-${k}`);

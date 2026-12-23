@@ -146,117 +146,117 @@ function PublicationTable({
         </div>
       </div>
 
-      {/* Mobile Card View (fits 100% width, no horizontal scroll) */}
-      <div className="mt-4 space-y-3 md:hidden">
-        {pagedItems.map((item) => {
-          const venue = item.journal || item.conference || item.publisher || item.venue || "";
-          const pubUrl = item.link || item.url || "";
-          return (
-            <div
-              key={item.id}
-              className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3.5 space-y-2"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center rounded bg-zinc-950 text-white dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-bold tabular-nums">
-                  {item.date || "—"}
-                </span>
-                {pubUrl && (
-                  <a
-                    href={pubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline"
-                  >
-                    View <ExternalLink className="h-3 w-3" />
-                  </a>
-                )}
-              </div>
-              <h4 className="text-xs font-bold text-foreground leading-snug break-words">
-                {item.title}
-              </h4>
-              {item.authors && (
-                <p className="text-[11px] italic text-muted-foreground leading-snug break-words">
-                  {highlightAuthor(item.authors)}
-                </p>
-              )}
-              {venue && (
-                <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-snug break-words pt-0.5 border-t border-zinc-100 dark:border-zinc-800/80">
-                  {venue}
-                </p>
-              )}
-            </div>
-          );
-        })}
-        {pagedItems.length === 0 && (
-          <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-10 text-center text-xs text-zinc-500 dark:text-zinc-400">
-            No publications match the current filters.
-          </div>
-        )}
-      </div>
-
-      {/* Desktop Table View */}
-      <div className="hidden md:block mt-4 w-full max-w-full overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="bg-zinc-950 text-white dark:bg-zinc-900 border-b border-zinc-800">
-              {headers.map((h) => (
-                <th key={h} className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-white">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
-            {pagedItems.map((item) => (
-              <tr
-                key={item.id}
-                className="hover:bg-zinc-100/80 dark:hover:bg-zinc-900/60 transition-colors"
-              >
-                {renderRow(item)}
-              </tr>
-            ))}
-            {pagedItems.length === 0 && (
-              <tr>
-                <td
-                  colSpan={headers.length}
-                  className="px-4 py-10 text-center text-xs text-zinc-500 dark:text-zinc-400"
-                >
-                  No publications match the current filters.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      {totalPages > 1 && (
-        <div className="mt-4 flex items-center justify-between gap-3 text-xs text-muted-foreground pt-1">
-          <span>
-            Showing {(page - 1) * pageSize + 1}–
-            {Math.min(page * pageSize, items.length)} of {items.length}
-          </span>
-          <div className="flex items-center gap-1">
-            <button
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={page === 1}
-              className="inline-flex items-center gap-1 rounded border border-border bg-background px-2.5 py-1 disabled:opacity-40 hover:bg-accent hover:text-accent-foreground transition cursor-pointer select-none"
-            >
-              <ChevronLeft className="h-3.5 w-3.5" /> Prev
-            </button>
-            <span className="px-2 tabular-nums">
-              Page {page} / {totalPages}
+  {/* Mobile Card View (fits 100% width, no horizontal scroll) */ }
+  <div className="mt-4 space-y-3 md:hidden">
+    {pagedItems.map((item) => {
+      const venue = item.journal || item.conference || item.publisher || item.venue || "";
+      const pubUrl = item.link || item.url || "";
+      return (
+        <div
+          key={item.id}
+          className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3.5 space-y-2"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center rounded bg-zinc-950 text-white dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-bold tabular-nums">
+              {item.date || "—"}
             </span>
-            <button
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={page === totalPages}
-              className="inline-flex items-center gap-1 rounded border border-border bg-background px-2.5 py-1 disabled:opacity-40 hover:bg-accent hover:text-accent-foreground transition cursor-pointer select-none"
-            >
-              Next <ChevronRight className="h-3.5 w-3.5" />
-            </button>
+            {pubUrl && (
+              <a
+                href={pubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline"
+              >
+                View <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
           </div>
+          <h4 className="text-xs font-bold text-foreground leading-snug break-words">
+            {item.title}
+          </h4>
+          {item.authors && (
+            <p className="text-[11px] italic text-muted-foreground leading-snug break-words">
+              {highlightAuthor(item.authors)}
+            </p>
+          )}
+          {venue && (
+            <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-snug break-words pt-0.5 border-t border-zinc-100 dark:border-zinc-800/80">
+              {venue}
+            </p>
+          )}
         </div>
-      )}
+      );
+    })}
+    {pagedItems.length === 0 && (
+      <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-10 text-center text-xs text-zinc-500 dark:text-zinc-400">
+        No publications match the current filters.
+      </div>
+    )}
+  </div>
+
+  {/* Desktop Table View */ }
+  <div className="hidden md:block mt-4 w-full max-w-full overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
+      <table className="w-full text-left border-collapse">
+        <thead>
+          <tr className="bg-zinc-950 text-white dark:bg-zinc-900 border-b border-zinc-800">
+            {headers.map((h) => (
+              <th key={h} className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-white">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
+          {pagedItems.map((item) => (
+            <tr
+              key={item.id}
+              className="hover:bg-zinc-100/80 dark:hover:bg-zinc-900/60 transition-colors"
+            >
+              {renderRow(item)}
+            </tr>
+          ))}
+          {pagedItems.length === 0 && (
+            <tr>
+              <td
+                colSpan={headers.length}
+                className="px-4 py-10 text-center text-xs text-zinc-500 dark:text-zinc-400"
+              >
+                No publications match the current filters.
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
     </div>
+
+    {totalPages > 1 && (
+      <div className="mt-4 flex items-center justify-between gap-3 text-xs text-muted-foreground pt-1">
+        <span>
+          Showing {(page - 1) * pageSize + 1}–
+          {Math.min(page * pageSize, items.length)} of {items.length}
+        </span>
+        <div className="flex items-center gap-1">
+          <button
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            disabled={page === 1}
+            className="inline-flex items-center gap-1 rounded border border-border bg-background px-2.5 py-1 disabled:opacity-40 hover:bg-accent hover:text-accent-foreground transition cursor-pointer select-none"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" /> Prev
+          </button>
+          <span className="px-2 tabular-nums">
+            Page {page} / {totalPages}
+          </span>
+          <button
+            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            disabled={page === totalPages}
+            className="inline-flex items-center gap-1 rounded border border-border bg-background px-2.5 py-1 disabled:opacity-40 hover:bg-accent hover:text-accent-foreground transition cursor-pointer select-none"
+          >
+            Next <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+    )}
+  </div>
   );
 }
 
@@ -278,9 +278,8 @@ function CarouselViewport({ items, groupName }: { items: any[]; groupName: strin
       {items.map((item: any, idx: number) => (
         <div
           key={item.id || idx}
-          className={`absolute inset-0 transition-opacity duration-700 ${
-            idx === activeIdx ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-          }`}
+          className={`absolute inset-0 transition-opacity duration-700 ${idx === activeIdx ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+            }`}
         >
           <img
             src={resolveAssetUrl(item.image)}
@@ -329,9 +328,8 @@ function CarouselViewport({ items, groupName }: { items: any[]; groupName: strin
             <button
               key={idx}
               onClick={() => setActiveIdx(idx)}
-              className={`h-1 w-1 rounded-full transition-all ${
-                idx === activeIdx ? "w-2.5 bg-white" : "w-1 bg-white/50 hover:bg-white"
-              }`}
+              className={`h-1 w-1 rounded-full transition-all ${idx === activeIdx ? "w-2.5 bg-white" : "w-1 bg-white/50 hover:bg-white"
+                }`}
               aria-label={`Go to slide ${idx + 1}`}
             />
           ))}
@@ -373,7 +371,7 @@ function PublicationsPage() {
   const { tab } = Route.useSearch();
   const records = useRecords();
   const settings = useSiteSettings();
-  
+
   const rawGroups = useDatasetRecords("publication-carousel-groups", DATA_SEEDS["publication-carousel-groups"]);
   const rawItems = useDatasetRecords("publication-carousel-items", DATA_SEEDS["publication-carousel-items"]);
 
@@ -531,11 +529,10 @@ function PublicationsPage() {
           <div className="space-y-1.5">
             <button
               onClick={() => setSelectedCategory("all")}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                selectedCategory === "all"
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${selectedCategory === "all"
                   ? "bg-black text-white dark:bg-white dark:text-black"
                   : "text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-900"
-              }`}
+                }`}
             >
               <span>All Research</span>
               <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-zinc-200/80 dark:bg-zinc-800 text-foreground">
@@ -560,11 +557,10 @@ function PublicationsPage() {
                     setSelectedCategory("all");
                     setTimeout(() => handleScroll(item.id), 50);
                   }}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                    isActive
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${isActive
                       ? "bg-black text-white dark:bg-white dark:text-black"
                       : "text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-900"
-                  }`}
+                    }`}
                 >
                   <span className="flex items-center gap-2 text-left">
                     <Icon className="h-3.5 w-3.5 opacity-80 shrink-0" />
@@ -658,136 +654,136 @@ function PublicationsPage() {
             {subtypes
               .filter((subtype) => selectedCategory === "all" || subtype === selectedCategory)
               .map((subtype) => {
-            const items = filteredPublications.filter((r) => (r.subtype || "Other") === subtype);
-            const id = subtype.toLowerCase().replace(/[^a-z0-9]/g, "-");
-            
-            let label = `${subtype} Publications`;
-            if (subtype === "Book") label = "Books / Book Chapters";
-            else if (subtype === "Internship") label = "Publications Through Internship";
-            
-            let icon = BookOpen;
-            const accentClass = "text-black dark:text-white";
-            const borderClass = "border-zinc-300 dark:border-zinc-700";
-            
-            if (subtype === "Conference") {
-              icon = Presentation;
-            } else if (subtype === "Book") {
-              icon = Book;
-            }
+                const items = filteredPublications.filter((r) => (r.subtype || "Other") === subtype);
+                const id = subtype.toLowerCase().replace(/[^a-z0-9]/g, "-");
 
-            let headers = ["Year", "Title of the Paper", "Authors", "Journal/Publisher/Venue", "DOI"];
-            if (subtype === "Book") {
-              headers = ["Year", "Book / Chapter Title", "Authors", "Edition"];
-            } else if (subtype === "Conference") {
-              headers = ["Year", "Title of the Paper", "Authors", "Conference Name"];
-            }
+                let label = `${subtype} Publications`;
+                if (subtype === "Book") label = "Books / Book Chapters";
+                else if (subtype === "Internship") label = "Publications Through Internship";
 
-            // Export Excel
-            const handleExportExcel = () => {
-              const exportData = items.map((r) => ({
-                date: formatDate(r.date),
-                subtype: r.subtype || "Other",
-                title: r.title,
-                authors: r.authors || "—",
-                organization: r.organization || "—",
-                doi: r.doi || "—"
-              }));
-              import("@/lib/export-helper").then((mod) => {
-                mod.exportToExcel(
-                  exportData,
-                  [
-                    { label: "Year", key: "date" },
-                    { label: "Subtype", key: "subtype" },
-                    { label: "Title of Paper", key: "title" },
-                    { label: "Authors", key: "authors" },
-                    { label: "Journal/Publisher/Venue", key: "organization" },
-                    { label: "DOI Reference", key: "doi" }
-                  ],
-                  `orl_publications_${id}`
+                let icon = BookOpen;
+                const accentClass = "text-black dark:text-white";
+                const borderClass = "border-zinc-300 dark:border-zinc-700";
+
+                if (subtype === "Conference") {
+                  icon = Presentation;
+                } else if (subtype === "Book") {
+                  icon = Book;
+                }
+
+                let headers = ["Year", "Title of the Paper", "Authors", "Journal/Publisher/Venue", "DOI"];
+                if (subtype === "Book") {
+                  headers = ["Year", "Book / Chapter Title", "Authors", "Edition"];
+                } else if (subtype === "Conference") {
+                  headers = ["Year", "Title of the Paper", "Authors", "Conference Name"];
+                }
+
+                // Export Excel
+                const handleExportExcel = () => {
+                  const exportData = items.map((r) => ({
+                    date: formatDate(r.date),
+                    subtype: r.subtype || "Other",
+                    title: r.title,
+                    authors: r.authors || "—",
+                    organization: r.organization || "—",
+                    doi: r.doi || "—"
+                  }));
+                  import("@/lib/export-helper").then((mod) => {
+                    mod.exportToExcel(
+                      exportData,
+                      [
+                        { label: "Year", key: "date" },
+                        { label: "Subtype", key: "subtype" },
+                        { label: "Title of Paper", key: "title" },
+                        { label: "Authors", key: "authors" },
+                        { label: "Journal/Publisher/Venue", key: "organization" },
+                        { label: "DOI Reference", key: "doi" }
+                      ],
+                      `orl_publications_${id}`
+                    );
+                  });
+                };
+
+                // Export PDF
+                const handleExportPdf = () => {
+                  const exportData = items.map((r) => ({
+                    date: formatDate(r.date),
+                    subtype: r.subtype || "Other",
+                    title: r.title,
+                    authors: r.authors || "—",
+                    organization: r.organization || "—",
+                    doi: r.doi || "—"
+                  }));
+                  import("@/lib/export-helper").then((mod) => {
+                    mod.exportToPdf(
+                      `${subtype} Publications`,
+                      exportData,
+                      [
+                        { label: "Year", key: "date" },
+                        { label: "Subtype", key: "subtype" },
+                        { label: "Title of Paper", key: "title" },
+                        { label: "Authors", key: "authors" },
+                        { label: "Journal/Publisher/Venue", key: "organization" },
+                        { label: "DOI Reference", key: "doi" }
+                      ],
+                      `orl_publications_${id}`,
+                      q
+                    );
+                  });
+                };
+
+                return (
+                  <PublicationTable
+                    key={subtype}
+                    title={label}
+                    id={id}
+                    items={items}
+                    icon={icon}
+                    accentClass={accentClass}
+                    borderClass={borderClass}
+                    headers={headers}
+                    onExportExcel={handleExportExcel}
+                    onExportPdf={handleExportPdf}
+                    renderRow={(r) => (
+                      <>
+                        <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
+                          {formatDate(r.date)}
+                        </td>
+                        <td className="px-4 py-3 align-top text-xs font-semibold text-foreground leading-snug">
+                          {r.title}
+                          {renderAttachments(r)}
+                        </td>
+                        <td className="px-4 py-3 align-top text-xs text-muted-foreground italic max-w-xs">
+                          {highlightAuthor(r.authors)}
+                        </td>
+                        <td className="px-4 py-3 align-top text-xs text-muted-foreground max-w-xs">
+                          {r.organization || "—"}
+                        </td>
+                        {subtype !== "Book" && subtype !== "Conference" ? (
+                          <td className="px-4 py-3 align-top text-xs text-muted-foreground whitespace-nowrap">
+                            {r.doi ? (
+                              <a
+                                href={
+                                  r.doi.startsWith("http")
+                                    ? r.doi
+                                    : `https://doi.org/${r.doi}`
+                                }
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded bg-black px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 transition-colors"
+                              >
+                                DOI Link <ExternalLink className="h-3 w-3 inline" />
+                              </a>
+                            ) : (
+                              "—"
+                            )}
+                          </td>
+                        ) : null}
+                      </>
+                    )}
+                  />
                 );
-              });
-            };
-
-            // Export PDF
-            const handleExportPdf = () => {
-              const exportData = items.map((r) => ({
-                date: formatDate(r.date),
-                subtype: r.subtype || "Other",
-                title: r.title,
-                authors: r.authors || "—",
-                organization: r.organization || "—",
-                doi: r.doi || "—"
-              }));
-              import("@/lib/export-helper").then((mod) => {
-                mod.exportToPdf(
-                  `${subtype} Publications`,
-                  exportData,
-                  [
-                    { label: "Year", key: "date" },
-                    { label: "Subtype", key: "subtype" },
-                    { label: "Title of Paper", key: "title" },
-                    { label: "Authors", key: "authors" },
-                    { label: "Journal/Publisher/Venue", key: "organization" },
-                    { label: "DOI Reference", key: "doi" }
-                  ],
-                  `orl_publications_${id}`,
-                  q
-                );
-              });
-            };
-
-            return (
-              <PublicationTable
-                key={subtype}
-                title={label}
-                id={id}
-                items={items}
-                icon={icon}
-                accentClass={accentClass}
-                borderClass={borderClass}
-                headers={headers}
-                onExportExcel={handleExportExcel}
-                onExportPdf={handleExportPdf}
-                renderRow={(r) => (
-                  <>
-                    <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
-                      {formatDate(r.date)}
-                    </td>
-                    <td className="px-4 py-3 align-top text-xs font-semibold text-foreground leading-snug">
-                      {r.title}
-                      {renderAttachments(r)}
-                    </td>
-                    <td className="px-4 py-3 align-top text-xs text-muted-foreground italic max-w-xs">
-                      {highlightAuthor(r.authors)}
-                    </td>
-                    <td className="px-4 py-3 align-top text-xs text-muted-foreground max-w-xs">
-                      {r.organization || "—"}
-                    </td>
-                    {subtype !== "Book" && subtype !== "Conference" ? (
-                      <td className="px-4 py-3 align-top text-xs text-muted-foreground whitespace-nowrap">
-                        {r.doi ? (
-                          <a
-                            href={
-                              r.doi.startsWith("http")
-                                ? r.doi
-                                : `https://doi.org/${r.doi}`
-                            }
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded bg-black px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 transition-colors"
-                          >
-                            DOI Link <ExternalLink className="h-3 w-3 inline" />
-                          </a>
-                        ) : (
-                          "—"
-                        )}
-                      </td>
-                    ) : null}
-                  </>
-                )}
-              />
-            );
-          })}
+              })}
           </div>
         </div>
       </div>

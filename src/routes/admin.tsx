@@ -36,7 +36,6 @@ import {
   UserX,
   PlusCircle,
   Eye,
-  EyeOff,
   Trash,
   LogOut,
   Bell,
@@ -1257,18 +1256,9 @@ function Admin() {
       <header className="sticky top-0 z-30 flex items-center bg-white border-b border-[#E6E0E2] h-16 shrink-0">
         {/* Left Brand Block (matches sidebar width on desktop) */}
         <div className="w-64 px-5 h-full flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-2.5 min-w-0">
-            {settings.adminHeaderLogo && (
-              <img
-                src={resolveAssetUrl(settings.adminHeaderLogo)}
-                alt={settings.adminHeaderTitle || "Admin Header Logo"}
-                className="h-9 w-9 rounded-lg object-contain shrink-0"
-              />
-            )}
-            <div className="min-w-0">
-              <h2 className="font-extrabold text-sm uppercase tracking-tight text-[#111111] truncate">{settings.adminHeaderTitle || "Content Manager"}</h2>
-              <p className="text-[11px] font-medium text-[#561C24] mt-0.5 truncate">{settings.adminHeaderSubtitle || "Aazhi Research Laboratory"}</p>
-            </div>
+          <div>
+            <h2 className="font-extrabold text-sm uppercase tracking-tight text-[#111111]">Content Manager</h2>
+            <p className="text-[11px] font-medium text-[#561C24] mt-0.5">Aazhi Research Laboratory</p>
           </div>
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -5613,6 +5603,13 @@ function Admin() {
                     <h3 className="font-extrabold text-xs text-foreground uppercase">Image Carousel</h3>
                     <p className="text-4xs text-black mt-1">16:9 image carousel shown at the top of the public Academic Roles & Activities page. If empty, images from the academic records are used.</p>
                   </div>
+                </div>
+              </div>
+
+              {/* 1. Research Meeting Manager */}
+              <div className="p-5 rounded-xl border border-border bg-card space-y-4">
+                <div className="flex justify-between items-center border-b border-border/40 pb-2">
+                  <h3 className="font-extrabold text-xs text-foreground uppercase">Research Meetings</h3>
                   <button
                     onClick={() => setEditingItem({ key: "academic-carousel", isNew: true, data: { image: "", caption: "", displayOrder: academicCarouselSorted.length + 1 } })}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#561C24] text-white hover:bg-[#43151B] text-4xs font-bold uppercase tracking-wider font-sans cursor-pointer shrink-0"
