@@ -1306,10 +1306,9 @@ function Home() {
                 <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#7A1328]">
                   {settings.heroName || "Dr. S. Sakthivel Murugan"}
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-600 leading-snug">
-                  {settings.heroSubtitle ||
-                    "Department of Electronics and Communication Engineering · National Institute of Technical Teachers Training and Research (NITTTR), Chennai"}
-                </p>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7A1328]/30 bg-[#7A1328]/5 px-3 py-1 text-xs font-bold text-[#7A1328]">
+                  ★ {settings.heroBadge || "Professor & Dean (Academics)"}
+                </span>
               </div>
             </div>
 
