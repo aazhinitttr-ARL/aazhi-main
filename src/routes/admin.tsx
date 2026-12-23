@@ -6361,7 +6361,94 @@ function Admin() {
                 </div>
               </div>
 
-              <SmartDocImport />
+              <SmartDocImport
+              onOpenInAdmin={(item) => {
+                const title = String(item.title || "").trim();
+                const date = String(item.date || "").trim();
+                const raw = String(item.raw_text || item.description || "").trim();
+                const sub = String(item.subSection || "").toLowerCase();
+
+                if (item.category === "publications") {
+                  setActiveTab("publications");
+                  setEditingItem({
+                    key: "repo-records",
+                    isNew: true,
+                    data: { type: "publication", subtype: item.subtype || "Journal", title, authors: item.authors || "", organization: item.journal || "", doi: item.doi || "", date, summary: raw, attachments: [] },
+                  });
+                } else if (item.category === "awards") {
+                  setActiveTab("awards");
+                  setEditingItem({
+                    key: "repo-records",
+                    isNew: true,
+                    data: { type: "award", category: item.awardCategory || "faculty", title, recipient: item.recipient || "", organization: item.organization || "", date, summary: raw, attachments: [] },
+                  });
+                } else if (item.category === "projects") {
+                  setActiveTab("research");
+                  setEditingItem({
+                    key: "research-projects",
+                    isNew: true,
+                    data: { type: "external", title, fundingAgency: item.fundingAgency || "", duration: date, amount: item.amount || "", status: "Completed", description: raw },
+                  });
+                } else if (item.category === "training") {
+                  setActiveTab("training");
+                  const mode = /online/i.test(title) ? "Online" : "Contact";
+                  if (sub.includes("resource")) {
+                    setEditingItem({
+                      key: "training-pdp",
+                      isNew: true,
+                      data: { title, institution: "NITTTR Chennai", code: "", duration: date, role: "Resource Person", mode, date },
+                    });
+                  } else if (sub.includes("internship")) {
+                    setEditingItem({
+                      key: "training-internship",
+                      isNew: true,
+                      data: { name: title, college: "", duration: date, status: "Completed" },
+                    });
+                  } else if (sub.includes("host")) {
+                    setEditingItem({
+                      key: "training-host",
+                      isNew: true,
+                      data: { title, institution: "NITTTR Chennai", date, description: raw },
+                    });
+                  } else {
+                    setEditingItem({
+                      key: "training-coord",
+                      isNew: true,
+                      data: { title, institution: "NITTTR Chennai", code: "", duration: date, role: "Coordinator", mode, date },
+                    });
+                  }
+                } else if (item.category === "academics") {
+                  setActiveTab("activities");
+                  const low = title.toLowerCase();
+                  const acadType = low.includes("doctoral committee")
+                    ? "dc"
+                    : low.includes("board of studies")
+                      ? "bos"
+                      : low.includes("workshop")
+                        ? "workshop"
+                        : "talk";
+                  setEditingItem({
+                    key: "repo-records",
+                    isNew: true,
+                    data: { type: acadType, title, organization: item.institution || "", date, summary: raw, attachments: [] },
+                  });
+                } else if (item.category === "people") {
+                  setActiveTab("people");
+                  setEditingItem({
+                    key: "people-faculty",
+                    isNew: true,
+                    data: { name: title, designation: item.role || "" },
+                  });
+                } else if (item.category === "collaborations") {
+                  setActiveTab("collaborations");
+                  setEditingItem({
+                    key: "collaborations-mous",
+                    isNew: true,
+                    data: { title, organization: item.organization || "", date, description: raw },
+                  });
+                }
+              }}
+            />
 
             {/* Backup Actions Card */}
               <div className="p-6 rounded-xl border border-border bg-card space-y-4">
