@@ -138,8 +138,23 @@ def _parse_rule_based(pages: List[Tuple[int, str]], doc_id: str) -> Dict[str, Li
                         current_subtype = "Journal"
                 continue
 
-            cleaned = re.sub(r"^(?:\d+[.)]|\(?[a-z]\)|[-•●▪*])\s+", "", line).strip()
-            if len(cleaned) < 10:
+            cleaned = re.sub(r"^(?:\d+[.)]|\(?[a-z]\)|[-•●▪*➢➤])\s+", "", line).strip()
+            low_clean = cleaned.lower()
+            # Skip noise: short lines, standalone dates, empty headings ending in : or :-, table headers, boilerplate
+            if len(cleaned) < 25:
+                continue
+            if re.match(r"^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$", cleaned):
+                continue
+            if cleaned.endswith(":") or cleaned.endswith(":-") or cleaned.endswith("-"):
+                continue
+            noise_phrases = [
+                "dept. of ", "information to be submitted", "name of the programme",
+                "name of the module", "no. of teachers", "overall amount spent",
+                "course fee", "unspent balance", "pfms portal", "pending court cases",
+                "public grievances", "rtis/appeals", "status for ", "activities undertaken",
+                "number of course", "how many curriculum", "s. no.", "details are with",
+            ]
+            if any(np in low_clean for np in noise_phrases):
                 continue
 
             year_match = re.search(r"\b(?:19|20)\d{2}\b", cleaned)
