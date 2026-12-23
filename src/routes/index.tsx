@@ -1299,21 +1299,23 @@ function Home() {
                 <img
                   src={resolveAssetUrl(settings.heroPhoto)}
                   alt={settings.heroPhotoAlt || settings.heroName || "Dr. S. Sakthivel Murugan"}
-                  className="h-32 w-28 sm:h-36 sm:w-32 rounded-xl border-2 border-[#7A1328]/30 object-cover shadow-md shrink-0"
+                  className="h-32 w-28 sm:h-36 sm:w-32 rounded-xl border-2 border-[#C5D3E8] object-cover shadow-md shrink-0"
                 />
               )}
-              <div className="space-y-1.5">
-                <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#7A1328]">
+              <div className="space-y-1.5 text-center flex-1">
+                <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E3A6D]">
                   {settings.heroName || "Dr. S. Sakthivel Murugan"}
                 </h1>
-                <p className="text-sm sm:text-base font-bold text-slate-800">
+                <p className="text-sm sm:text-base font-bold text-[#1E3A6D]">
                   {settings.heroDesignation || settings.heroBadge || "Professor & Dean (Academics)"}
                 </p>
                 <p className="text-xs sm:text-sm font-medium text-slate-700 leading-snug">
                   {settings.heroDepartment || "Department of Electronics and Communication Engineering"}
                 </p>
                 <p className="text-xs sm:text-sm text-slate-600 leading-snug">
-                  {settings.heroInstitution || "National Institute of Technical Teachers Training and Research (NITTTR), Chennai"}
+                  {(settings.heroInstitution || "National Institute of Technical Teachers Training and Research (NITTTR), Chennai").replace(/,\s*Chennai$/i, "")}
+                  <br />
+                  Chennai
                 </p>
               </div>
             </div>
@@ -1330,21 +1332,21 @@ function Home() {
             </div>
 
             {/* Stats Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 rounded-xl border border-slate-200 bg-white/90 backdrop-blur-sm p-4 shadow-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 rounded-xl border border-[#C5D3E8] bg-[#EEF3FA]/90 backdrop-blur-sm p-4 shadow-xs">
               <div>
-                <div className="text-lg sm:text-xl font-extrabold text-[#7A1328]">25+</div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#1E3A6D]">25+</div>
                 <div className="text-[11px] text-slate-600">Years Experience</div>
               </div>
               <div>
-                <div className="text-lg sm:text-xl font-extrabold text-[#7A1328]">210+</div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#1E3A6D]">210+</div>
                 <div className="text-[11px] text-slate-600">Peer-Reviewed Publications</div>
               </div>
               <div>
-                <div className="text-lg sm:text-xl font-extrabold text-[#7A1328]">15+</div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#1E3A6D]">15+</div>
                 <div className="text-[11px] text-slate-600">Funded Ocean Projects</div>
               </div>
               <div>
-                <div className="text-lg sm:text-xl font-extrabold text-[#7A1328]">Dean</div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#1E3A6D]">Dean</div>
                 <div className="text-[11px] text-slate-600">Academics &amp; Faculty Development</div>
               </div>
             </div>
@@ -1353,19 +1355,19 @@ function Home() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/research"
-                className="inline-flex items-center gap-2 rounded-md bg-[#7A1328] hover:bg-[#5E0E1F] text-white font-bold text-xs uppercase px-5 py-2.5 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md bg-[#1E3A6D] hover:bg-[#152A52] text-white font-bold text-xs uppercase px-5 py-2.5 transition-colors"
               >
                 Explore Research <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/publications"
-                className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs uppercase px-4 py-2.5 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-[#C5D3E8] bg-white hover:bg-[#EEF3FA] text-[#1E3A6D] font-bold text-xs uppercase px-4 py-2.5 transition-colors"
               >
                 View Publications
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs uppercase px-4 py-2.5 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-[#C5D3E8] bg-white hover:bg-[#EEF3FA] text-[#1E3A6D] font-bold text-xs uppercase px-4 py-2.5 transition-colors"
               >
                 Contact Me
               </Link>
@@ -1375,7 +1377,7 @@ function Home() {
                   const data = exportSiteBackup();
                   await exportProfileCvToWord(data, "sakthivel_murugan_cv");
                 }}
-                className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs uppercase px-4 py-2.5 transition-colors cursor-pointer select-none"
+                className="inline-flex items-center gap-2 rounded-md border border-[#C5D3E8] bg-white hover:bg-[#EEF3FA] text-[#1E3A6D] font-bold text-xs uppercase px-4 py-2.5 transition-colors cursor-pointer select-none"
               >
                 <Download className="h-4 w-4" /> Download CV
               </button>
