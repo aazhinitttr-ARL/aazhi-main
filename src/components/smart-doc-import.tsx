@@ -156,9 +156,9 @@ export function SmartDocImport() {
       [
         ...safeList("repo-records", []),
         ...safeList("research-projects", DATA_SEEDS["research-projects"]),
-        ...safeList("training-coord", DATA_SEEDS["training-coord"]),
-        ...safeList("academic-talks", DATA_SEEDS["academic-talks"]),
-        ...safeList("people-faculty", DATA_SEEDS["people-faculty"]),
+        ...safeList("training-coord", (DATA_SEEDS as Record<string, any>)["training-coord"] || []),
+        ...safeList("academic-talks", (DATA_SEEDS as Record<string, any>)["academic-talks"] || []),
+        ...safeList("people-faculty", (DATA_SEEDS as Record<string, any>)["people-faculty"] || []),
         ...safeList("collaborations-mous", DATA_SEEDS["collaborations-mous"]),
       ].forEach((r: any) => {
         const n = normalizeTitle(r.title || r.name || "");
@@ -226,7 +226,7 @@ export function SmartDocImport() {
           });
           return clean;
         });
-        saveDatasetRecords(targetOpt.datasetKey, [...mapped, ...existing]);
+        saveDatasetRecords(targetOpt.datasetKey, [...mapped, ...existing] as any);
         savedCount = mapped.length;
         saveDatasetRecords("smart-import-history", [
           {
@@ -350,7 +350,7 @@ export function SmartDocImport() {
       // 4. Academics already saved to repo-records above for /academic-activities
 
       // 5. People -> people-faculty
-      const pplRecs = getDatasetRecords("people-faculty", DATA_SEEDS["people-faculty"]);
+      const pplRecs = getDatasetRecords("people-faculty", (DATA_SEEDS as Record<string, any>)["people-faculty"] || []);
       const newPpl = approved
         .filter((i) => i.category === "people")
         .map((i, idx) => ({
@@ -359,7 +359,7 @@ export function SmartDocImport() {
           designation: i.role || "Member",
         }));
       if (newPpl.length > 0) {
-        saveDatasetRecords("people-faculty", [...newPpl, ...pplRecs]);
+        saveDatasetRecords("people-faculty", [...newPpl, ...pplRecs] as any);
         savedCount += newPpl.length;
       }
 
