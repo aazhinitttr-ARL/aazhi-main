@@ -170,8 +170,13 @@ export function SmartDocImport() {
     try {
       let savedCount = 0;
 
+      const safeList = (key: string, seed: any[] = []) => {
+        const res = getDatasetRecords(key, Array.isArray(seed) ? seed : []);
+        return Array.isArray(res) ? res : [];
+      };
+
       // 1. Publications, Awards & Academics -> repo-records (used by /publications, /awards, /academic-activities)
-      const repoRecs = getDatasetRecords("repo-records", []);
+      const repoRecs = safeList("repo-records", (DATA_SEEDS as any)["repo-records"] || []);
       const newRepo: any[] = [];
       approved
         .filter((i) => i.category === "publications" || i.category === "awards" || i.category === "academics")
