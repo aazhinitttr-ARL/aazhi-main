@@ -1,5 +1,9 @@
 import { useRef, useEffect, useState } from "react";
+<<<<<<< Updated upstream
 import { Link, useNavigate } from "@tanstack/react-router";
+=======
+import { Link } from "@tanstack/react-router";
+>>>>>>> Stashed changes
 import { ChevronDown, Lock, Menu, X } from "lucide-react";
 import { useSiteSettings } from "@/lib/admin-store";
 import { resolveAssetUrl } from "@/lib/storage-service";
@@ -249,6 +253,7 @@ function MainNav() {
 }
 
 export function SiteHeader() {
+<<<<<<< Updated upstream
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expandedNav, setExpandedNav] = useState<string | null>(null);
@@ -276,6 +281,14 @@ export function SiteHeader() {
       }`}
     >
       <div className="flex w-full items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-3 sm:py-4">
+=======
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [expandedNav, setExpandedNav] = useState<string | null>(null);
+
+  return (
+    <header className="sticky top-0 z-[1000] border-b border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-2 sm:py-3">
+>>>>>>> Stashed changes
         {/* Mobile/Tablet hamburger + brand */}
         <div className="flex lg:hidden items-center gap-2 min-w-0">
           <button
@@ -297,7 +310,11 @@ export function SiteHeader() {
         </div>
 
         {/* Desktop navigation (unchanged) */}
+<<<<<<< Updated upstream
         <nav aria-label="Main navigation" className="hidden lg:flex min-w-0 flex-1 justify-center">
+=======
+        <nav aria-label="Main navigation" className="hidden lg:flex min-w-0 flex-1">
+>>>>>>> Stashed changes
           <MainNav />
         </nav>
 
@@ -334,6 +351,7 @@ export function SiteHeader() {
                         "flex-1 py-2 px-2 text-xs font-bold uppercase tracking-wide text-[#0284C7] bg-sky-50 rounded-md",
                     }}
                   >
+<<<<<<< Updated upstream
                     {item.label === "Academic Roles & Activities" ? (
                 <span className="flex flex-col items-center leading-tight text-center">
                   <span>Academic Roles &amp;</span>
@@ -342,6 +360,9 @@ export function SiteHeader() {
               ) : (
                 item.label
               )}
+=======
+                    {item.label}
+>>>>>>> Stashed changes
                   </Link>
                   {hasSubs && (
                     <button
@@ -362,6 +383,7 @@ export function SiteHeader() {
                       <a
                         key={sub.hash}
                         href={`${item.to}#${sub.hash}`}
+<<<<<<< Updated upstream
                         onClick={(e) => {
                           e.preventDefault();
                           setMobileOpen(false);
@@ -369,6 +391,9 @@ export function SiteHeader() {
                             scrollToHash(sub.hash);
                           });
                         }}
+=======
+                        onClick={() => setMobileOpen(false)}
+>>>>>>> Stashed changes
                         className="block rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-sky-50 hover:text-[#0284C7]"
                       >
                         {sub.label}
@@ -381,11 +406,14 @@ export function SiteHeader() {
           })}
         </nav>
       )}
+<<<<<<< Updated upstream
       {/* 2px Navy Blue Scroll Progress Bar */}
       <div
         className="h-[2px] bg-[#1E3A6D] transition-[width] duration-75 ease-out pointer-events-none"
         style={{ width: `${scrollProgress}%` }}
       />
+=======
+>>>>>>> Stashed changes
     </header>
   );
 }

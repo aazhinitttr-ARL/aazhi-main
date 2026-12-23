@@ -1392,6 +1392,7 @@ function Home() {
               </button>
             </div>
           </div>
+<<<<<<< Updated upstream
         </div>
       </section>
 
@@ -1400,6 +1401,10 @@ function Home() {
         <section className="relative border-b border-border bg-[#F2F3F5] text-slate-900 py-14 md:py-16 px-6">
           {isValidLogo(settings.institutionLogo) && (
             <div className="relative mx-auto mb-4 lg:mb-0 lg:mx-0 lg:absolute lg:top-6 lg:left-6 z-20 h-20 sm:h-24 lg:h-32 max-w-40 sm:max-w-50 lg:max-w-75 w-auto select-none pointer-events-none flex items-center justify-center lg:justify-start">
+=======
+          {settings.heroPhoto && (
+            <div className="hidden md:block order-2 shrink-0">
+>>>>>>> Stashed changes
               <img
                 src={resolveAssetUrl(settings.institutionLogo)}
                 alt={settings.institutionLogoAlt || "NITTTR Chennai Logo"}

@@ -146,117 +146,68 @@ function PublicationTable({
         </div>
       </div>
 
-  {/* Mobile Card View (fits 100% width, no horizontal scroll) */ }
-  <div className="mt-4 space-y-3 md:hidden">
-    {pagedItems.map((item) => {
-      const venue = item.journal || item.conference || item.publisher || item.venue || "";
-      const pubUrl = item.link || item.url || "";
-      return (
-        <div
-          key={item.id}
-          className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3.5 space-y-2"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center rounded bg-zinc-950 text-white dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-bold tabular-nums">
-              {item.date || "—"}
-            </span>
-            {pubUrl && (
-              <a
-                href={pubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline"
+      <div className="mt-4 overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="bg-zinc-950 text-white dark:bg-zinc-900 border-b border-zinc-800">
+              {headers.map((h) => (
+                <th key={h} className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-white">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
+            {pagedItems.map((item) => (
+              <tr
+                key={item.id}
+                className="hover:bg-zinc-100/80 dark:hover:bg-zinc-900/60 transition-colors"
               >
-                View <ExternalLink className="h-3 w-3" />
-              </a>
-            )}
-          </div>
-          <h4 className="text-xs font-bold text-foreground leading-snug break-words">
-            {item.title}
-          </h4>
-          {item.authors && (
-            <p className="text-[11px] italic text-muted-foreground leading-snug break-words">
-              {highlightAuthor(item.authors)}
-            </p>
-          )}
-          {venue && (
-            <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-snug break-words pt-0.5 border-t border-zinc-100 dark:border-zinc-800/80">
-              {venue}
-            </p>
-          )}
-        </div>
-      );
-    })}
-    {pagedItems.length === 0 && (
-      <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-10 text-center text-xs text-zinc-500 dark:text-zinc-400">
-        No publications match the current filters.
-      </div>
-    )}
-  </div>
-
-  {/* Desktop Table View */ }
-  <div className="hidden md:block mt-4 w-full max-w-full overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
-      <table className="w-full text-left border-collapse">
-        <thead>
-          <tr className="bg-zinc-950 text-white dark:bg-zinc-900 border-b border-zinc-800">
-            {headers.map((h) => (
-              <th key={h} className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-white">
-                {h}
-              </th>
+                {renderRow(item)}
+              </tr>
             ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
-          {pagedItems.map((item) => (
-            <tr
-              key={item.id}
-              className="hover:bg-zinc-100/80 dark:hover:bg-zinc-900/60 transition-colors"
-            >
-              {renderRow(item)}
-            </tr>
-          ))}
-          {pagedItems.length === 0 && (
-            <tr>
-              <td
-                colSpan={headers.length}
-                className="px-4 py-10 text-center text-xs text-zinc-500 dark:text-zinc-400"
-              >
-                No publications match the current filters.
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-    </div>
-
-    {totalPages > 1 && (
-      <div className="mt-4 flex items-center justify-between gap-3 text-xs text-muted-foreground pt-1">
-        <span>
-          Showing {(page - 1) * pageSize + 1}–
-          {Math.min(page * pageSize, items.length)} of {items.length}
-        </span>
-        <div className="flex items-center gap-1">
-          <button
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={page === 1}
-            className="inline-flex items-center gap-1 rounded border border-border bg-background px-2.5 py-1 disabled:opacity-40 hover:bg-accent hover:text-accent-foreground transition cursor-pointer select-none"
-          >
-            <ChevronLeft className="h-3.5 w-3.5" /> Prev
-          </button>
-          <span className="px-2 tabular-nums">
-            Page {page} / {totalPages}
-          </span>
-          <button
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            disabled={page === totalPages}
-            className="inline-flex items-center gap-1 rounded border border-border bg-background px-2.5 py-1 disabled:opacity-40 hover:bg-accent hover:text-accent-foreground transition cursor-pointer select-none"
-          >
-            Next <ChevronRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
+            {pagedItems.length === 0 && (
+              <tr>
+                <td
+                  colSpan={headers.length}
+                  className="px-4 py-10 text-center text-xs text-zinc-500 dark:text-zinc-400"
+                >
+                  No publications match the current filters.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
       </div>
-    )}
-  </div>
+
+      {totalPages > 1 && (
+        <div className="mt-4 flex items-center justify-between gap-3 text-xs text-muted-foreground pt-1">
+          <span>
+            Showing {(page - 1) * pageSize + 1}–
+            {Math.min(page * pageSize, items.length)} of {items.length}
+          </span>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={page === 1}
+              className="inline-flex items-center gap-1 rounded border border-border bg-background px-2.5 py-1 disabled:opacity-40 hover:bg-accent hover:text-accent-foreground transition cursor-pointer select-none"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" /> Prev
+            </button>
+            <span className="px-2 tabular-nums">
+              Page {page} / {totalPages}
+            </span>
+            <button
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              disabled={page === totalPages}
+              className="inline-flex items-center gap-1 rounded border border-border bg-background px-2.5 py-1 disabled:opacity-40 hover:bg-accent hover:text-accent-foreground transition cursor-pointer select-none"
+            >
+              Next <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -530,8 +481,8 @@ function PublicationsPage() {
             <button
               onClick={() => setSelectedCategory("all")}
               className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${selectedCategory === "all"
-                  ? "bg-black text-white dark:bg-white dark:text-black"
-                  : "text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-900"
+                ? "bg-black text-white dark:bg-white dark:text-black"
+                : "text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-900"
                 }`}
             >
               <span>All Research</span>
@@ -558,8 +509,8 @@ function PublicationsPage() {
                     setTimeout(() => handleScroll(item.id), 50);
                   }}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${isActive
-                      ? "bg-black text-white dark:bg-white dark:text-black"
-                      : "text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-900"
+                    ? "bg-black text-white dark:bg-white dark:text-black"
+                    : "text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-900"
                     }`}
                 >
                   <span className="flex items-center gap-2 text-left">
