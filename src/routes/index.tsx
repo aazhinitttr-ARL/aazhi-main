@@ -1577,7 +1577,31 @@ function Home() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 text-black">
-                {(settings.dossierRows?.length ? settings.dossierRows : DEFAULT_DOSSIER_ROWS).map((row, idx) => (
+                {(() => {
+                  const baseRows = settings.dossierRows?.length ? settings.dossierRows : DEFAULT_DOSSIER_ROWS;
+                  const normalized: typeof baseRows = [];
+                  const hasQual = baseRows.some((r) => /qualification/i.test(r.heading || ""));
+                  baseRows.forEach((r) => {
+                    if (/career history/i.test(r.heading || "")) {
+                      if (!hasQual) {
+                        normalized.push({
+                          id: "dossier_qualification",
+                          heading: "Qualification",
+                          description:
+                            "B.E. in ECE (Madras University, 1999), M.E in ECE (Pondicherry University, 2001),\nPh.D. in ECE (Anna University, 2015)",
+                        });
+                      }
+                      normalized.push({
+                        ...r,
+                        heading: "Career History",
+                        description: (r.description || "").replace(/\s*B\.E\. in ECE[\s\S]*?2015\)/i, "").trim(),
+                      });
+                    } else {
+                      normalized.push(r);
+                    }
+                  });
+                  return normalized;
+                })().map((row, idx) => (
                   <tr key={row.id || idx} className="hover:bg-slate-50/70 transition-colors">
                     <td className="py-3.5 px-5 font-semibold align-top border-r border-black">{row.heading}</td>
                     <td className="py-3.5 px-5">
