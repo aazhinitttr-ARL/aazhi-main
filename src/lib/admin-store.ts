@@ -72,9 +72,14 @@ export const DEFAULT_DOSSIER_ROWS: DossierRow[] = [
     links: [{ label: "Official Website", url: "https://www.nitttrc.ac.in" }],
   },
   {
+    id: "dossier_qualification",
+    heading: "Qualification",
+    description: "B.E. in ECE (Madras University, 1999), M.E in ECE (Pondicherry University, 2001),\nPh.D. in ECE (Anna University, 2015)",
+  },
+  {
     id: "dossier_4",
-    heading: "Career History & Background",
-    description: "Over 25 years in teaching, research, and faculty development; previously at Dept. of ECE, SSN College of Engineering, Chennai (June 2001 – Sept 2024). B.E. in ECE (Madras University, 1999), M.E./M.Tech in ECE (Pondicherry University, 2001), Ph.D. in ECE (Anna University, 2015)",
+    heading: "Career History",
+    description: "Over 25 years in teaching, research, and faculty development; previously at Dept. of ECE, SSN College of Engineering, Chennai (June 2001 – Sept 2024).",
     links: [
       { label: "Official Home Page", url: "/" },
       { label: "UWARL-SSN Profile", url: "/people" },
