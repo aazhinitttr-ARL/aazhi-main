@@ -170,24 +170,43 @@ export function SmartDocImport() {
     try {
       let savedCount = 0;
 
-      // 1. Publications & Awards -> repo-records
+      // 1. Publications, Awards & Academics -> repo-records (used by /publications, /awards, /academic-activities)
       const repoRecs = getDatasetRecords("repo-records", []);
       const newRepo: any[] = [];
       approved
-        .filter((i) => i.category === "publications" || i.category === "awards")
+        .filter((i) => i.category === "publications" || i.category === "awards" || i.category === "academics")
         .forEach((i, idx) => {
-          newRepo.push({
-            id: `${i.category}-imp-${Date.now()}-${idx}`,
-            type: i.category === "publications" ? "publication" : "award",
-            subtype: i.subtype || "Journal",
-            category: i.awardCategory || "faculty",
-            title: i.title,
-            authors: i.authors || "",
-            journal: i.journal || "",
-            recipient: i.recipient || "",
-            organization: i.organization || "",
-            date: i.date || "",
-          });
+          if (i.category === "academics") {
+            const low = i.title.toLowerCase();
+            const acadType = low.includes("doctoral committee")
+              ? "dc"
+              : low.includes("board of studies")
+                ? "bos"
+                : low.includes("workshop")
+                  ? "workshop"
+                  : "talk";
+            newRepo.push({
+              id: `acad-imp-${Date.now()}-${idx}`,
+              type: acadType,
+              title: i.title,
+              organization: i.institution || "",
+              date: i.date || "",
+              summary: i.description || i.raw_text || "",
+            });
+          } else {
+            newRepo.push({
+              id: `${i.category}-imp-${Date.now()}-${idx}`,
+              type: i.category === "publications" ? "publication" : "award",
+              subtype: i.subtype || "Journal",
+              category: i.awardCategory || "faculty",
+              title: i.title,
+              authors: i.authors || "",
+              journal: i.journal || "",
+              recipient: i.recipient || "",
+              organization: i.organization || "",
+              date: i.date || "",
+            });
+          }
           savedCount++;
         });
       if (newRepo.length > 0) {
@@ -229,21 +248,7 @@ export function SmartDocImport() {
         savedCount += newTrn.length;
       }
 
-      // 4. Academics -> academic-talks
-      const acadRecs = getDatasetRecords("academic-talks", DATA_SEEDS["academic-talks"]);
-      const newAcad = approved
-        .filter((i) => i.category === "academics")
-        .map((i, idx) => ({
-          id: `acad-imp-${Date.now()}-${idx}`,
-          title: i.title,
-          institution: i.institution || "",
-          date: i.date || "",
-          description: i.description || i.raw_text || "",
-        }));
-      if (newAcad.length > 0) {
-        saveDatasetRecords("academic-talks", [...newAcad, ...acadRecs]);
-        savedCount += newAcad.length;
-      }
+      // 4. Academics already saved to repo-records above for /academic-activities
 
       // 5. People -> people-faculty
       const pplRecs = getDatasetRecords("people-faculty", DATA_SEEDS["people-faculty"]);
@@ -442,10 +447,25 @@ export function SmartDocImport() {
             })}
           </div>
 
-          {/* Editable Records List */}
-          <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
-            {visibleItems.map((item) => (
-              <div key={item._uid} className="rounded-lg border border-border p-3 space-y-2 bg-background">
+          {/* Editable Records List (Grouped by Section) */}
+          <div className="space-y-4 max-h-[520px] overflow-y-auto pr-1">
+            {(activeTab === "all"
+              ? (Object.keys(CATEGORY_LABELS) as CategoryKey[]).filter((cat) =>
+                  items.some((i) => i.category === cat),
+                )
+              : [activeTab]
+            ).map((cat) => {
+              const catItems = visibleItems.filter((i) => i.category === cat);
+              if (catItems.length === 0) return null;
+              return (
+                <div key={cat} className="rounded-xl border border-border bg-secondary/10 p-3 space-y-2">
+                  <div className="flex items-center justify-between px-1 pb-1 border-b border-border/60">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#1E3A6D]">
+                      {CATEGORY_LABELS[cat]} ({catItems.length})
+                    </span>
+                  </div>
+                  {catItems.map((item) => (
+                    <div key={item._uid} className="rounded-lg border border-border p-3 space-y-2 bg-background">
                 <div className="flex flex-wrap items-center gap-2">
                   <input
                     type="checkbox"
@@ -523,8 +543,11 @@ export function SmartDocImport() {
                     {item.raw_text}
                   </p>
                 )}
-              </div>
-            ))}
+                    </div>
+                  ))}
+                </div>
+              );
+            })}
           </div>
 
           <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
