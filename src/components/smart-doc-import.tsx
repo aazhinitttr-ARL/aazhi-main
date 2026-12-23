@@ -1,49 +1,103 @@
 import { useState } from "react";
-import { Upload, CheckCircle2, FileText, Loader2 } from "lucide-react";
+import {
+  Upload,
+  CheckCircle2,
+  FileText,
+  Loader2,
+  Trash2,
+  AlertTriangle,
+  History,
+  X,
+} from "lucide-react";
 import { toast } from "sonner";
 import {
   getDatasetRecords,
   saveDatasetRecords,
+  useDatasetRecords,
   DATA_SEEDS,
 } from "@/lib/admin-store";
 
-type ParsedSections = {
-  publications: any[];
-  projects: any[];
-  awards: any[];
-  training: any[];
-  academics: any[];
-  collaborations: any[];
+type CategoryKey =
+  | "publications"
+  | "projects"
+  | "awards"
+  | "training"
+  | "academics"
+  | "people"
+  | "collaborations";
+
+type ExtractedItem = {
+  _uid: string;
+  category: CategoryKey;
+  title: string;
+  date?: string;
+  source_page?: number;
+  raw_text?: string;
+  duplicate_status: "new" | "exact_duplicate" | "possible_duplicate";
+  selected: boolean;
+  [key: string]: any;
 };
 
-const SECTION_LABELS: Record<keyof ParsedSections, string> = {
-  publications: "Publications (Journals / Conferences / Books)",
-  projects: "Research Projects",
-  awards: "Awards & Recognitions",
-  training: "Training & Workshops",
-  academics: "Academic Roles & Activities (Talks / BoS / DC)",
-  collaborations: "Collaborations & MoUs",
+const CATEGORY_LABELS: Record<CategoryKey, string> = {
+  publications: "Publications",
+  projects: "Projects",
+  awards: "Awards",
+  training: "Training",
+  academics: "Academics",
+  people: "People",
+  collaborations: "Collaborations",
 };
+
+const normalizeTitle = (t: string) =>
+  String(t || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 
 export function SmartDocImport() {
+  const [dragActive, setDragActive] = useState(false);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [parsing, setParsing] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [parseSource, setParseSource] = useState<string>("");
-  const [parsed, setParsed] = useState<ParsedSections | null>(null);
-  const [selected, setSelected] = useState<Record<string, boolean>>({});
+  const [parseSource, setParseSource] = useState("");
+  const [parseError, setParseError] = useState("");
+  const [hasParsed, setHasParsed] = useState(false);
+  const [items, setItems] = useState<ExtractedItem[]>([]);
+  const [activeTab, setActiveTab] = useState<"all" | CategoryKey>("all");
+  const [expandedRaw, setExpandedRaw] = useState<string | null>(null);
 
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const importHistory = useDatasetRecords("smart-import-history", []) as any[];
+
+  const checkDuplicate = (
+    title: string,
+    existingNormTitles: Set<string>,
+  ): "new" | "exact_duplicate" | "possible_duplicate" => {
+    const norm = normalizeTitle(title);
+    if (!norm) return "new";
+    if (existingNormTitles.has(norm)) return "exact_duplicate";
+    for (const existing of existingNormTitles) {
+      if (existing.length > 15 && (existing.includes(norm) || norm.includes(existing))) {
+        return "possible_duplicate";
+      }
+    }
+    return "new";
+  };
+
+  const processFile = async (file: File) => {
+    setSelectedFile(file);
     setParsing(true);
-    setParsed(null);
+    setParseError("");
+    setHasParsed(false);
+    setItems([]);
 
     try {
       const formData = new FormData();
       formData.append("file", file);
 
-      const token = localStorage.getItem("uwarl_auth_token") || "";
-      const apiBase = (import.meta as any).env?.VITE_API_URL || "/api";
+      const token = localStorage.getItem("auth_token") || localStorage.getItem("uwarl_auth_token") || "";
+      const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+      const apiBase = isLocal ? "/api" : ((import.meta as any).env?.VITE_API_URL || "/api");
       const res = await fetch(`${apiBase}/import/parse-document`, {
         method: "POST",
         headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -56,251 +110,472 @@ export function SmartDocImport() {
       }
 
       const data = await res.json();
-      const sections: ParsedSections = data.sections || {
-        publications: [],
-        projects: [],
-        awards: [],
-        training: [],
-        academics: [],
-        collaborations: [],
-      };
-      setParsed(sections);
       setParseSource(data.source || "rule_based");
 
-      const initialSelected: Record<string, boolean> = {};
-      (Object.keys(sections) as Array<keyof ParsedSections>).forEach((sec) => {
-        sections[sec].forEach((_: any, idx: number) => {
-          initialSelected[`${sec}:${idx}`] = true;
+      const existingTitles = new Set<string>();
+      [
+        ...getDatasetRecords("repo-records", []),
+        ...getDatasetRecords("research-projects", DATA_SEEDS["research-projects"]),
+        ...getDatasetRecords("training-coord", DATA_SEEDS["training-coord"]),
+        ...getDatasetRecords("academic-talks", DATA_SEEDS["academic-talks"]),
+        ...getDatasetRecords("people-faculty", DATA_SEEDS["people-faculty"]),
+        ...getDatasetRecords("collaborations-mous", DATA_SEEDS["collaborations-mous"]),
+      ].forEach((r: any) => {
+        const n = normalizeTitle(r.title || r.name || "");
+        if (n) existingTitles.add(n);
+      });
+
+      const flat: ExtractedItem[] = [];
+      const sections = data.sections || {};
+      (Object.keys(CATEGORY_LABELS) as CategoryKey[]).forEach((cat) => {
+        const arr = Array.isArray(sections[cat]) ? sections[cat] : [];
+        arr.forEach((raw: any, idx: number) => {
+          const title = String(raw.title || raw.name || "").trim();
+          const dupStatus = checkDuplicate(title, existingTitles);
+          flat.push({
+            ...raw,
+            _uid: `${cat}-${idx}-${Date.now()}`,
+            category: cat,
+            title,
+            date: raw.date || raw.duration || "",
+            duplicate_status: dupStatus,
+            selected: dupStatus === "new",
+          });
         });
       });
-      setSelected(initialSelected);
-      toast.success("Document parsed! Review the extracted items below.");
+
+      setItems(flat);
+      setHasParsed(true);
+      toast.success(`Extracted ${flat.length} record(s). Review before saving.`);
     } catch (err: any) {
-      toast.error(err?.message || "Failed to parse document.");
+      const msg = err?.message || "Failed to parse document.";
+      setParseError(msg);
+      toast.error(msg);
     } finally {
       setParsing(false);
-      e.target.value = "";
     }
   };
 
   const handleConfirmSave = () => {
-    if (!parsed) return;
+    const approved = items.filter((i) => i.selected);
+    if (approved.length === 0) {
+      toast.error("Select at least one record to save.");
+      return;
+    }
     setSaving(true);
     try {
-      let addedCount = 0;
+      let savedCount = 0;
 
-      // 1. Publications & Awards -> repo-records dataset
-      const existingRecords = getDatasetRecords("repo-records", []);
-      const existingTitles = new Set(
-        existingRecords.map((r: any) => String(r.title || "").trim().toLowerCase())
-      );
-      const newRecords: any[] = [];
-
-      parsed.publications.forEach((item, idx) => {
-        if (!selected[`publications:${idx}`]) return;
-        const t = String(item.title || "").trim();
-        if (!t || existingTitles.has(t.toLowerCase())) return;
-        existingTitles.add(t.toLowerCase());
-        newRecords.push({
-          id: `pub-imp-${Date.now()}-${idx}`,
-          type: "publication",
-          subtype: item.subtype || "Journal",
-          title: t,
-          authors: item.authors || "",
-          journal: item.journal || "",
-          date: item.date || "",
+      // 1. Publications & Awards -> repo-records
+      const repoRecs = getDatasetRecords("repo-records", []);
+      const newRepo: any[] = [];
+      approved
+        .filter((i) => i.category === "publications" || i.category === "awards")
+        .forEach((i, idx) => {
+          newRepo.push({
+            id: `${i.category}-imp-${Date.now()}-${idx}`,
+            type: i.category === "publications" ? "publication" : "award",
+            subtype: i.subtype || "Journal",
+            category: i.awardCategory || "faculty",
+            title: i.title,
+            authors: i.authors || "",
+            journal: i.journal || "",
+            recipient: i.recipient || "",
+            organization: i.organization || "",
+            date: i.date || "",
+          });
+          savedCount++;
         });
-        addedCount++;
-      });
-
-      parsed.awards.forEach((item, idx) => {
-        if (!selected[`awards:${idx}`]) return;
-        const t = String(item.title || "").trim();
-        if (!t || existingTitles.has(t.toLowerCase())) return;
-        existingTitles.add(t.toLowerCase());
-        newRecords.push({
-          id: `awd-imp-${Date.now()}-${idx}`,
-          type: "award",
-          category: item.category || "faculty",
-          title: t,
-          recipient: item.recipient || "",
-          organization: item.organization || "",
-          date: item.date || "",
-        });
-        addedCount++;
-      });
-
-      if (newRecords.length > 0) {
-        saveDatasetRecords("repo-records", [...newRecords, ...existingRecords]);
+      if (newRepo.length > 0) {
+        saveDatasetRecords("repo-records", [...newRepo, ...repoRecs]);
       }
 
-      // 2. Projects -> research-projects dataset
-      const existingProjects = getDatasetRecords("research-projects", DATA_SEEDS["research-projects"]);
-      const projTitles = new Set(existingProjects.map((p: any) => String(p.title || "").trim().toLowerCase()));
-      const newProjects = parsed.projects
-        .filter((item, idx) => selected[`projects:${idx}`] && item.title && !projTitles.has(String(item.title).trim().toLowerCase()))
-        .map((item, idx) => ({
+      // 2. Projects -> research-projects
+      const projRecs = getDatasetRecords("research-projects", DATA_SEEDS["research-projects"]);
+      const newProj = approved
+        .filter((i) => i.category === "projects")
+        .map((i, idx) => ({
           id: `proj-imp-${Date.now()}-${idx}`,
-          title: item.title,
-          fundingAgency: item.fundingAgency || "",
-          duration: item.duration || "",
-          amount: item.amount || "",
-          status: item.status || "Completed",
-          type: item.type || "external",
-          description: item.description || "",
+          title: i.title,
+          fundingAgency: i.fundingAgency || "",
+          duration: i.date || "",
+          amount: i.amount || "",
+          status: i.status || "Completed",
+          type: i.type || "external",
+          description: i.description || i.raw_text || "",
         }));
-      if (newProjects.length > 0) {
-        saveDatasetRecords("research-projects", [...newProjects, ...existingProjects]);
-        addedCount += newProjects.length;
+      if (newProj.length > 0) {
+        saveDatasetRecords("research-projects", [...newProj, ...projRecs]);
+        savedCount += newProj.length;
       }
 
-      // 3. Training -> training-coord dataset
-      const existingTraining = getDatasetRecords("training-coord", DATA_SEEDS["training-coord"]);
-      const trainTitles = new Set(existingTraining.map((t: any) => String(t.title || "").trim().toLowerCase()));
-      const newTraining = parsed.training
-        .filter((item, idx) => selected[`training:${idx}`] && item.title && !trainTitles.has(String(item.title).trim().toLowerCase()))
-        .map((item, idx) => ({
+      // 3. Training -> training-coord
+      const trnRecs = getDatasetRecords("training-coord", DATA_SEEDS["training-coord"]);
+      const newTrn = approved
+        .filter((i) => i.category === "training")
+        .map((i, idx) => ({
           id: `trn-imp-${Date.now()}-${idx}`,
-          title: item.title,
-          venue: item.venue || "",
-          date: item.date || "",
-          description: item.description || "",
+          title: i.title,
+          venue: i.venue || "",
+          date: i.date || "",
+          description: i.description || i.raw_text || "",
         }));
-      if (newTraining.length > 0) {
-        saveDatasetRecords("training-coord", [...newTraining, ...existingTraining]);
-        addedCount += newTraining.length;
+      if (newTrn.length > 0) {
+        saveDatasetRecords("training-coord", [...newTrn, ...trnRecs]);
+        savedCount += newTrn.length;
       }
 
-      // 4. Academics -> academic-talks dataset
-      const existingTalks = getDatasetRecords("academic-talks", DATA_SEEDS["academic-talks"]);
-      const talkTitles = new Set(existingTalks.map((t: any) => String(t.title || "").trim().toLowerCase()));
-      const newTalks = parsed.academics
-        .filter((item, idx) => selected[`academics:${idx}`] && item.title && !talkTitles.has(String(item.title).trim().toLowerCase()))
-        .map((item, idx) => ({
+      // 4. Academics -> academic-talks
+      const acadRecs = getDatasetRecords("academic-talks", DATA_SEEDS["academic-talks"]);
+      const newAcad = approved
+        .filter((i) => i.category === "academics")
+        .map((i, idx) => ({
           id: `acad-imp-${Date.now()}-${idx}`,
-          title: item.title,
-          institution: item.institution || "",
-          date: item.date || "",
-          description: item.description || "",
+          title: i.title,
+          institution: i.institution || "",
+          date: i.date || "",
+          description: i.description || i.raw_text || "",
         }));
-      if (newTalks.length > 0) {
-        saveDatasetRecords("academic-talks", [...newTalks, ...existingTalks]);
-        addedCount += newTalks.length;
+      if (newAcad.length > 0) {
+        saveDatasetRecords("academic-talks", [...newAcad, ...acadRecs]);
+        savedCount += newAcad.length;
       }
 
-      // 5. Collaborations -> collaborations-mous dataset
-      const existingMous = getDatasetRecords("collaborations-mous", DATA_SEEDS["collaborations-mous"]);
-      const mouTitles = new Set(existingMous.map((m: any) => String(m.title || "").trim().toLowerCase()));
-      const newMous = parsed.collaborations
-        .filter((item, idx) => selected[`collaborations:${idx}`] && item.title && !mouTitles.has(String(item.title).trim().toLowerCase()))
-        .map((item, idx) => ({
-          id: `mou-imp-${Date.now()}-${idx}`,
-          title: item.title,
-          organization: item.organization || "",
-          date: item.date || "",
-          description: item.description || "",
+      // 5. People -> people-faculty
+      const pplRecs = getDatasetRecords("people-faculty", DATA_SEEDS["people-faculty"]);
+      const newPpl = approved
+        .filter((i) => i.category === "people")
+        .map((i, idx) => ({
+          id: `ppl-imp-${Date.now()}-${idx}`,
+          name: i.title,
+          designation: i.role || "Member",
         }));
-      if (newMous.length > 0) {
-        saveDatasetRecords("collaborations-mous", [...newMous, ...existingMous]);
-        addedCount += newMous.length;
+      if (newPpl.length > 0) {
+        saveDatasetRecords("people-faculty", [...newPpl, ...pplRecs]);
+        savedCount += newPpl.length;
       }
 
-      toast.success(`Saved ${addedCount} new record(s) across sections!`);
-      setParsed(null);
+      // 6. Collaborations -> collaborations-mous
+      const colRecs = getDatasetRecords("collaborations-mous", DATA_SEEDS["collaborations-mous"]);
+      const newCol = approved
+        .filter((i) => i.category === "collaborations")
+        .map((i, idx) => ({
+          id: `col-imp-${Date.now()}-${idx}`,
+          title: i.title,
+          organization: i.organization || "",
+          date: i.date || "",
+          description: i.description || i.raw_text || "",
+        }));
+      if (newCol.length > 0) {
+        saveDatasetRecords("collaborations-mous", [...newCol, ...colRecs]);
+        savedCount += newCol.length;
+      }
+
+      // Save Import History
+      const historyEntry = {
+        id: `hist-${Date.now()}`,
+        filename: selectedFile?.name || "document",
+        uploadedAt: new Date().toLocaleString(),
+        method: parseSource === "gemini" ? "Gemini AI" : "Rule-Based",
+        extractedCount: items.length,
+        approvedCount: savedCount,
+        rejectedCount: items.length - savedCount,
+        status: "Completed",
+      };
+      saveDatasetRecords("smart-import-history", [historyEntry, ...importHistory.slice(0, 19)]);
+
+      toast.success(`Saved ${savedCount} approved record(s) to the database.`);
+      setItems([]);
+      setSelectedFile(null);
     } finally {
       setSaving(false);
     }
   };
 
-  const totalFound = parsed
-    ? (Object.values(parsed) as any[][]).reduce((acc, arr) => acc + arr.length, 0)
-    : 0;
+  const visibleItems = activeTab === "all" ? items : items.filter((i) => i.category === activeTab);
+  const exactDups = items.filter((i) => i.duplicate_status === "exact_duplicate").length;
+  const possibleDups = items.filter((i) => i.duplicate_status === "possible_duplicate").length;
+  const newCount = items.filter((i) => i.duplicate_status === "new").length;
 
   return (
-    <div className="rounded-xl border border-border bg-card p-5 space-y-4">
+    <div className="rounded-xl border border-border bg-card p-5 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-            <FileText className="h-4 w-4 text-sky-600" />
-            Smart Document Import (PDF / Word)
+            <FileText className="h-4 w-4 text-[#1E3A6D]" />
+            Smart Document Importer
           </h3>
           <p className="text-xs text-text-muted mt-0.5">
-            Upload a single .pdf, .docx, or .txt file with monthly updates. Extracted items are previewed before saving.
+            Upload a .pdf, .docx, or .txt file (max 10 MB). Records are previewed with duplicate detection before saving.
           </p>
         </div>
-        <label className="inline-flex items-center gap-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 text-xs font-bold uppercase tracking-wider cursor-pointer shrink-0 self-start sm:self-auto">
-          {parsing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
-          {parsing ? "Parsing..." : "Upload PDF / Word"}
-          <input
-            type="file"
-            accept=".pdf,.docx,.txt"
-            onChange={handleFileChange}
-            disabled={parsing}
-            className="hidden"
-          />
-        </label>
       </div>
 
-      {parsed && (
-        <div className="space-y-4 pt-2 border-t border-border">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-semibold text-foreground">
-              Found {totalFound} item(s){" "}
-              <span className="text-text-muted font-normal">
-                (parsed via {parseSource === "gemini" ? "Gemini AI" : "Heading Parser"})
+      {/* Drag & Drop Upload Area */}
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragActive(true);
+        }}
+        onDragLeave={() => setDragActive(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragActive(false);
+          const f = e.dataTransfer.files?.[0];
+          if (f) processFile(f);
+        }}
+        className={`rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
+          dragActive ? "border-[#1E3A6D] bg-[#EEF3FA]/60" : "border-border bg-secondary/10"
+        }`}
+      >
+        {selectedFile ? (
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs">
+            <FileText className="h-5 w-5 text-[#1E3A6D]" />
+            <span className="font-bold text-foreground">{selectedFile.name}</span>
+            <span className="text-text-muted">({(selectedFile.size / 1024).toFixed(1)} KB)</span>
+            {parsing && (
+              <span className="inline-flex items-center gap-1 text-[#1E3A6D] font-semibold">
+                <Loader2 className="h-3.5 w-3.5 animate-spin" /> Processing...
               </span>
-            </span>
-            <div className="flex gap-2">
+            )}
+            {!parsing && (
               <button
                 type="button"
-                onClick={() => setParsed(null)}
-                className="px-3 py-1.5 rounded-lg border border-border text-xs font-semibold hover:bg-secondary cursor-pointer"
+                onClick={() => {
+                  setSelectedFile(null);
+                  setItems([]);
+                }}
+                className="inline-flex items-center gap-1 text-destructive hover:underline cursor-pointer"
               >
-                Cancel
+                <X className="h-3.5 w-3.5" /> Remove
               </button>
-              <button
-                type="button"
-                onClick={handleConfirmSave}
-                disabled={saving || totalFound === 0}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
-              >
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                {saving ? "Saving..." : "Confirm & Save Selected"}
-              </button>
+            )}
+          </div>
+        ) : (
+          <div className="space-y-2">
+            <Upload className="h-7 w-7 mx-auto text-[#1E3A6D]" />
+            <p className="text-xs text-text-secondary">
+              Drag &amp; drop your PDF, Word (.docx), or TXT file here, or
+            </p>
+            <label className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A6D] hover:bg-[#152A52] text-white px-4 py-2 text-xs font-bold uppercase tracking-wider cursor-pointer">
+              Browse File
+              <input
+                type="file"
+                accept=".pdf,.docx,.txt"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) processFile(f);
+                  e.target.value = "";
+                }}
+                className="hidden"
+              />
+            </label>
+          </div>
+        )}
+      </div>
+
+      {/* Error / Empty State */}
+      {parseError && (
+        <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-700 font-medium">
+          Error: {parseError}
+        </div>
+      )}
+      {!parsing && !parseError && hasParsed && items.length === 0 && (
+        <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 font-medium">
+          No records were extracted from this document. Make sure the document contains readable text and section headings.
+        </div>
+      )}
+
+      {/* Preview & Review Screen */}
+      {items.length > 0 && (
+        <div className="space-y-4 pt-2 border-t border-border">
+          {/* Summary Dashboard */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div className="rounded-lg border border-border p-3 bg-secondary/10">
+              <div className="text-lg font-extrabold text-foreground">{items.length}</div>
+              <div className="text-[11px] text-text-muted">Total Extracted</div>
+            </div>
+            <div className="rounded-lg border border-emerald-500/30 p-3 bg-emerald-500/5">
+              <div className="text-lg font-extrabold text-emerald-600">{newCount}</div>
+              <div className="text-[11px] text-text-muted">New Records</div>
+            </div>
+            <div className="rounded-lg border border-amber-500/30 p-3 bg-amber-500/5">
+              <div className="text-lg font-extrabold text-amber-600">{possibleDups}</div>
+              <div className="text-[11px] text-text-muted">Possible Duplicates</div>
+            </div>
+            <div className="rounded-lg border border-rose-500/30 p-3 bg-rose-500/5">
+              <div className="text-lg font-extrabold text-rose-600">{exactDups}</div>
+              <div className="text-[11px] text-text-muted">Exact Duplicates</div>
             </div>
           </div>
 
-          <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
-            {(Object.keys(parsed) as Array<keyof ParsedSections>).map((sec) => {
-              const items = parsed[sec];
-              if (!items || items.length === 0) return null;
+          {/* Category Tabs */}
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setActiveTab("all")}
+              className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
+                activeTab === "all" ? "bg-[#1E3A6D] text-white" : "bg-secondary text-foreground"
+              }`}
+            >
+              All ({items.length})
+            </button>
+            {(Object.keys(CATEGORY_LABELS) as CategoryKey[]).map((cat) => {
+              const count = items.filter((i) => i.category === cat).length;
+              if (count === 0) return null;
               return (
-                <div key={sec} className="rounded-lg border border-border p-3 space-y-2 bg-secondary/10">
-                  <div className="text-xs font-bold text-foreground">
-                    {SECTION_LABELS[sec]} ({items.length})
-                  </div>
-                  <div className="space-y-1.5">
-                    {items.map((item, idx) => {
-                      const key = `${sec}:${idx}`;
-                      return (
-                        <label key={key} className="flex items-start gap-2 text-xs cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={Boolean(selected[key])}
-                            onChange={(e) => setSelected((prev) => ({ ...prev, [key]: e.target.checked }))}
-                            className="mt-0.5"
-                          />
-                          <span className="leading-snug">
-                            <span className="font-semibold text-foreground">{item.title}</span>
-                            {item.date && <span className="text-text-muted ml-1.5">({item.date})</span>}
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                </div>
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveTab(cat)}
+                  className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer ${
+                    activeTab === cat ? "bg-[#1E3A6D] text-white" : "bg-secondary text-foreground"
+                  }`}
+                >
+                  {CATEGORY_LABELS[cat]} ({count})
+                </button>
               );
             })}
+          </div>
+
+          {/* Editable Records List */}
+          <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
+            {visibleItems.map((item) => (
+              <div key={item._uid} className="rounded-lg border border-border p-3 space-y-2 bg-background">
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={item.selected}
+                    onChange={(e) =>
+                      setItems((prev) =>
+                        prev.map((x) => (x._uid === item._uid ? { ...x, selected: e.target.checked } : x)),
+                      )
+                    }
+                  />
+                  <select
+                    value={item.category}
+                    onChange={(e) =>
+                      setItems((prev) =>
+                        prev.map((x) =>
+                          x._uid === item._uid ? { ...x, category: e.target.value as CategoryKey } : x,
+                        ),
+                      )
+                    }
+                    className="rounded border border-border bg-secondary/30 px-2 py-1 text-[11px] font-semibold"
+                  >
+                    {(Object.keys(CATEGORY_LABELS) as CategoryKey[]).map((c) => (
+                      <option key={c} value={c}>
+                        {CATEGORY_LABELS[c]}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="text"
+                    value={item.title}
+                    onChange={(e) =>
+                      setItems((prev) =>
+                        prev.map((x) => (x._uid === item._uid ? { ...x, title: e.target.value } : x)),
+                      )
+                    }
+                    className="flex-1 min-w-[200px] rounded border border-border px-2 py-1 text-xs font-semibold"
+                  />
+                  <input
+                    type="text"
+                    value={item.date || ""}
+                    placeholder="Year"
+                    onChange={(e) =>
+                      setItems((prev) =>
+                        prev.map((x) => (x._uid === item._uid ? { ...x, date: e.target.value } : x)),
+                      )
+                    }
+                    className="w-20 rounded border border-border px-2 py-1 text-xs"
+                  />
+                  {item.duplicate_status !== "new" && (
+                    <span className="inline-flex items-center gap-1 rounded bg-amber-500/15 text-amber-700 px-2 py-0.5 text-[10px] font-bold">
+                      <AlertTriangle className="h-3 w-3" />
+                      {item.duplicate_status === "exact_duplicate" ? "Exact Duplicate" : "Possible Duplicate"}
+                    </span>
+                  )}
+                  {item.source_page && (
+                    <span className="text-[10px] text-text-muted font-mono">p.{item.source_page}</span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setExpandedRaw(expandedRaw === item._uid ? null : item._uid)}
+                    className="text-[11px] text-sky-600 hover:underline cursor-pointer"
+                  >
+                    Raw
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setItems((prev) => prev.filter((x) => x._uid !== item._uid))}
+                    className="p-1 text-text-muted hover:text-destructive cursor-pointer"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                {expandedRaw === item._uid && item.raw_text && (
+                  <p className="text-[11px] text-text-muted bg-secondary/20 p-2 rounded border border-border/50">
+                    {item.raw_text}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                setItems([]);
+                setSelectedFile(null);
+              }}
+              className="px-4 py-2 rounded-lg border border-border text-xs font-semibold hover:bg-secondary cursor-pointer"
+            >
+              Cancel Import
+            </button>
+            <button
+              type="button"
+              onClick={handleConfirmSave}
+              disabled={saving}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+            >
+              <CheckCircle2 className="h-4 w-4" />
+              {saving ? "Saving..." : `Confirm & Save Selected (${items.filter((i) => i.selected).length})`}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Import History */}
+      {importHistory.length > 0 && (
+        <div className="pt-4 border-t border-border space-y-2">
+          <h4 className="text-xs font-bold text-foreground flex items-center gap-1.5">
+            <History className="h-3.5 w-3.5 text-[#1E3A6D]" /> Recent Import History
+          </h4>
+          <div className="overflow-x-auto rounded-lg border border-border">
+            <table className="w-full text-[11px] text-left">
+              <thead className="bg-secondary/40 text-text-muted uppercase">
+                <tr>
+                  <th className="px-3 py-2">File</th>
+                  <th className="px-3 py-2">Date</th>
+                  <th className="px-3 py-2">Method</th>
+                  <th className="px-3 py-2">Approved / Total</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {importHistory.slice(0, 5).map((h: any) => (
+                  <tr key={h.id}>
+                    <td className="px-3 py-2 font-semibold">{h.filename}</td>
+                    <td className="px-3 py-2 text-text-muted">{h.uploadedAt}</td>
+                    <td className="px-3 py-2">{h.method}</td>
+                    <td className="px-3 py-2 font-mono">
+                      {h.approvedCount} / {h.extractedCount}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       )}

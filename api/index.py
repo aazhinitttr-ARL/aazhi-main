@@ -68,6 +68,7 @@ app.include_router(assets.router)
 app.include_router(settings.router)
 app.include_router(audit_logs.router)
 app.include_router(doc_import.router)
+app.include_router(doc_import.router, prefix="/api")
 
 
 @app.get("/")

@@ -1,5 +1,6 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useState, useEffect, useMemo, useRef } from "react";
+import { SmartDocImport } from "@/components/smart-doc-import";
 import {
   LayoutDashboard,
   FolderGit2,
@@ -6360,7 +6361,9 @@ function Admin() {
                 </div>
               </div>
 
-              {/* Backup Actions Card */}
+              <SmartDocImport />
+
+            {/* Backup Actions Card */}
               <div className="p-6 rounded-xl border border-border bg-card space-y-4">
                 <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">Website Backup Control Panel</h3>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 pt-2">
