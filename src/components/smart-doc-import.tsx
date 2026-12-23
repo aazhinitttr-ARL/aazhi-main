@@ -48,6 +48,41 @@ const CATEGORY_LABELS: Record<CategoryKey, string> = {
   collaborations: "Collaborations",
 };
 
+export interface TargetSectionOption {
+  id: string;
+  label: string;
+  datasetKey: string;
+  type?: string;
+  subtype?: string;
+}
+
+const TARGET_SECTIONS: TargetSectionOption[] = [
+  { id: "auto", label: "Auto-Detect from Document", datasetKey: "" },
+  { id: "pub_journal", label: "Publications → Journal Articles", datasetKey: "records", type: "publication", subtype: "journal" },
+  { id: "pub_conference", label: "Publications → Conference Papers", datasetKey: "records", type: "publication", subtype: "conference" },
+  { id: "pub_book", label: "Publications → Books / Chapters", datasetKey: "records", type: "publication", subtype: "book" },
+  { id: "awards", label: "Awards → Awards & Recognition", datasetKey: "records", type: "award" },
+  { id: "res_projects", label: "Research → Funded Projects & Grants", datasetKey: "research-projects" },
+  { id: "res_equipment", label: "Research → Equipment & Facilities", datasetKey: "research-equipment" },
+  { id: "res_activities", label: "Research → Field Activities", datasetKey: "research-activities" },
+  { id: "res_discussions", label: "Research → Scientific Colloquia", datasetKey: "research-discussions" },
+  { id: "trn_coord", label: "Training → PDP as Coordinator", datasetKey: "training", type: "coord" },
+  { id: "trn_pdp", label: "Training → PDP as Resource Person", datasetKey: "training", type: "pdp" },
+  { id: "trn_host", label: "Training → HOST Programmes", datasetKey: "training", type: "host" },
+  { id: "trn_pg", label: "Training → PG Courses (M.Tech)", datasetKey: "training", type: "pg" },
+  { id: "acad_pg", label: "Academic Activities → PG Courses (M.Tech)", datasetKey: "training", type: "pg" },
+  { id: "acad_talks", label: "Academic Activities → Invited Talks & Lectures", datasetKey: "records", type: "talk" },
+  { id: "acad_workshops", label: "Academic Activities → Workshops & Seminars", datasetKey: "records", type: "workshop" },
+  { id: "acad_bos", label: "Academic Activities → Board of Studies", datasetKey: "records", type: "bos" },
+  { id: "acad_dc", label: "Academic Activities → Research Meetings", datasetKey: "records", type: "dc" },
+  { id: "col_mous", label: "Collaborations → MoUs", datasetKey: "collaborations-mous" },
+  { id: "col_institutions", label: "Collaborations → Partner Institutions", datasetKey: "collaborations-institutions" },
+  { id: "col_activities", label: "Collaborations → Consultancy Activities", datasetKey: "collaborations-activities" },
+  { id: "ppl_members", label: "People → Directory Members", datasetKey: "people-members" },
+  { id: "ppl_internships", label: "People → Internships", datasetKey: "people-internships" },
+  { id: "gal_records", label: "Gallery → Photo Gallery Records", datasetKey: "gallery-records" },
+];
+
 const normalizeTitle = (t: string) =>
   String(t || "")
     .toLowerCase()
@@ -64,6 +99,7 @@ export function SmartDocImport() {
   const [parseError, setParseError] = useState("");
   const [hasParsed, setHasParsed] = useState(false);
   const [items, setItems] = useState<ExtractedItem[]>([]);
+  const [targetSectionId, setTargetSectionId] = useState<string>("auto");
   const [activeTab, setActiveTab] = useState<"all" | CategoryKey>("all");
   const [expandedRaw, setExpandedRaw] = useState<string | null>(null);
 
@@ -169,6 +205,46 @@ export function SmartDocImport() {
     setSaving(true);
     try {
       let savedCount = 0;
+
+      const targetOpt = TARGET_SECTIONS.find((s) => s.id === targetSectionId);
+      if (targetOpt && targetOpt.id !== "auto" && targetOpt.datasetKey) {
+        const existing = getDatasetRecords(
+          targetOpt.datasetKey,
+          Array.isArray((DATA_SEEDS as any)[targetOpt.datasetKey]) ? (DATA_SEEDS as any)[targetOpt.datasetKey] : [],
+        );
+        const mapped = approved.map((item, idx) => {
+          const clean: Record<string, any> = {
+            id: `imp_${targetOpt.id}_${Date.now()}_${idx}`,
+          };
+          if (targetOpt.type) clean.type = targetOpt.type;
+          if (targetOpt.subtype) clean.subtype = targetOpt.subtype;
+          Object.entries(item).forEach(([k, v]) => {
+            if (["_uid", "selected", "duplicate_status", "source_page", "raw_text", "category"].includes(k)) return;
+            if (v !== undefined && v !== null && String(v).trim() !== "") {
+              clean[k] = v;
+            }
+          });
+          return clean;
+        });
+        saveDatasetRecords(targetOpt.datasetKey, [...mapped, ...existing]);
+        savedCount = mapped.length;
+        saveDatasetRecords("smart-import-history", [
+          {
+            id: `hist_${Date.now()}`,
+            fileName: selectedFile?.name || "Uploaded Document",
+            timestamp: new Date().toISOString(),
+            count: savedCount,
+            target: targetOpt.label,
+          },
+          ...importHistory.slice(0, 19),
+        ]);
+        toast.success("SUCCESSFULLY UPDATED");
+        setItems([]);
+        setHasParsed(false);
+        setSelectedFile(null);
+        setSaving(false);
+        return;
+      }
 
       // 1. Publications & Awards -> repo-records
       const repoRecs = getDatasetRecords("repo-records", []);
@@ -316,6 +392,28 @@ export function SmartDocImport() {
       </div>
 
       {/* Drag & Drop Upload Area */}
+      <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-border bg-secondary/10 p-3">
+        <div>
+          <span className="text-[11px] font-bold uppercase tracking-wider text-foreground block">
+            Target Page &amp; Section
+          </span>
+          <span className="text-[11px] text-text-muted">
+            Choose where to save extracted rows (partial columns are saved as-is; missing columns are left blank).
+          </span>
+        </div>
+        <select
+          value={targetSectionId}
+          onChange={(e) => setTargetSectionId(e.target.value)}
+          className="rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground outline-none focus:border-[#561C24]"
+        >
+          {TARGET_SECTIONS.map((sec) => (
+            <option key={sec.id} value={sec.id}>
+              {sec.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
       <div
         onDragOver={(e) => {
           e.preventDefault();
