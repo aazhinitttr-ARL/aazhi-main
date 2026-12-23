@@ -1557,21 +1557,10 @@ function Admin() {
                     </div>
                   </div>
 
-                  {/* Subtitle & Description Settings */}
+                  {/* Description Settings */}
                   <div className="p-4 rounded-xl border border-border bg-secondary/10 space-y-3">
-                    <span className="text-[10px] font-bold text-black uppercase tracking-wider block">Hero Subtitle & Description Settings</span>
+                    <span className="text-[10px] font-bold text-black uppercase tracking-wider block">Hero Description Settings</span>
                     <div className="space-y-3">
-                      <label className="block space-y-1">
-                        <span className="text-[9px] font-bold text-black uppercase">Hero Subtitle</span>
-                        <ResizingTextarea
-                          value={settings.heroSubtitle || ""}
-                          onChange={(val) => {
-                            saveSettings({ ...settings, heroSubtitle: val });
-                          }}
-                          maxLength={1000}
-                          placeholder="Line 1: Aazhi Research Laboratory...\nLine 2: A Pioneering Center..."
-                        />
-                      </label>
                       <label className="block space-y-1">
                         <span className="text-[9px] font-bold text-black uppercase">Hero Description</span>
                         <ResizingTextarea
