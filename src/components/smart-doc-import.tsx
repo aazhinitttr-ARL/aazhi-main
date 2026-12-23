@@ -316,9 +316,11 @@ export function SmartDocImport() {
       };
       saveDatasetRecords("smart-import-history", [historyEntry, ...importHistory.slice(0, 19)]);
 
-      toast.success(`Saved ${savedCount} approved record(s) to the database.`);
+      toast.success(`Updated successfully! Saved ${savedCount} record(s).`);
       setItems([]);
       setSelectedFile(null);
+    } catch (err: any) {
+      toast.error(`Updation failed: ${err?.message || "Could not save records."}`);
     } finally {
       setSaving(false);
     }
