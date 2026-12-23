@@ -1294,7 +1294,7 @@ function Home() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-10 md:py-14">
           <div className="max-w-2xl space-y-6">
             {/* Top Row: Profile Photo + Name & Title */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 animate-fade-up">
               {settings.heroPhoto && (
                 <img
                   src={resolveAssetUrl(settings.heroPhoto)}
@@ -1321,7 +1321,10 @@ function Home() {
             </div>
 
             {/* Bio */}
-            <div className="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed text-justify">
+            <div
+              className="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed text-justify animate-fade-up"
+              style={{ animationDelay: "0.08s" }}
+            >
               <p className="font-semibold text-slate-900">
                 Founder &amp; Principal Investigator, Aazhi Research Laboratory (ARL). Specializing in Underwater Acoustics, Subsea Robotics, Marine Signal Processing &amp; Ocean Observation.
               </p>
@@ -1332,7 +1335,10 @@ function Home() {
             </div>
 
             {/* Stats Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 rounded-xl border border-[#C5D3E8] bg-[#EEF3FA]/90 backdrop-blur-sm p-4 shadow-xs">
+            <div
+              className="grid grid-cols-2 sm:grid-cols-4 gap-4 rounded-xl border border-[#C5D3E8] bg-white/70 backdrop-blur-sm p-4 shadow-xs animate-fade-up"
+              style={{ animationDelay: "0.16s" }}
+            >
               <div>
                 <div className="text-lg sm:text-xl font-extrabold text-[#1E3A6D]">25+</div>
                 <div className="text-[11px] text-slate-600">Years Experience</div>
@@ -1352,12 +1358,15 @@ function Home() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div
+              className="flex flex-wrap items-center gap-3 animate-fade-up"
+              style={{ animationDelay: "0.24s" }}
+            >
               <Link
                 to="/research"
-                className="inline-flex items-center gap-2 rounded-md bg-[#1E3A6D] hover:bg-[#152A52] text-white font-bold text-xs uppercase px-5 py-2.5 transition-colors"
+                className="group inline-flex items-center gap-2 rounded-md bg-[#1E3A6D] hover:bg-[#152A52] text-white font-bold text-xs uppercase px-5 py-2.5 transition-colors"
               >
-                Explore Research <ArrowRight className="h-4 w-4" />
+                Explore Research <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/publications"

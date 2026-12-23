@@ -198,7 +198,7 @@ function MainNav() {
             <Link
               to={item.to}
               activeOptions={{ exact: item.to === "/" }}
-              className="whitespace-nowrap rounded-lg px-2 py-1.5 text-[10.5px] font-semibold uppercase tracking-wide text-foreground/80 hover:bg-secondary hover:text-foreground transition-colors inline-flex items-center gap-0.5"
+              className="nav-underline-sweep whitespace-nowrap rounded-lg px-2 py-1.5 text-[10.5px] font-semibold uppercase tracking-wide text-foreground/80 hover:bg-secondary hover:text-foreground transition-colors inline-flex items-center gap-0.5"
               activeProps={{
                 className:
                   "whitespace-nowrap rounded-lg px-2 py-1.5 text-[10.5px] font-bold uppercase tracking-wide bg-sky-500/10 text-sky-700 dark:text-sky-300 inline-flex items-center gap-0.5",
@@ -252,9 +252,29 @@ export function SiteHeader() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expandedNav, setExpandedNav] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-[1000] border-b border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A]">
+    <header
+      className={`sticky top-0 z-[1000] transition-all duration-300 text-[#0F172A] ${
+        scrolled
+          ? "bg-white/75 backdrop-blur-md border-b border-slate-200/70 shadow-xs"
+          : "bg-[#FFFFFF] border-b border-[#E2E8F0]"
+      }`}
+    >
       <div className="flex w-full items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-3 sm:py-4">
         {/* Mobile/Tablet hamburger + brand */}
         <div className="flex lg:hidden items-center gap-2 min-w-0">
@@ -361,6 +381,11 @@ export function SiteHeader() {
           })}
         </nav>
       )}
+      {/* 2px Navy Blue Scroll Progress Bar */}
+      <div
+        className="h-[2px] bg-[#1E3A6D] transition-[width] duration-75 ease-out pointer-events-none"
+        style={{ width: `${scrollProgress}%` }}
+      />
     </header>
   );
 }

@@ -204,6 +204,53 @@
   }
 }
 
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 0.5s ease-out both;
+}
+
+.nav-underline-sweep {
+  position: relative;
+}
+
+.nav-underline-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.15rem;
+  height: 2px;
+  background-color: #1E3A6D;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s ease-out;
+}
+
+.nav-underline-sweep:hover::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .nav-underline-sweep::after {
+    transition: none !important;
+  }
+}
+
 /* ==========================================================================
    OCEAN THEME & VISUAL EXPERIENCE ENHANCEMENTS
    ========================================================================== */
