@@ -232,21 +232,39 @@ export function SmartDocImport() {
         savedCount += newProj.length;
       }
 
-      // 3. Training -> training-coord
-      const trnRecs = getDatasetRecords("training-coord", DATA_SEEDS["training-coord"]);
-      const newTrn = approved
+      // 3. Training -> route to training-coord / training-pdp / training-host / training-internship
+      const trainingGroups: Record<string, any[]> = {
+        "training-coord": [],
+        "training-pdp": [],
+        "training-host": [],
+        "training-internship": [],
+      };
+      approved
         .filter((i) => i.category === "training")
-        .map((i, idx) => ({
-          id: `trn-imp-${Date.now()}-${idx}`,
-          title: i.title,
-          venue: i.venue || "",
-          date: i.date || "",
-          description: i.description || i.raw_text || "",
-        }));
-      if (newTrn.length > 0) {
-        saveDatasetRecords("training-coord", [...newTrn, ...trnRecs]);
-        savedCount += newTrn.length;
-      }
+        .forEach((i, idx) => {
+          const sub = String(i.subSection || "").toLowerCase();
+          const targetKey = sub.includes("resource")
+            ? "training-pdp"
+            : sub.includes("internship")
+              ? "training-internship"
+              : sub.includes("host")
+                ? "training-host"
+                : "training-coord";
+          trainingGroups[targetKey].push({
+            id: `trn-imp-${Date.now()}-${idx}`,
+            title: i.title,
+            venue: i.venue || "",
+            date: i.date || "",
+            description: i.description || i.raw_text || "",
+          });
+          savedCount++;
+        });
+      Object.entries(trainingGroups).forEach(([key, list]) => {
+        if (list.length > 0) {
+          const existing = getDatasetRecords(key, (DATA_SEEDS as any)[key] || []);
+          saveDatasetRecords(key, [...list, ...existing]);
+        }
+      });
 
       // 4. Academics already saved to repo-records above for /academic-activities
 
@@ -493,6 +511,11 @@ export function SmartDocImport() {
                       </option>
                     ))}
                   </select>
+                  {item.subSection && (
+                    <span className="inline-flex items-center rounded bg-[#EEF3FA] border border-[#C5D3E8] text-[#1E3A6D] px-2 py-0.5 text-[10px] font-bold">
+                      {item.subSection}
+                    </span>
+                  )}
                   <input
                     type="text"
                     value={item.title}

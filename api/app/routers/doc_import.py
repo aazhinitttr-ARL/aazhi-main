@@ -119,6 +119,7 @@ def _parse_rule_based(pages: List[Tuple[int, str]], doc_id: str) -> Dict[str, Li
     current_category = "publications"
     current_subtype = "Journal"
 
+    seen_lines = set()
     for page_num, text in pages:
         for raw_line in text.splitlines():
             line = raw_line.strip()
@@ -126,7 +127,7 @@ def _parse_rule_based(pages: List[Tuple[int, str]], doc_id: str) -> Dict[str, Li
                 continue
 
             detected = _detect_category(line)
-            if detected:
+            if detected and not line.lower().startswith("pdp |") and "as resource person" not in line.lower():
                 current_category = detected
                 if detected == "publications":
                     low = line.lower()
@@ -156,6 +157,28 @@ def _parse_rule_based(pages: List[Tuple[int, str]], doc_id: str) -> Dict[str, Li
             ]
             if any(np in low_clean for np in noise_phrases):
                 continue
+            if low_clean in seen_lines:
+                continue
+            seen_lines.add(low_clean)
+
+            # Line-level category refinement for Training / Academics
+            item_category = current_category
+            sub_section = ""
+            if "as resource person" in low_clean or low_clean.startswith("pdp"):
+                item_category = "training"
+                sub_section = "PDP as Resource Person"
+            elif "internship" in low_clean:
+                item_category = "training"
+                sub_section = "Internships"
+            elif "mastering the 3p" in low_clean or "cd –" in low_clean or "cd -" in low_clean:
+                item_category = "training"
+                sub_section = "PDP as Coordinator"
+            elif "doctoral committee" in low_clean:
+                item_category = "academics"
+                sub_section = "Research Meetings / DC"
+            elif "delivered a talk" in low_clean or "invited talk" in low_clean:
+                item_category = "academics"
+                sub_section = "Invited Talks & Lectures"
 
             year_match = re.search(r"\b(?:19|20)\d{2}\b", cleaned)
             year_str = year_match.group(0) if year_match else ""
@@ -170,9 +193,10 @@ def _parse_rule_based(pages: List[Tuple[int, str]], doc_id: str) -> Dict[str, Li
                 "validation_status": "valid" if len(cleaned) >= 15 else "incomplete",
                 "review_status": "pending",
                 "duplicate_status": "new",
+                "subSection": sub_section,
             }
 
-            if current_category == "publications":
+            if item_category == "publications":
                 sections["publications"].append({
                     **base_meta,
                     "category": "publications",
@@ -183,7 +207,7 @@ def _parse_rule_based(pages: List[Tuple[int, str]], doc_id: str) -> Dict[str, Li
                     "date": year_str,
                     "doi": doi_str,
                 })
-            elif current_category == "projects":
+            elif item_category == "projects":
                 sections["projects"].append({
                     **base_meta,
                     "category": "projects",
@@ -195,7 +219,7 @@ def _parse_rule_based(pages: List[Tuple[int, str]], doc_id: str) -> Dict[str, Li
                     "type": "external",
                     "description": cleaned,
                 })
-            elif current_category == "awards":
+            elif item_category == "awards":
                 sections["awards"].append({
                     **base_meta,
                     "category": "awards",
@@ -205,7 +229,7 @@ def _parse_rule_based(pages: List[Tuple[int, str]], doc_id: str) -> Dict[str, Li
                     "date": year_str,
                     "awardCategory": "faculty",
                 })
-            elif current_category == "training":
+            elif item_category == "training":
                 sections["training"].append({
                     **base_meta,
                     "category": "training",
@@ -214,7 +238,7 @@ def _parse_rule_based(pages: List[Tuple[int, str]], doc_id: str) -> Dict[str, Li
                     "date": year_str,
                     "description": cleaned,
                 })
-            elif current_category == "academics":
+            elif item_category == "academics":
                 sections["academics"].append({
                     **base_meta,
                     "category": "academics",
@@ -223,7 +247,7 @@ def _parse_rule_based(pages: List[Tuple[int, str]], doc_id: str) -> Dict[str, Li
                     "date": year_str,
                     "description": cleaned,
                 })
-            elif current_category == "people":
+            elif item_category == "people":
                 sections["people"].append({
                     **base_meta,
                     "category": "people",
@@ -232,7 +256,7 @@ def _parse_rule_based(pages: List[Tuple[int, str]], doc_id: str) -> Dict[str, Li
                     "role": "",
                     "date": year_str,
                 })
-            elif current_category == "collaborations":
+            elif item_category == "collaborations":
                 sections["collaborations"].append({
                     **base_meta,
                     "category": "collaborations",
