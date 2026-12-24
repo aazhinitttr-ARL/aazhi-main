@@ -1545,6 +1545,16 @@ function Admin() {
                           className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
                         />
                       </label>
+                      <label className="block space-y-1 sm:col-span-2">
+                        <span className="text-[9px] font-bold text-black uppercase">Place</span>
+                        <input
+                          type="text"
+                          placeholder="Chennai"
+                          value={(settings as any).heroPlace || ""}
+                          onChange={(e) => saveSettings({ ...settings, heroPlace: e.target.value } as any)}
+                          className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
+                        />
+                      </label>
                     </div>
                   </div>
 
@@ -2209,6 +2219,34 @@ function Admin() {
                     </table>
                   </div>
                 )}
+              </div>
+
+              {/* Research & Facilities Side Video Player */}
+              <div className="p-5 rounded-xl border border-border bg-card space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-extrabold text-xs text-foreground uppercase">Research &amp; Facilities Side Video</h3>
+                    <p className="text-4xs text-text-muted mt-0.5">Video shown on the right (1/4 width) next to the main Research &amp; Facilities image carousel.</p>
+                  </div>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                  <input
+                    type="url"
+                    placeholder="Paste video URL (.mp4 / Supabase asset URL)..."
+                    value={(settings as any).researchSideVideoUrl || ""}
+                    onChange={(e) => saveSettings({ ...settings, researchSideVideoUrl: e.target.value } as any)}
+                    className="flex-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-xs outline-none focus:border-teal-500"
+                  />
+                  {(settings as any).researchSideVideoUrl && (
+                    <button
+                      type="button"
+                      onClick={() => saveSettings({ ...settings, researchSideVideoUrl: "" } as any)}
+                      className="px-3 py-2 rounded-lg border border-border text-xs font-bold text-destructive hover:bg-destructive/10 cursor-pointer shrink-0"
+                    >
+                      Remove Video
+                    </button>
+                  )}
+                </div>
               </div>
 
               {/* About Laboratory Card (shown on the Research & Facilities page) */}

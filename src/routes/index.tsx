@@ -1315,7 +1315,7 @@ function Home() {
                 <p className="text-xs sm:text-sm text-slate-600 leading-snug">
                   {(settings.heroInstitution || "National Institute of Technical Teachers Training and Research (NITTTR), Chennai").replace(/,\s*Chennai$/i, "")}
                   <br />
-                  Chennai
+                  {(settings as any).heroPlace || "Chennai"}
                 </p>
               </div>
             </div>

@@ -1072,15 +1072,31 @@ function ResearchPage() {
       {/* Sticky Section Navigation */}
       <StickySectionNav items={navItems} onItemClick={handleNavScroll} />
 
-      {/* Facilities image banner carousel (auto-advancing) */}
-      {carouselImages.length > 0 && (
-        <section className="mx-auto max-w-5xl px-6 mt-10">
-          <CardImageCarousel
-            images={carouselImages}
-            captions={carouselCaptions}
-            title="Research & Facilities"
-            activeColorClass="bg-cyan-500"
-          />
+      {/* Facilities image banner carousel (3/4) + Side Video Player (1/4) */}
+      {(carouselImages.length > 0 || (settings as any).researchSideVideoUrl) && (
+        <section className="mx-auto max-w-6xl px-6 mt-10">
+          <div className="grid gap-6 lg:grid-cols-4 items-stretch">
+            {carouselImages.length > 0 && (
+              <div className={(settings as any).researchSideVideoUrl ? "lg:col-span-3 min-w-0" : "lg:col-span-4 min-w-0"}>
+                <CardImageCarousel
+                  images={carouselImages}
+                  captions={carouselCaptions}
+                  title="Research & Facilities"
+                  activeColorClass="bg-cyan-500"
+                />
+              </div>
+            )}
+            {(settings as any).researchSideVideoUrl && (
+              <div className="lg:col-span-1 rounded-xl border border-border bg-black overflow-hidden flex items-center justify-center shadow-sm">
+                <video
+                  src={resolveAssetUrl((settings as any).researchSideVideoUrl)}
+                  controls
+                  playsInline
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+          </div>
         </section>
       )}
 
