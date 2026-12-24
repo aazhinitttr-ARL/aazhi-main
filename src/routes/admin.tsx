@@ -2269,6 +2269,13 @@ function Admin() {
                     </button>
                   )}
                 </div>
+                <input
+                  type="text"
+                  placeholder="Video Caption (e.g. Video · Underwater Data Collection & Lab Milestones)"
+                  value={(settings as any).researchVideoCaption || ""}
+                  onChange={(e) => saveSettings({ ...settings, researchVideoCaption: e.target.value } as any)}
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs outline-none focus:border-teal-500"
+                />
               </div>
 
               {/* About Laboratory Card (shown on the Research & Facilities page) */}

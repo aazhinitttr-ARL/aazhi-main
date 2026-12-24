@@ -1072,41 +1072,91 @@ function ResearchPage() {
       {/* Sticky Section Navigation */}
       <StickySectionNav items={navItems} onItemClick={handleNavScroll} />
 
-      {/* Side Video Player (1/4 Left) + Facilities image banner carousel (3/4 Right) */}
-      <section className="mx-auto max-w-6xl px-6 mt-10">
-        <div className="grid gap-6 lg:grid-cols-4 items-stretch">
-          {/* Left: Video Player (1/4 width, always visible) */}
-          <div className="lg:col-span-1 rounded-xl border border-border bg-slate-950 overflow-hidden flex flex-col items-center justify-center shadow-sm min-h-[220px]">
-            {(settings as any).researchSideVideoUrl ? (
-              <video
-                src={resolveAssetUrl((settings as any).researchSideVideoUrl)}
-                controls
-                playsInline
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="p-4 text-center space-y-1.5 text-slate-400">
-                <div className="mx-auto h-10 w-10 rounded-full border border-slate-700 bg-slate-900 flex items-center justify-center text-xs font-bold">
-                  ▶
-                </div>
-                <p className="text-xs font-semibold text-slate-300">Lab Video Player</p>
-                <p className="text-[11px] text-slate-500">Upload video in Admin → Research</p>
+      {/* Bento Showcase: 2 Left Carousels + Center Lab Video Player + 2 Right Carousels */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 mt-10">
+        {(() => {
+          const splitSlice = (slot: number) => {
+            if (carouselImages.length === 0) return { imgs: [] as string[], caps: [] as string[] };
+            const imgs = carouselImages.filter((_, i) => i % 4 === slot);
+            const caps = carouselCaptions.filter((_, i) => i % 4 === slot);
+            return imgs.length > 0 ? { imgs, caps } : { imgs: carouselImages, caps: carouselCaptions };
+          };
+          const s0 = splitSlice(0);
+          const s1 = splitSlice(1);
+          const s2 = splitSlice(2);
+          const s3 = splitSlice(3);
+          return (
+            <div className="grid gap-4 lg:grid-cols-4 items-stretch">
+              {/* Left Column: 2 Stacked Carousels */}
+              <div className="lg:col-span-1 flex flex-col gap-4 min-w-0">
+                {s0.imgs.length > 0 && (
+                  <CardImageCarousel
+                    images={s0.imgs}
+                    captions={s0.caps}
+                    title="Underwater Research & Data Collection"
+                    activeColorClass="bg-cyan-500"
+                  />
+                )}
+                {s1.imgs.length > 0 && (
+                  <CardImageCarousel
+                    images={s1.imgs}
+                    captions={s1.caps}
+                    title="Acoustic Sensors & Instrumentation"
+                    activeColorClass="bg-cyan-500"
+                  />
+                )}
               </div>
-            )}
-          </div>
 
-          {/* Right: Main Image Carousel (3/4 width) */}
-          {carouselImages.length > 0 && (
-            <div className="lg:col-span-3 min-w-0">
-              <CardImageCarousel
-                images={carouselImages}
-                captions={carouselCaptions}
-                title="Research & Facilities"
-                activeColorClass="bg-cyan-500"
-              />
+              {/* Center Column: Lab Video Player */}
+              <div className="lg:col-span-2 rounded-2xl border border-slate-800 bg-[#0B1B36] text-white p-4 flex flex-col justify-between shadow-lg min-h-[280px]">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-bold tracking-tight">Lab Video Player</span>
+                </div>
+                <div className="relative flex-1 rounded-xl overflow-hidden bg-black flex items-center justify-center min-h-[200px]">
+                  {(settings as any).researchSideVideoUrl ? (
+                    <video
+                      src={resolveAssetUrl((settings as any).researchSideVideoUrl)}
+                      controls
+                      playsInline
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="p-6 text-center space-y-2 text-slate-400">
+                      <div className="mx-auto h-12 w-12 rounded-full border border-slate-700 bg-slate-900/80 flex items-center justify-center text-sm font-bold text-white">
+                        ▶
+                      </div>
+                      <p className="text-xs font-semibold text-slate-300">Lab Video Player</p>
+                      <p className="text-[11px] text-slate-500">Upload video in Admin → Research</p>
+                    </div>
+                  )}
+                </div>
+                <div className="mt-3 rounded-lg border border-slate-700/70 bg-slate-900/60 px-3 py-2 text-center text-xs text-slate-300">
+                  {(settings as any).researchVideoCaption || "Video · Underwater Data Collection & Lab Milestones"}
+                </div>
+              </div>
+
+              {/* Right Column: 2 Stacked Carousels */}
+              <div className="lg:col-span-1 flex flex-col gap-4 min-w-0">
+                {s2.imgs.length > 0 && (
+                  <CardImageCarousel
+                    images={s2.imgs}
+                    captions={s2.caps}
+                    title="Inauguration & Milestones"
+                    activeColorClass="bg-cyan-500"
+                  />
+                )}
+                {s3.imgs.length > 0 && (
+                  <CardImageCarousel
+                    images={s3.imgs}
+                    captions={s3.caps}
+                    title="Field Activities & Ocean Expeditions"
+                    activeColorClass="bg-cyan-500"
+                  />
+                )}
+              </div>
             </div>
-          )}
-        </div>
+          );
+        })()}
       </section>
 
       <div className="mx-auto max-w-5xl px-6 mt-12 space-y-16">
