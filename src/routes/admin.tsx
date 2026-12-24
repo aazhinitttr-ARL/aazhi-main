@@ -4462,7 +4462,7 @@ function Admin() {
                     <div className="flex flex-wrap justify-between items-center gap-3 border-b border-border/40 pb-3">
                       <h3 className="font-extrabold text-sm text-foreground uppercase">Publications Catalog</h3>
                       <button
-                        onClick={() => setEditingItem({ key: "repo-records", isNew: true, data: { type: "publication", subtype: "Journal", title: "", organization: "", authors: "", doi: "", date: "", summary: "", attachments: [] } })}
+                        onClick={() => setEditingItem({ key: "repo-records", isNew: true, data: { type: "publication", subtype: pubSubtypeFilter !== "All" ? pubSubtypeFilter : "Journal", title: "", organization: "", authors: "", doi: "", date: "", summary: "", attachments: [] } })}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#561C24] text-white hover:bg-[#43151B] text-xs font-bold uppercase tracking-wider font-sans cursor-pointer"
                       >
                         <Plus className="h-3.5 w-3.5" /> Add Publication
