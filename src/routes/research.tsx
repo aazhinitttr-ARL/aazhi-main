@@ -1072,33 +1072,42 @@ function ResearchPage() {
       {/* Sticky Section Navigation */}
       <StickySectionNav items={navItems} onItemClick={handleNavScroll} />
 
-      {/* Facilities image banner carousel (3/4) + Side Video Player (1/4) */}
-      {(carouselImages.length > 0 || (settings as any).researchSideVideoUrl) && (
-        <section className="mx-auto max-w-6xl px-6 mt-10">
-          <div className="grid gap-6 lg:grid-cols-4 items-stretch">
-            {carouselImages.length > 0 && (
-              <div className={(settings as any).researchSideVideoUrl ? "lg:col-span-3 min-w-0" : "lg:col-span-4 min-w-0"}>
-                <CardImageCarousel
-                  images={carouselImages}
-                  captions={carouselCaptions}
-                  title="Research & Facilities"
-                  activeColorClass="bg-cyan-500"
-                />
-              </div>
-            )}
-            {(settings as any).researchSideVideoUrl && (
-              <div className="lg:col-span-1 rounded-xl border border-border bg-black overflow-hidden flex items-center justify-center shadow-sm">
-                <video
-                  src={resolveAssetUrl((settings as any).researchSideVideoUrl)}
-                  controls
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
+      {/* Side Video Player (1/4 Left) + Facilities image banner carousel (3/4 Right) */}
+      <section className="mx-auto max-w-6xl px-6 mt-10">
+        <div className="grid gap-6 lg:grid-cols-4 items-stretch">
+          {/* Left: Video Player (1/4 width, always visible) */}
+          <div className="lg:col-span-1 rounded-xl border border-border bg-slate-950 overflow-hidden flex flex-col items-center justify-center shadow-sm min-h-[220px]">
+            {(settings as any).researchSideVideoUrl ? (
+              <video
+                src={resolveAssetUrl((settings as any).researchSideVideoUrl)}
+                controls
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="p-4 text-center space-y-1.5 text-slate-400">
+                <div className="mx-auto h-10 w-10 rounded-full border border-slate-700 bg-slate-900 flex items-center justify-center text-xs font-bold">
+                  ▶
+                </div>
+                <p className="text-xs font-semibold text-slate-300">Lab Video Player</p>
+                <p className="text-[11px] text-slate-500">Upload video in Admin → Research</p>
               </div>
             )}
           </div>
-        </section>
-      )}
+
+          {/* Right: Main Image Carousel (3/4 width) */}
+          {carouselImages.length > 0 && (
+            <div className="lg:col-span-3 min-w-0">
+              <CardImageCarousel
+                images={carouselImages}
+                captions={carouselCaptions}
+                title="Research & Facilities"
+                activeColorClass="bg-cyan-500"
+              />
+            </div>
+          )}
+        </div>
+      </section>
 
       <div className="mx-auto max-w-5xl px-6 mt-12 space-y-16">
         {/* Data Collection & Field Activities */}

@@ -2226,13 +2226,35 @@ function Admin() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="font-extrabold text-xs text-foreground uppercase">Research &amp; Facilities Side Video</h3>
-                    <p className="text-4xs text-text-muted mt-0.5">Video shown on the right (1/4 width) next to the main Research &amp; Facilities image carousel.</p>
+                    <p className="text-4xs text-text-muted mt-0.5">Video shown on the left (1/4 width) next to the main Research &amp; Facilities image carousel.</p>
                   </div>
                 </div>
                 <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#561C24] hover:bg-[#3f141a] text-white text-xs font-bold uppercase tracking-wider cursor-pointer shrink-0">
+                    Upload Video
+                    <input
+                      type="file"
+                      accept="video/*"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        try {
+                          toast.info("Uploading video...");
+                          const uploadedUrl = await uploadAsset(file);
+                          saveSettings({ ...settings, researchSideVideoUrl: uploadedUrl } as any);
+                          toast.success("Video uploaded and saved!");
+                        } catch (err: any) {
+                          toast.error(err?.message || "Failed to upload video.");
+                        } finally {
+                          e.target.value = "";
+                        }
+                      }}
+                    />
+                  </label>
                   <input
                     type="url"
-                    placeholder="Paste video URL (.mp4 / Supabase asset URL)..."
+                    placeholder="Or paste video URL (.mp4 / Supabase asset URL)..."
                     value={(settings as any).researchSideVideoUrl || ""}
                     onChange={(e) => saveSettings({ ...settings, researchSideVideoUrl: e.target.value } as any)}
                     className="flex-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-xs outline-none focus:border-teal-500"
