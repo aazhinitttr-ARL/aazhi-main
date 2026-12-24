@@ -743,6 +743,63 @@ function AcademicActivitiesPage() {
             )}
           />
 
+          {/* Research Meetings */}
+          <AcademicTable
+            title="Research Meetings"
+            id="dc"
+            items={dcItems}
+            icon={GraduationCap}
+            accentClass="text-indigo-600 dark:text-indigo-400"
+            borderClass="border-indigo-500/20"
+            headers={[
+              "Date",
+              "Research Scholar",
+              "Institution",
+            ]}
+            onExportExcel={() => {
+              const exportData = dcItems.map(r => ({
+                date: formatDate(r.date),
+                title: r.title,
+                organization: r.organization || "—"
+              }));
+              import("@/lib/export-helper").then(mod => {
+                mod.exportToExcel(exportData, [
+                  { label: "Date", key: "date" },
+                  { label: "Research Scholar", key: "title" },
+                  { label: "Institution", key: "organization" }
+                ], "orl_academic_dc");
+              });
+            }}
+            onExportPdf={() => {
+              const exportData = dcItems.map(r => ({
+                date: formatDate(r.date),
+                title: r.title,
+                organization: r.organization || "—"
+              }));
+              import("@/lib/export-helper").then(mod => {
+                mod.exportToPdf("Research Meetings", exportData, [
+                  { label: "Date", key: "date" },
+                  { label: "Research Scholar ", key: "title" },
+                  { label: "Institution", key: "organization" }
+                ], "orl_academic_dc", q);
+              });
+            }}
+            renderRow={(r) => (
+              <>
+                <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
+                  {formatDate(r.date)}
+                </td>
+                <td className="px-4 py-3 align-top text-xs font-medium text-foreground">
+                  {r.title}
+                  {renderAttachments(r)}
+                </td>
+                <td className="px-4 py-3 align-top text-xs text-muted-foreground">
+                  {r.organization}
+                </td>
+              </>
+            )}
+          />
+
           {/* WORKSHOPS */}
           <AcademicTable
             title="Workshops, Seminars & Tutorials"
@@ -811,63 +868,6 @@ function AcademicActivitiesPage() {
                 </td>
                 <td className="px-4 py-3 align-top text-xs text-muted-foreground">
                   {r.mode || "—"}
-                </td>
-              </>
-            )}
-          />
-
-          {/* Research Meetings */}
-          <AcademicTable
-            title="Research Meetings"
-            id="dc"
-            items={dcItems}
-            icon={GraduationCap}
-            accentClass="text-indigo-600 dark:text-indigo-400"
-            borderClass="border-indigo-500/20"
-            headers={[
-              "Date",
-              "Research Scholar",
-              "Institution",
-            ]}
-            onExportExcel={() => {
-              const exportData = dcItems.map(r => ({
-                date: formatDate(r.date),
-                title: r.title,
-                organization: r.organization || "—"
-              }));
-              import("@/lib/export-helper").then(mod => {
-                mod.exportToExcel(exportData, [
-                  { label: "Date", key: "date" },
-                  { label: "Research Scholar", key: "title" },
-                  { label: "Institution", key: "organization" }
-                ], "orl_academic_dc");
-              });
-            }}
-            onExportPdf={() => {
-              const exportData = dcItems.map(r => ({
-                date: formatDate(r.date),
-                title: r.title,
-                organization: r.organization || "—"
-              }));
-              import("@/lib/export-helper").then(mod => {
-                mod.exportToPdf("Research Meetings", exportData, [
-                  { label: "Date", key: "date" },
-                  { label: "Research Scholar ", key: "title" },
-                  { label: "Institution", key: "organization" }
-                ], "orl_academic_dc", q);
-              });
-            }}
-            renderRow={(r) => (
-              <>
-                <td className="whitespace-nowrap px-4 py-3 align-top text-xs text-muted-foreground tabular-nums">
-                  {formatDate(r.date)}
-                </td>
-                <td className="px-4 py-3 align-top text-xs font-medium text-foreground">
-                  {r.title}
-                  {renderAttachments(r)}
-                </td>
-                <td className="px-4 py-3 align-top text-xs text-muted-foreground">
-                  {r.organization}
                 </td>
               </>
             )}
