@@ -1012,37 +1012,6 @@ function Admin() {
   const researchCarouselSorted = [...researchCarousel].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
   const academicCarousel = useDatasetRecords("academic-carousel", DATA_SEEDS["academic-carousel"]);
   const academicCarouselSorted = [...academicCarousel].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
-
-  const [globalSearch, setGlobalSearch] = useState("");
-  const globalSearchResults = useMemo(() => {
-    const q = globalSearch.trim().toLowerCase();
-    if (q.length < 2) return [];
-    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
-    const pushIfMatch = (list: any[], section: string, tab: string) => {
-      (list || []).forEach((item: any, idx: number) => {
-        const title = String(item.title || item.name || item.organization || "");
-        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
-        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
-        if (hay.includes(q)) {
-          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
-        }
-      });
-    };
-    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
-    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
-    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
-    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
-    pushIfMatch(projects, "Projects", "research");
-    pushIfMatch(equipment, "Equipment", "research");
-    pushIfMatch(mous, "MoUs", "collaborations");
-    pushIfMatch(partners, "Partners", "collaborations");
-    pushIfMatch(consultancy, "Consultancy", "collaborations");
-    pushIfMatch(faculty, "Faculty", "people");
-    pushIfMatch(scholars, "Scholars", "people");
-    pushIfMatch(staff, "Staff", "people");
-    pushIfMatch(gallery, "Gallery", "gallery");
-    return results.slice(0, 25);
-  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
   const academicResponsibilities = useDatasetRecords("academic-responsibilities", []) as any[];
 
   // Local config state for awards carousels
@@ -1308,51 +1277,10 @@ function Admin() {
               <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-black" />
               <input
                 type="search"
-                value={globalSearch}
-                onChange={(e) => setGlobalSearch(e.target.value)}
-                placeholder="Search all data..."
+                placeholder="Search"
                 aria-label="Search CMS"
-                className="w-48 focus:w-64 rounded-full border border-[#D6CFD1] bg-white py-1.5 pl-8 pr-3 text-xs text-[#111111] placeholder:text-black outline-none focus:border-[#561C24] transition-all"
+                className="w-44 rounded-full border border-[#D6CFD1] bg-white py-1.5 pl-8 pr-3 text-xs text-[#111111] placeholder:text-black outline-none focus:border-[#561C24] transition"
               />
-              {globalSearch.trim().length >= 2 && (
-                <div className="absolute right-0 top-full mt-2 w-96 max-h-96 overflow-y-auto rounded-xl border border-border bg-white shadow-xl z-50 p-2 space-y-1">
-                  <div className="flex items-center justify-between px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-text-muted border-b border-border/50">
-                    <span>{globalSearchResults.length} match(es)</span>
-                    <button
-                      type="button"
-                      onClick={() => setGlobalSearch("")}
-                      className="text-[#561C24] hover:underline cursor-pointer"
-                    >
-                      Clear
-                    </button>
-                  </div>
-                  {globalSearchResults.length === 0 ? (
-                    <p className="px-3 py-4 text-xs text-text-muted text-center">No matching records found.</p>
-                  ) : (
-                    globalSearchResults.map((res) => (
-                      <button
-                        key={res.id}
-                        type="button"
-                        onClick={() => {
-                          setActiveTab(res.tab as any);
-                          setGlobalSearch("");
-                        }}
-                        className="w-full text-left rounded-lg px-3 py-2 hover:bg-[#EEF3FA] transition-colors flex items-start justify-between gap-2 cursor-pointer"
-                      >
-                        <div className="min-w-0">
-                          <div className="text-xs font-bold text-foreground truncate">{res.title}</div>
-                          {res.subtitle && (
-                            <div className="text-[11px] text-text-muted truncate">{res.subtitle}</div>
-                          )}
-                        </div>
-                        <span className="shrink-0 rounded bg-[#561C24]/10 text-[#561C24] px-2 py-0.5 text-[10px] font-bold">
-                          {res.section}
-                        </span>
-                      </button>
-                    ))
-                  )}
-                </div>
-              )}
             </div>
 
             <button
