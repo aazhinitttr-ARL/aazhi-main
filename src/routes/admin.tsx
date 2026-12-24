@@ -1566,6 +1566,37 @@ function Admin() {
                     </div>
                   </div>
 
+                  {/* Hero Stats Boxes */}
+                  <div className="p-4 rounded-xl border border-border bg-secondary/10 space-y-3">
+                    <span className="text-[10px] font-bold text-black uppercase tracking-wider block">Hero Stats Boxes (4 Tiles)</span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      {[
+                        { vKey: "heroStat1Value", lKey: "heroStat1Label", dv: "25+", dl: "Years Experience" },
+                        { vKey: "heroStat2Value", lKey: "heroStat2Label", dv: "210+", dl: "Peer-Reviewed Publications" },
+                        { vKey: "heroStat3Value", lKey: "heroStat3Label", dv: "15+", dl: "Funded Ocean Projects" },
+                        { vKey: "heroStat4Value", lKey: "heroStat4Label", dv: "Dean", dl: "Academics & Faculty Development" },
+                      ].map((stat, idx) => (
+                        <div key={stat.vKey} className="rounded-lg border border-border bg-background p-2.5 space-y-1.5">
+                          <span className="text-[9px] font-bold text-text-muted uppercase">Box #{idx + 1}</span>
+                          <input
+                            type="text"
+                            placeholder={stat.dv}
+                            value={(settings as any)[stat.vKey] || ""}
+                            onChange={(e) => saveSettings({ ...settings, [stat.vKey]: e.target.value } as any)}
+                            className="w-full rounded border border-border px-2 py-1 text-xs font-bold outline-none focus:border-teal-500"
+                          />
+                          <input
+                            type="text"
+                            placeholder={stat.dl}
+                            value={(settings as any)[stat.lKey] || ""}
+                            onChange={(e) => saveSettings({ ...settings, [stat.lKey]: e.target.value } as any)}
+                            className="w-full rounded border border-border px-2 py-1 text-[11px] outline-none focus:border-teal-500"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
                   {/* Hero Profile Photo */}
                   <div className="p-4 rounded-xl border border-border bg-secondary/10 space-y-3">
                     <span className="text-[10px] font-bold text-black uppercase tracking-wider block">Hero Profile Photo</span>

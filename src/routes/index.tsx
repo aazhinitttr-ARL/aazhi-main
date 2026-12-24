@@ -1325,9 +1325,6 @@ function Home() {
               className="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed text-justify animate-fade-up"
               style={{ animationDelay: "0.08s" }}
             >
-              <p className="font-semibold text-slate-900">
-                Founder &amp; Principal Investigator, Aazhi Research Laboratory (ARL). Specializing in Underwater Acoustics, Subsea Robotics, Marine Signal Processing &amp; Ocean Observation.
-              </p>
               <p>
                 {settings.heroDescription ||
                   "With over 25 years of distinguished experience in teaching, research, and technical faculty development, Dr. S. Sakthivel Murugan leads pioneering research in shallow-water ambient noise modeling, indigenous ROV/AUV navigation (ORCA ROV), and AI-driven underwater image restoration."}
@@ -1340,20 +1337,20 @@ function Home() {
               style={{ animationDelay: "0.16s" }}
             >
               <div>
-                <div className="text-lg sm:text-xl font-extrabold text-[#1E3A6D]">25+</div>
-                <div className="text-[11px] text-slate-600">Years Experience</div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#1E3A6D]">{(settings as any).heroStat1Value || "25+"}</div>
+                <div className="text-[11px] text-slate-600">{(settings as any).heroStat1Label || "Years Experience"}</div>
               </div>
               <div>
-                <div className="text-lg sm:text-xl font-extrabold text-[#1E3A6D]">210+</div>
-                <div className="text-[11px] text-slate-600">Peer-Reviewed Publications</div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#1E3A6D]">{(settings as any).heroStat2Value || "210+"}</div>
+                <div className="text-[11px] text-slate-600">{(settings as any).heroStat2Label || "Peer-Reviewed Publications"}</div>
               </div>
               <div>
-                <div className="text-lg sm:text-xl font-extrabold text-[#1E3A6D]">15+</div>
-                <div className="text-[11px] text-slate-600">Funded Ocean Projects</div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#1E3A6D]">{(settings as any).heroStat3Value || "15+"}</div>
+                <div className="text-[11px] text-slate-600">{(settings as any).heroStat3Label || "Funded Ocean Projects"}</div>
               </div>
               <div>
-                <div className="text-lg sm:text-xl font-extrabold text-[#1E3A6D]">Dean</div>
-                <div className="text-[11px] text-slate-600">Academics &amp; Faculty Development</div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#1E3A6D]">{(settings as any).heroStat4Value || "Dean"}</div>
+                <div className="text-[11px] text-slate-600">{(settings as any).heroStat4Label || "Academics & Faculty Development"}</div>
               </div>
             </div>
 
