@@ -9578,6 +9578,63 @@ function Admin() {
                   )}
 
                   {/* EDITOR: TECHNICAL TRAINING EVENT SHOWCASE IMAGE */}
+                  {editingItem.key === "academic-responsibilities" && (
+                    <div className="space-y-4">
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <label className="block space-y-1">
+                          <span className="text-4xs font-bold text-black uppercase">Year *</span>
+                          <input
+                            type="text"
+                            value={editingItem.data.year || ""}
+                            onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, year: e.target.value } })}
+                            placeholder="e.g., 2021"
+                            className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                          />
+                        </label>
+                        <label className="block space-y-1">
+                          <span className="text-4xs font-bold text-black uppercase">Period</span>
+                          <input
+                            type="text"
+                            value={editingItem.data.period || ""}
+                            onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, period: e.target.value } })}
+                            placeholder="e.g., 2021 – Present"
+                            className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                          />
+                        </label>
+                      </div>
+                      <label className="block space-y-1">
+                        <span className="text-4xs font-bold text-black uppercase">Title / Role *</span>
+                        <input
+                          type="text"
+                          value={editingItem.data.title || ""}
+                          onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, title: e.target.value } })}
+                          placeholder="e.g., Academic Coordinator & Post Graduate Mentor"
+                          className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                        />
+                      </label>
+                      <label className="block space-y-1">
+                        <span className="text-4xs font-bold text-black uppercase">Organization / Program</span>
+                        <input
+                          type="text"
+                          value={editingItem.data.organization || ""}
+                          onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, organization: e.target.value } })}
+                          placeholder="e.g., NITTTR Aazhi Research Laboratory"
+                          className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                        />
+                      </label>
+                      <label className="block space-y-1">
+                        <span className="text-4xs font-bold text-black uppercase">Description</span>
+                        <textarea
+                          rows={3}
+                          value={editingItem.data.description || ""}
+                          onChange={(e) => setEditingItem({ ...editingItem, data: { ...editingItem.data, description: e.target.value } })}
+                          placeholder="Describe the responsibilities..."
+                          className="w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-[#561C24]"
+                        />
+                      </label>
+                    </div>
+                  )}
+
                   {(editingItem.key === "training-presentations" || editingItem.key === "training-participated" || editingItem.key.startsWith("training-img-") || editingItem.key === "research-carousel" || editingItem.key === "academic-carousel") && (
                     <div className="space-y-4 font-sans text-xs">
                       <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Event Showcase Image</span>
