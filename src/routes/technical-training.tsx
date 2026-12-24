@@ -716,7 +716,9 @@ const exportCoordPdf = () => {
         };
         const meta = previewMeta[previewTopicId];
         if (!meta) return null;
-        const imgUrls = (meta.imgs || []).map((x: any) => x.image || x.url || x).filter(Boolean);
+        const imgUrls = (meta.imgs || [])
+          .map((x: any) => (typeof x === "string" ? x : x?.image || x?.url || ""))
+          .filter((u: any) => typeof u === "string" && u.trim().length > 0);
         return (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
