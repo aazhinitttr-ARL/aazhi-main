@@ -154,6 +154,37 @@ function AssetUploadInput({
     }
   };
 
+  const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
   return (
     <div className="p-3 bg-secondary/30 rounded-xl border border-border/60 space-y-2 font-sans text-xs">
       <span className="text-[10px] font-bold text-black uppercase tracking-wider block">{label}</span>
@@ -263,6 +294,37 @@ function MultiAssetUploadInput({
     onChange(list);
   };
 
+  const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
   return (
     <div className="p-3 bg-secondary/30 rounded-xl border border-border/60 space-y-3 font-sans text-xs">
       <span className="text-[10px] font-bold text-black uppercase tracking-wider block">
@@ -358,6 +420,37 @@ function OrderControls({
   onMoveUp: () => void;
   onMoveDown: () => void;
 }) {
+  const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
   return (
     <div className="flex gap-1">
       <button
@@ -394,6 +487,37 @@ function ResizingTextarea({
   placeholder?: string;
   maxLength?: number;
 }) {
+  const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
   return (
     <div className="space-y-1">
       <textarea
@@ -458,6 +582,37 @@ function AttachmentsManager({
     const updated = attachments.map((att, i) => i === idx ? { ...att, name: newName } : att);
     onChange(updated);
   };
+
+  const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
 
   return (
     <div className="p-3 bg-secondary/30 rounded-xl border border-border/60 space-y-3 font-sans text-xs">
@@ -540,6 +695,37 @@ function PageHeroEditor({
       }
     });
   };
+
+  const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
 
   return (
     <div className="bg-card rounded-xl border border-border overflow-hidden shadow-sm transition-all duration-300 mb-6">
@@ -745,6 +931,37 @@ function AccountManager({
     setConfirmPassword("");
     writeAuditLog("Update Account Password", "auth", currentUser?.id || "self", "Changed own account password");
   };
+
+  const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
 
   return (
     <div className="space-y-6">
@@ -1236,11 +1453,73 @@ function Admin() {
       if (e.key === "Escape") setEditingItem(null);
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   if (checkingAuth) {
-    return (
+    const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
       <div className="flex min-h-screen items-center justify-center bg-[#FAF9F8] text-[#111111] font-sans">
         <div className="flex flex-col items-center gap-3">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#561C24] border-t-transparent" />
@@ -1249,6 +1528,37 @@ function Admin() {
       </div>
     );
   }
+
+  const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
 
   return (
     <div className="min-h-screen bg-[#FAF9F8] text-[#111111] flex flex-col">
@@ -1277,10 +1587,51 @@ function Admin() {
               <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-black" />
               <input
                 type="search"
-                placeholder="Search"
+                value={globalSearch}
+                onChange={(e) => setGlobalSearch(e.target.value)}
+                placeholder="Search all data..."
                 aria-label="Search CMS"
-                className="w-44 rounded-full border border-[#D6CFD1] bg-white py-1.5 pl-8 pr-3 text-xs text-[#111111] placeholder:text-black outline-none focus:border-[#561C24] transition"
+                className="w-48 focus:w-64 rounded-full border border-[#D6CFD1] bg-white py-1.5 pl-8 pr-3 text-xs text-[#111111] placeholder:text-black outline-none focus:border-[#561C24] transition-all"
               />
+              {globalSearch.trim().length >= 2 && (
+                <div className="absolute right-0 top-full mt-2 w-96 max-h-96 overflow-y-auto rounded-xl border border-border bg-white shadow-xl z-50 p-2 space-y-1">
+                  <div className="flex items-center justify-between px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-text-muted border-b border-border/50">
+                    <span>{globalSearchResults.length} match(es)</span>
+                    <button
+                      type="button"
+                      onClick={() => setGlobalSearch("")}
+                      className="text-[#561C24] hover:underline cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                  {globalSearchResults.length === 0 ? (
+                    <p className="px-3 py-4 text-xs text-text-muted text-center">No matching records found.</p>
+                  ) : (
+                    globalSearchResults.map((res) => (
+                      <button
+                        key={res.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveTab(res.tab as any);
+                          setGlobalSearch("");
+                        }}
+                        className="w-full text-left rounded-lg px-3 py-2 hover:bg-[#EEF3FA] transition-colors flex items-start justify-between gap-2 cursor-pointer"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-foreground truncate">{res.title}</div>
+                          {res.subtitle && (
+                            <div className="text-[11px] text-text-muted truncate">{res.subtitle}</div>
+                          )}
+                        </div>
+                        <span className="shrink-0 rounded bg-[#561C24]/10 text-[#561C24] px-2 py-0.5 text-[10px] font-bold">
+                          {res.section}
+                        </span>
+                      </button>
+                    ))
+                  )}
+                </div>
+              )}
             </div>
 
             <button
@@ -1294,7 +1645,38 @@ function Admin() {
 
             {currentUser && (() => {
               const displayName = settings.heroName || (typeof settings.heroTitle === "object" ? settings.heroTitle?.en : settings.heroTitle) || currentUser.full_name || "Admin";
-              return (
+              const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                 <div className="flex items-center gap-2.5 bg-white border border-[#E6E0E2] px-3 py-1 rounded-full select-none">
                   <div className="h-7 w-7 rounded-full bg-[#561C24] text-white flex items-center justify-center font-bold text-[11px] shrink-0">
                     {displayName.split(' ').filter(Boolean).map((n: string) => n[0]).join('').toUpperCase().slice(0, 2) || "A"}
@@ -1964,7 +2346,38 @@ function Admin() {
                       const next = allRows.filter((_, i) => i !== rIdx);
                       saveSettings({ ...settings, dossierRows: next });
                     };
-                    return (
+                    const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                       <div key={row.id || rIdx} className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest font-mono">
@@ -2302,7 +2715,38 @@ function Admin() {
                     <tbody className="divide-y divide-border">
                       {projects.filter(p => p.type === "external" || p.type === "internal" || !p.type).map((item, idx, arr) => {
                         const absoluteIndex = projects.findIndex(p => p.id === item.id);
-                        return (
+                        const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                           <tr key={item.id} className="hover:bg-secondary/10">
                             <td className="px-4 py-3">
                               <span className="font-bold block leading-snug">{item.title}</span>
@@ -2380,7 +2824,38 @@ function Admin() {
                     <tbody className="divide-y divide-border">
                       {projects.filter(p => p.type === "phd").map((item, idx, arr) => {
                         const absoluteIndex = projects.findIndex(p => p.id === item.id);
-                        return (
+                        const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                           <tr key={item.id} className="hover:bg-secondary/10">
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-3">
@@ -2466,7 +2941,38 @@ function Admin() {
                     <tbody className="divide-y divide-border">
                       {projects.filter(p => p.type === "student").map((item, idx, arr) => {
                         const absoluteIndex = projects.findIndex(p => p.id === item.id);
-                        return (
+                        const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                           <tr key={item.id} className="hover:bg-secondary/10">
                             <td className="px-4 py-3 font-semibold">{item.title}</td>
                             <td className="px-4 py-3 text-black">{item.fundingAgency}</td>
@@ -2766,7 +3272,38 @@ function Admin() {
                       const next = allRows.filter((_, i) => i !== rIdx);
                       saveSettings({ ...settings, dossierRows: next });
                     };
-                    return (
+                    const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                       <div key={row.id || rIdx} className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest font-mono">
@@ -2920,7 +3457,38 @@ function Admin() {
                     <tbody className="divide-y divide-border">
                       {members.filter(m => m.role === "faculty").map((item, idx) => {
                         const absoluteIndex = members.findIndex(m => m.id === item.id);
-                        return (
+                        const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                           <tr key={item.id} className="hover:bg-secondary/10">
                             <td className="px-4 py-2 w-14">
                               <img src={resolveAssetUrl(item.imageUrl || item.thumbnail)} className="h-8 w-8 rounded-full object-cover border" />
@@ -3028,7 +3596,38 @@ function Admin() {
                     <tbody className="divide-y divide-border">
                       {members.filter(m => m.role === "scholar").map((item, idx, filteredArray) => {
                         const absoluteIndex = members.findIndex(m => m.id === item.id);
-                        return (
+                        const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                           <tr key={item.id} className="hover:bg-secondary/10">
                             <td className="px-4 py-2 w-14">
                               <img src={resolveAssetUrl(item.imageUrl || item.thumbnail)} className="h-8 w-8 rounded-full object-cover border" />
@@ -3127,7 +3726,38 @@ function Admin() {
                     <tbody className="divide-y divide-border">
                       {members.filter(m => m.role === "staff").map((item, idx, arr) => {
                         const absoluteIndex = members.findIndex(m => m.id === item.id);
-                        return (
+                        const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                           <tr key={item.id} className="hover:bg-secondary/10">
                             <td className="px-4 py-2 w-14">
                               <img src={resolveAssetUrl(item.imageUrl || item.thumbnail)} className="h-8 w-8 rounded-full object-cover border" />
@@ -3225,7 +3855,38 @@ function Admin() {
                     <tbody className="divide-y divide-border">
                       {members.filter(m => m.role === "phd").map((item, idx, arr) => {
                         const absoluteIndex = members.findIndex(m => m.id === item.id);
-                        return (
+                        const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                           <tr key={item.id} className="hover:bg-secondary/10">
                             <td className="px-4 py-2 w-14">
                               <img src={resolveAssetUrl(item.imageUrl || item.thumbnail)} className="h-8 w-8 rounded-full object-cover border" />
@@ -3320,7 +3981,38 @@ function Admin() {
                     <tbody className="divide-y divide-border">
                       {members.filter(m => m.role === "alumni" && !m.programme).map((item, idx, arr) => {
                         const absoluteIndex = members.findIndex(m => m.id === item.id);
-                        return (
+                        const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                           <tr key={item.id} className="hover:bg-secondary/10">
                             <td className="px-4 py-3 font-semibold flex items-center gap-1.5">
                               {item.name || item.title}
@@ -3411,7 +4103,38 @@ function Admin() {
                     <tbody className="divide-y divide-border">
                       {members.filter(m => m.role === "alumni" && m.programme).map((item, idx, arr) => {
                         const absoluteIndex = members.findIndex(m => m.id === item.id);
-                        return (
+                        const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                           <tr key={item.id} className="hover:bg-secondary/10">
                             <td className="px-4 py-3 font-semibold flex items-center gap-1.5">
                               {item.name || item.title}
@@ -3600,7 +4323,38 @@ function Admin() {
                       const next = allRows.filter((_, i) => i !== rIdx);
                       saveSettings({ ...settings, dossierRows: next });
                     };
-                    return (
+                    const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                       <div key={row.id || rIdx} className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest font-mono">
@@ -3990,7 +4744,38 @@ function Admin() {
                       const next = allRows.filter((_, i) => i !== rIdx);
                       saveSettings({ ...settings, dossierRows: next });
                     };
-                    return (
+                    const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                       <div key={row.id || rIdx} className="p-4 rounded-lg border border-border bg-secondary/10 space-y-3">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest font-mono">
@@ -4145,7 +4930,38 @@ function Admin() {
                         .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0))
                         .map((sec, idx) => {
                           const count = gallery.filter(r => r.sectionId === sec.id).length;
-                          return (
+                          const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                             <tr key={sec.id}>
                               <td className="text-center font-mono">{sec.displayOrder}</td>
                               <td className="font-bold text-foreground">{sec.name}</td>
@@ -4227,7 +5043,38 @@ function Admin() {
                       .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
 
                     if (filtered.length === 0) {
-                      return (
+                      const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                         <div className="col-span-full text-center py-8 text-black">
                           No images uploaded in this section yet.
                         </div>
@@ -4237,7 +5084,38 @@ function Admin() {
                     return filtered.map((item) => {
                       const globalIdx = gallery.findIndex((x) => x.id === item.id);
                       const sectionIdx = filtered.findIndex((x) => x.id === item.id);
-                      return (
+                      const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                         <div key={item.id} className="rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between shadow-xs hover:border-teal-500/25 transition">
                           <div>
                             <div className="aspect-video bg-muted relative overflow-hidden">
@@ -4331,7 +5209,38 @@ function Admin() {
               currentPage * pageSize
             );
 
-            return (
+            const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
               <div className="space-y-6">
                 <div>
                   <h1 className="text-xl font-black tracking-tight text-foreground uppercase">Publications Manager</h1>
@@ -4595,7 +5504,38 @@ function Admin() {
                         <tbody className="divide-y divide-border">
                           {carouselGroups.map((group, idx) => {
                             const count = carouselItems.filter(item => item.groupId === group.id).length;
-                            return (
+                            const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                               <tr key={group.id} className="hover:bg-secondary/10">
                                 <td className="px-4 py-3 font-semibold">{group.name || group.title}</td>
                                 <td className="px-4 py-3 text-black">{group.description}</td>
@@ -4707,7 +5647,38 @@ function Admin() {
                                 .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
 
                               if (filteredItems.length === 0) {
-                                return (
+                                const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                                   <tr>
                                     <td colSpan={5} className="px-4 py-8 text-center text-black italic">
                                       No slide images inside this group. Click 'Add Slide Image' to populate.
@@ -4909,7 +5880,38 @@ function Admin() {
                   { key: "training-img-internship", label: "Internship", items: trainingImgInternship },
                 ].map((section) => {
                   const sorted = [...section.items].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
-                  return (
+                  const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                     <div key={section.key} className="space-y-3">
                       <div className="flex justify-between items-center border-b border-border/40 pb-2">
                         <h4 className="font-bold text-4xs text-foreground uppercase tracking-wider">{section.label}</h4>
@@ -10146,7 +11148,38 @@ function Admin() {
 
                 {(() => {
                   const affectedCount = equipment.filter(eq => eq.category === deletingFacility.id).length;
-                  return (
+                  const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                     <div className="mt-4 space-y-4 text-xs">
                       <p className="leading-relaxed">
                         You are about to delete the facility <span className="font-bold text-black">"{deletingFacility.name || deletingFacility.title}"</span>.
@@ -10295,7 +11328,38 @@ function Admin() {
                 {(() => {
                   const affectedImages = gallery.filter(r => r.sectionId === deletingSection.id);
                   const affectedCount = affectedImages.length;
-                  return (
+                  const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
+
+  return (
                     <div className="mt-4 space-y-4 text-xs">
                       <p className="leading-relaxed">
                         You are about to delete the section <span className="font-bold text-black">"{deletingSection.name}"</span>.
