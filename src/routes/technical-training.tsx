@@ -301,12 +301,14 @@ function TechnicalTrainingPage() {
   const [q, setQ] = useState("");
   const [sortDesc, setSortDesc] = useState(true);
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
+  const [previewTopicId, setPreviewTopicId] = useState<string | null>(null);
 
   useEffect(() => {
     const openForHash = (hash: string) => {
       const clean = hash.replace(/^#/, "");
       if (["coord", "pdp", "host", "internship"].includes(clean)) {
-        setActiveTopicId(clean);
+        setPreviewTopicId(clean);
+        setActiveTopicId(null);
       }
     };
     if (window.location.hash) openForHash(window.location.hash);
@@ -702,6 +704,58 @@ const exportCoordPdf = () => {
           );
         })}
       </div>
+
+      {/* Big Image Carousel Preview Modal (when selected from header dropdown) */}
+      {previewTopicId && !activeTopicId && (() => {
+        const previewMeta: Record<string, { label: string; datasetKey: string }> = {
+          coord: { label: "PDP as Coordinator", datasetKey: "training-img-coord" },
+          pdp: { label: "PDP as Resource Person", datasetKey: "training-img-pdp" },
+          host: { label: "HOST Programmes", datasetKey: "training-img-host" },
+          internship: { label: "Internships", datasetKey: "training-img-internship" },
+        };
+        const meta = previewMeta[previewTopicId];
+        if (!meta) return null;
+        return (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
+            onClick={() => setPreviewTopicId(null)}
+          >
+            <div
+              className="w-full max-w-3xl rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-2xl space-y-4"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="text-base sm:text-lg font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+                  {meta.label}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setPreviewTopicId(null)}
+                  className="rounded-lg border border-border px-2.5 py-1 text-xs font-bold hover:bg-secondary cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+              <TrainingCategoryCarousel
+                datasetKey={meta.datasetKey}
+                title={meta.label}
+              />
+              <div className="flex justify-center pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTopicId(previewTopicId);
+                    setPreviewTopicId(null);
+                  }}
+                  className="inline-flex items-center gap-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors"
+                >
+                  View Records →
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       <StickySectionNav items={navItems} onItemClick={(id) => setActiveTopicId(id)} />
 
