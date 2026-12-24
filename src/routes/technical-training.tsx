@@ -22,6 +22,7 @@ import { parseDateSafe, formatDateRange } from "@/lib/utils";
 import { StickySectionNav } from "@/components/sticky-section-nav";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { PageHero } from "@/components/page-hero";
+import { CardImageCarousel } from "@/components/card-image-carousel";
 import { useSiteSettings, useDatasetRecords, DATA_SEEDS } from "@/lib/admin-store";
 
 const technicalTrainingSearchSchema = z.object({
