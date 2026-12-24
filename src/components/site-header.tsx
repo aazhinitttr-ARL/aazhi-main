@@ -572,16 +572,31 @@ export function SiteFooter() {
                 {settings.footerLinksTitle || "Quick Links"}
               </div>
               <ul className="mt-2.5 space-y-1.5 font-sans">
-                {(settings.footerLinks || []).map((link, lIdx) => (
-                  <li key={lIdx}>
-                    <Link
-                      to={link.url}
-                      className="text-sky-400 hover:text-sky-300 hover:underline"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
+                {(settings.footerLinks || []).map((link, lIdx) => {
+                  const url = String(link.url || "/").trim();
+                  const isExternal = /^https?:\/\//i.test(url);
+                  return (
+                    <li key={lIdx}>
+                      {isExternal ? (
+                        <a
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sky-400 hover:text-sky-300 hover:underline"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          to={(url.startsWith("/") ? url : `/${url}`) as any}
+                          className="text-sky-400 hover:text-sky-300 hover:underline"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
