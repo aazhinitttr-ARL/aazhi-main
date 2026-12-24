@@ -6045,26 +6045,6 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-black uppercase">Google Scholar URL</span>
-                      <input
-                        type="url"
-                        placeholder="https://scholar.google.com/..."
-                        value={settings.googleScholarUrl || ""}
-                        onChange={(e) => saveSettings({ ...settings, googleScholarUrl: e.target.value })}
-                        className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
-                      />
-                    </label>
-                    <label className="block space-y-1">
-                      <span className="text-[10px] font-bold text-black uppercase">Vidwan Profile URL</span>
-                      <input
-                        type="url"
-                        placeholder="https://vidwan.inflibnet.ac.in/profile/..."
-                        value={settings.vidwanUrl || ""}
-                        onChange={(e) => saveSettings({ ...settings, vidwanUrl: e.target.value })}
-                        className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
-                      />
-                    </label>
-                    <label className="block space-y-1">
                       <span className="text-[10px] font-bold text-black uppercase">Office Telephone Phone</span>
                       <input
                         type="text"
@@ -10237,13 +10217,31 @@ function Admin() {
                       }
 
                       // 5. Save academic repository records
+                      else if (key === "academic-responsibilities") {
+                        try {
+                          const existing = getDatasetRecords("academic-responsibilities", []);
+                          if (isNew) {
+                            const newRec = { ...data, id: data.id || `resp_${Date.now()}` };
+                            saveDatasetRecords("academic-responsibilities", [newRec, ...existing] as any);
+                          } else {
+                            const updated = existing.map((r: any) => (r.id === data.id ? { ...r, ...data } : r));
+                            saveDatasetRecords("academic-responsibilities", updated as any);
+                          }
+                          toast.success("UPDATED SUCCESSFULLY");
+                        } catch {
+                          toast.error("UPDATION FAILED");
+                        }
+                      }
                       else if (key === "repo-records") {
-                        if (isNew) {
-                          createRecord(data);
-                          toast.success("Record created successfully.");
-                        } else {
-                          updateRecord(data.id, data);
-                          toast.success("Record updated successfully.");
+                        try {
+                          if (isNew) {
+                            createRecord(data);
+                          } else {
+                            updateRecord(data.id, data);
+                          }
+                          toast.success("UPDATED SUCCESSFULLY");
+                        } catch {
+                          toast.error("UPDATION FAILED");
                         }
                       }
 
