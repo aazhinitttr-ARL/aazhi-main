@@ -396,7 +396,7 @@ export function resolveAssetUrl(idOrUrl: string | null | undefined, type: "avata
   return idOrUrl;
 }
 
-export function compressImage(file: File, maxWidth = 800, maxHeight = 800, quality = 0.65): Promise<string> {
+export function compressImage(file: File, maxWidth = 3840, maxHeight = 3840, quality = 0.95): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.readAsDataURL(file);
@@ -482,28 +482,9 @@ export async function registerAsset(
   }
 
   const id = `asset_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-  let uploadBlob: Blob = file;
-  let mimeType = file.type;
-
-  // Compress image if needed, but do not save base64 to localStorage
-  if (type === "image") {
-    try {
-      const compressedBase64 = await compressImage(file);
-      const parts = compressedBase64.split(";base64,");
-      mimeType = parts[0].split(":")[1];
-      const raw = window.atob(parts[1]);
-      const rawLength = raw.length;
-      const uInt8Array = new Uint8Array(rawLength);
-      for (let i = 0; i < rawLength; ++i) {
-        uInt8Array[i] = raw.charCodeAt(i);
-      }
-      uploadBlob = new Blob([uInt8Array], { type: mimeType });
-    } catch (e) {
-      console.warn("Image compression failed, using original file", e);
-      uploadBlob = file;
-      mimeType = file.type;
-    }
-  }
+  // Upload original image file without downscaling or reducing quality
+  const uploadBlob: Blob = file;
+  const mimeType = file.type;
 
   // Register a session object URL for immediate local preview while uploading.
   let objectUrl: string | null = null;
