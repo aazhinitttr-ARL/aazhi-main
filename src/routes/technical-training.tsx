@@ -707,14 +707,15 @@ const exportCoordPdf = () => {
 
       {/* Big Image Carousel Preview Modal (when selected from header dropdown) */}
       {previewTopicId && !activeTopicId && (() => {
-        const previewMeta: Record<string, { label: string; datasetKey: string }> = {
-          coord: { label: "PDP as Coordinator", datasetKey: "training-img-coord" },
-          pdp: { label: "PDP as Resource Person", datasetKey: "training-img-pdp" },
-          host: { label: "HOST Programmes", datasetKey: "training-img-host" },
-          internship: { label: "Internships", datasetKey: "training-img-internship" },
+        const previewMeta: Record<string, { label: string; imgs: any[] }> = {
+          coord: { label: "PDP as Coordinator", imgs: coordImgs },
+          pdp: { label: "PDP as Resource Person", imgs: pdpImgs },
+          host: { label: "HOST Programmes", imgs: hostImgs },
+          internship: { label: "Internships", imgs: internshipImgs },
         };
         const meta = previewMeta[previewTopicId];
         if (!meta) return null;
+        const imgUrls = (meta.imgs || []).map((x: any) => x.image || x.url || x).filter(Boolean);
         return (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
@@ -736,10 +737,13 @@ const exportCoordPdf = () => {
                   Close
                 </button>
               </div>
-              <TrainingCategoryCarousel
-                datasetKey={meta.datasetKey}
-                title={meta.label}
-              />
+              {imgUrls.length > 0 && (
+                <CardImageCarousel
+                  images={imgUrls}
+                  title={meta.label}
+                  activeColorClass="bg-teal-500"
+                />
+              )}
               <div className="flex justify-center pt-1">
                 <button
                   type="button"
