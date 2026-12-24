@@ -1734,7 +1734,7 @@ function Home() {
           </div>
 
           {/* VISION & MISSION (VERTICALLY STACKED) - LEFT ON DESKTOP */}
-          <div className="lg:order-1 flex flex-col" id="vision-mission">
+          <div className="hidden" id="vision-mission">
             <div className="border-b border-border pb-4 mb-6">
               <div className="flex items-center gap-2 mb-1.5">
                 <span className="h-0.5 w-6 bg-accent"></span>

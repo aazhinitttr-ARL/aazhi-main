@@ -1703,7 +1703,7 @@ function Admin() {
               </div>
 
               {/* 4. Vision & Mission Settings Card */}
-              <div className="p-5 rounded-xl border border-border bg-card space-y-4">
+              <div className="hidden">
                 <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">Vision & Mission</h3>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block space-y-1">
