@@ -1012,6 +1012,37 @@ function Admin() {
   const researchCarouselSorted = [...researchCarousel].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
   const academicCarousel = useDatasetRecords("academic-carousel", DATA_SEEDS["academic-carousel"]);
   const academicCarouselSorted = [...academicCarousel].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
+
+  const [globalSearch, setGlobalSearch] = useState("");
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearch.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
+    const pushIfMatch = (list: any[], section: string, tab: string) => {
+      (list || []).forEach((item: any, idx: number) => {
+        const title = String(item.title || item.name || item.organization || "");
+        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
+        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
+        }
+      });
+    };
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
+    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
+    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
+    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
+    pushIfMatch(projects, "Projects", "research");
+    pushIfMatch(equipment, "Equipment", "research");
+    pushIfMatch(mous, "MoUs", "collaborations");
+    pushIfMatch(partners, "Partners", "collaborations");
+    pushIfMatch(consultancy, "Consultancy", "collaborations");
+    pushIfMatch(faculty, "Faculty", "people");
+    pushIfMatch(scholars, "Scholars", "people");
+    pushIfMatch(staff, "Staff", "people");
+    pushIfMatch(gallery, "Gallery", "gallery");
+    return results.slice(0, 25);
+  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
   const academicResponsibilities = useDatasetRecords("academic-responsibilities", []) as any[];
 
   // Local config state for awards carousels
@@ -1249,37 +1280,6 @@ function Admin() {
       </div>
     );
   }
-
-  const [globalSearch, setGlobalSearch] = useState("");
-  const globalSearchResults = useMemo(() => {
-    const q = globalSearch.trim().toLowerCase();
-    if (q.length < 2) return [];
-    const results: { id: string; title: string; subtitle: string; section: string; tab: string }[] = [];
-    const pushIfMatch = (list: any[], section: string, tab: string) => {
-      (list || []).forEach((item: any, idx: number) => {
-        const title = String(item.title || item.name || item.organization || "");
-        const subtitle = String(item.authors || item.organization || item.institution || item.date || item.duration || item.designation || "");
-        const hay = `${title} ${subtitle} ${item.description || ""} ${item.summary || ""} ${item.code || ""}`.toLowerCase();
-        if (hay.includes(q)) {
-          results.push({ id: `${section}-${item.id || idx}`, title: title || "(Untitled)", subtitle, section, tab });
-        }
-      });
-    };
-    pushIfMatch(repoRecords.filter((r: any) => r.type === "publication"), "Publications", "publications");
-    pushIfMatch(repoRecords.filter((r: any) => r.type === "award"), "Awards", "awards");
-    pushIfMatch(repoRecords.filter((r: any) => ["training", "pdp", "internship", "host"].includes(r.type)), "Training", "training");
-    pushIfMatch(repoRecords.filter((r: any) => ["talk", "bos", "dc", "workshop", "pg"].includes(r.type)), "Academics", "activities");
-    pushIfMatch(projects, "Projects", "research");
-    pushIfMatch(equipment, "Equipment", "research");
-    pushIfMatch(mous, "MoUs", "collaborations");
-    pushIfMatch(partners, "Partners", "collaborations");
-    pushIfMatch(consultancy, "Consultancy", "collaborations");
-    pushIfMatch(faculty, "Faculty", "people");
-    pushIfMatch(scholars, "Scholars", "people");
-    pushIfMatch(staff, "Staff", "people");
-    pushIfMatch(gallery, "Gallery", "gallery");
-    return results.slice(0, 25);
-  }, [globalSearch, repoRecords, projects, equipment, mous, partners, consultancy, faculty, scholars, staff, gallery]);
 
   return (
     <div className="min-h-screen bg-[#FAF9F8] text-[#111111] flex flex-col">
