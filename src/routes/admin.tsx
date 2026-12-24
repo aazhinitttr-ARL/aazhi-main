@@ -1559,10 +1559,41 @@ function Admin() {
                           onChange={(val) => {
                             saveSettings({ ...settings, heroDescription: val });
                           }}
-                          maxLength={1000}
+                          maxLength={2000}
                           placeholder="The Aazhi Research Laboratory (ARL) at NITTTR Chennai..."
                         />
                       </label>
+                    </div>
+                  </div>
+
+                  {/* Hero Stats Boxes */}
+                  <div className="p-4 rounded-xl border border-border bg-secondary/10 space-y-3">
+                    <span className="text-[10px] font-bold text-black uppercase tracking-wider block">Hero Stats Boxes (4 Tiles)</span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      {[
+                        { vKey: "heroStat1Value", lKey: "heroStat1Label", dv: "25+", dl: "Years Experience" },
+                        { vKey: "heroStat2Value", lKey: "heroStat2Label", dv: "210+", dl: "Peer-Reviewed Publications" },
+                        { vKey: "heroStat3Value", lKey: "heroStat3Label", dv: "15+", dl: "Funded Ocean Projects" },
+                        { vKey: "heroStat4Value", lKey: "heroStat4Label", dv: "Dean", dl: "Academics & Faculty Development" },
+                      ].map((stat, idx) => (
+                        <div key={stat.vKey} className="rounded-lg border border-border bg-background p-2.5 space-y-1.5">
+                          <span className="text-[9px] font-bold text-text-muted uppercase">Box #{idx + 1}</span>
+                          <input
+                            type="text"
+                            placeholder={stat.dv}
+                            value={(settings as any)[stat.vKey] || ""}
+                            onChange={(e) => saveSettings({ ...settings, [stat.vKey]: e.target.value } as any)}
+                            className="w-full rounded border border-border px-2 py-1 text-xs font-bold outline-none focus:border-teal-500"
+                          />
+                          <input
+                            type="text"
+                            placeholder={stat.dl}
+                            value={(settings as any)[stat.lKey] || ""}
+                            onChange={(e) => saveSettings({ ...settings, [stat.lKey]: e.target.value } as any)}
+                            className="w-full rounded border border-border px-2 py-1 text-[11px] outline-none focus:border-teal-500"
+                          />
+                        </div>
+                      ))}
                     </div>
                   </div>
 
@@ -1672,7 +1703,7 @@ function Admin() {
               </div>
 
               {/* 4. Vision & Mission Settings Card */}
-              <div className="p-5 rounded-xl border border-border bg-card space-y-4">
+              <div className="hidden">
                 <h3 className="font-extrabold text-xs text-foreground uppercase border-b border-border/40 pb-2">Vision & Mission</h3>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block space-y-1">
@@ -5974,6 +6005,46 @@ function Admin() {
                       />
                     </label>
                     <label className="block space-y-1">
+                      <span className="text-[10px] font-bold text-black uppercase">LinkedIn Profile URL</span>
+                      <input
+                        type="url"
+                        placeholder="https://www.linkedin.com/company/arl-nitttr"
+                        value={(settings as any).linkedinUrl || ""}
+                        onChange={(e) => saveSettings({ ...settings, linkedinUrl: e.target.value } as any)}
+                        className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
+                      />
+                    </label>
+                    <label className="block space-y-1">
+                      <span className="text-[10px] font-bold text-black uppercase">Google Scholar URL</span>
+                      <input
+                        type="url"
+                        placeholder="https://scholar.google.com/..."
+                        value={settings.googleScholarUrl || ""}
+                        onChange={(e) => saveSettings({ ...settings, googleScholarUrl: e.target.value })}
+                        className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
+                      />
+                    </label>
+                    <label className="block space-y-1">
+                      <span className="text-[10px] font-bold text-black uppercase">ResearchGate URL</span>
+                      <input
+                        type="url"
+                        placeholder="https://www.researchgate.net/lab/Aazhi-Research-Lab"
+                        value={(settings as any).researchGateUrl || ""}
+                        onChange={(e) => saveSettings({ ...settings, researchGateUrl: e.target.value } as any)}
+                        className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
+                      />
+                    </label>
+                    <label className="block space-y-1">
+                      <span className="text-[10px] font-bold text-black uppercase">Vidwan Profile URL</span>
+                      <input
+                        type="url"
+                        placeholder="https://vidwan.inflibnet.ac.in/profile/..."
+                        value={settings.vidwanUrl || ""}
+                        onChange={(e) => saveSettings({ ...settings, vidwanUrl: e.target.value })}
+                        className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
+                      />
+                    </label>
+                    <label className="block space-y-1">
                       <span className="text-[10px] font-bold text-black uppercase">Google Scholar URL</span>
                       <input
                         type="url"
@@ -6361,7 +6432,94 @@ function Admin() {
                 </div>
               </div>
 
-              <SmartDocImport />
+              <SmartDocImport
+              onOpenInAdmin={(item) => {
+                const title = String(item.title || "").trim();
+                const date = String(item.date || "").trim();
+                const raw = String(item.raw_text || item.description || "").trim();
+                const sub = String(item.subSection || "").toLowerCase();
+
+                if (item.category === "publications") {
+                  setActiveTab("publications");
+                  setEditingItem({
+                    key: "repo-records",
+                    isNew: true,
+                    data: { type: "publication", subtype: item.subtype || "Journal", title, authors: item.authors || "", organization: item.journal || "", doi: item.doi || "", date, summary: raw, attachments: [] },
+                  });
+                } else if (item.category === "awards") {
+                  setActiveTab("awards");
+                  setEditingItem({
+                    key: "repo-records",
+                    isNew: true,
+                    data: { type: "award", category: item.awardCategory || "faculty", title, recipient: item.recipient || "", organization: item.organization || "", date, summary: raw, attachments: [] },
+                  });
+                } else if (item.category === "projects") {
+                  setActiveTab("research");
+                  setEditingItem({
+                    key: "research-projects",
+                    isNew: true,
+                    data: { type: "external", title, fundingAgency: item.fundingAgency || "", duration: date, amount: item.amount || "", status: "Completed", description: raw },
+                  });
+                } else if (item.category === "training") {
+                  setActiveTab("training");
+                  const mode = /online/i.test(title) ? "Online" : "Contact";
+                  if (sub.includes("resource")) {
+                    setEditingItem({
+                      key: "repo-records",
+                      isNew: true,
+                      data: { type: "pdp", title, organization: "NITTTR Chennai", code: "", duration: date, role: "Resource Person", mode, date, attachments: [] },
+                    });
+                  } else if (sub.includes("internship")) {
+                    setEditingItem({
+                      key: "repo-records",
+                      isNew: true,
+                      data: { type: "internship", title, organization: "", duration: date, mode, date, attachments: [] },
+                    });
+                  } else if (sub.includes("host")) {
+                    setEditingItem({
+                      key: "repo-records",
+                      isNew: true,
+                      data: { type: "host", title, organization: "NITTTR Chennai", date, summary: raw, attachments: [] },
+                    });
+                  } else {
+                    setEditingItem({
+                      key: "repo-records",
+                      isNew: true,
+                      data: { type: "training", title, organization: "NITTTR Chennai", code: "", duration: date, role: "Coordinator", mode, date, attachments: [] },
+                    });
+                  }
+                } else if (item.category === "academics") {
+                  setActiveTab("activities");
+                  const low = title.toLowerCase();
+                  const acadType = low.includes("doctoral committee")
+                    ? "dc"
+                    : low.includes("board of studies")
+                      ? "bos"
+                      : low.includes("workshop")
+                        ? "workshop"
+                        : "talk";
+                  setEditingItem({
+                    key: "repo-records",
+                    isNew: true,
+                    data: { type: acadType, title, organization: item.institution || "", date, summary: raw, attachments: [] },
+                  });
+                } else if (item.category === "people") {
+                  setActiveTab("people");
+                  setEditingItem({
+                    key: "people-faculty",
+                    isNew: true,
+                    data: { name: title, designation: item.role || "" },
+                  });
+                } else if (item.category === "collaborations") {
+                  setActiveTab("collaborations");
+                  setEditingItem({
+                    key: "collaborations-mous",
+                    isNew: true,
+                    data: { title, organization: item.organization || "", date, description: raw },
+                  });
+                }
+              }}
+            />
 
             {/* Backup Actions Card */}
               <div className="p-6 rounded-xl border border-border bg-card space-y-4">

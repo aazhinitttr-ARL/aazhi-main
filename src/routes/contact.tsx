@@ -128,7 +128,7 @@ function ContactPage() {
               </div>
               <div className="p-4 space-y-3">
                 <a
-                  href="https://www.linkedin.com/company/arl-nitttr"
+                  href={(settings as any).linkedinUrl || "https://www.linkedin.com/company/arl-nitttr"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3 hover:border-blue-500/40 transition-colors"
@@ -139,7 +139,7 @@ function ContactPage() {
                   <div className="min-w-0">
                     <span className="text-xs font-bold text-foreground block">LinkedIn Profile</span>
                     <span className="text-xs text-text-secondary break-all">
-                      linkedin.com/company/arl-nitttr
+                      {(settings as any).linkedinUrl || "linkedin.com/company/arl-nitttr"}
                     </span>
                   </div>
                 </a>
@@ -162,7 +162,7 @@ function ContactPage() {
                 </a>
 
                 <a
-                  href="https://www.researchgate.net/lab/Aazhi-Research-Lab"
+                  href={(settings as any).researchGateUrl || "https://www.researchgate.net/lab/Aazhi-Research-Lab"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-lg border border-border bg-secondary/10 px-3.5 py-3 flex items-center gap-3 hover:border-emerald-500/40 transition-colors"
@@ -173,7 +173,7 @@ function ContactPage() {
                   <div className="min-w-0">
                     <span className="text-xs font-bold text-foreground block">ResearchGate ID</span>
                     <span className="text-xs text-text-secondary break-all">
-                      researchgate.net/lab/Aazhi-Research-Lab
+                      {(settings as any).researchGateUrl || "researchgate.net/lab/Aazhi-Research-Lab"}
                     </span>
                   </div>
                 </a>
