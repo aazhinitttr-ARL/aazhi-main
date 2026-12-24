@@ -1682,9 +1682,9 @@ function Home() {
         id="research-focus"
 
       >
-        <div className="grid gap-10 lg:grid-cols-2 items-stretch">
-          {/* RESEARCH FOCUS AREAS (2x2) - RIGHT ON DESKTOP */}
-          <div className="lg:order-2 lg:border-l lg:border-border lg:pl-10 flex flex-col">
+        <div className="grid gap-10 grid-cols-1">
+          {/* RESEARCH FOCUS AREAS (1-ROW ON DESKTOP) */}
+          <div className="flex flex-col">
             <div className="flex flex-wrap items-center justify-between border-b border-border pb-4 mb-6">
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
@@ -1705,7 +1705,7 @@ function Home() {
               </Link>
             </div>
 
-            <div className="grid gap-3.5 sm:grid-cols-2 flex-1 auto-rows-fr">
+            <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 flex-1 auto-rows-fr">
               {sortedFocus.map((area) => (
                 <div
                   key={area.id}
