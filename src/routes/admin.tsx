@@ -1559,7 +1559,7 @@ function Admin() {
                           onChange={(val) => {
                             saveSettings({ ...settings, heroDescription: val });
                           }}
-                          maxLength={1000}
+                          maxLength={2000}
                           placeholder="The Aazhi Research Laboratory (ARL) at NITTTR Chennai..."
                         />
                       </label>
