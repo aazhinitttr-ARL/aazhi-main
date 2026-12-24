@@ -1545,6 +1545,16 @@ function Admin() {
                           className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
                         />
                       </label>
+                      <label className="block space-y-1 sm:col-span-2">
+                        <span className="text-[9px] font-bold text-black uppercase">Place</span>
+                        <input
+                          type="text"
+                          placeholder="Chennai"
+                          value={(settings as any).heroPlace || ""}
+                          onChange={(e) => saveSettings({ ...settings, heroPlace: e.target.value } as any)}
+                          className="w-full rounded-lg border border-border bg-background px-3 py-1.75 text-xs outline-none focus:border-teal-500"
+                        />
+                      </label>
                     </div>
                   </div>
 
