@@ -608,18 +608,29 @@ export function SiteFooter() {
                 {settings.footerSocialTitle || "Connect With Us"}
               </div>
               <ul className="mt-2.5 space-y-1.5 font-sans">
-                {(settings.footerSocials || []).map((social, sIdx) => (
-                  <li key={sIdx}>
-                    <a
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sky-400 hover:text-sky-300 hover:underline"
-                    >
-                      {social.label}
-                    </a>
-                  </li>
-                ))}
+                {(settings.footerSocials || []).map((social, sIdx) => {
+                  const lbl = String(social.label || "").toLowerCase();
+                  let url = String(social.url || "").trim();
+                  if (!url || url === "#") {
+                    if (lbl.includes("researchgate")) url = (settings as any).researchGateUrl || "https://www.researchgate.net/lab/Aazhi-Research-Lab";
+                    else if (lbl.includes("linkedin")) url = (settings as any).linkedinUrl || "https://www.linkedin.com/company/arl-nitttr";
+                    else if (lbl.includes("scholar")) url = settings.googleScholarUrl || "https://scholar.google.com";
+                  } else if (!/^https?:\/\//i.test(url) && !url.startsWith("/")) {
+                    url = `https://${url}`;
+                  }
+                  return (
+                    <li key={sIdx}>
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sky-400 hover:text-sky-300 hover:underline"
+                      >
+                        {social.label}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
