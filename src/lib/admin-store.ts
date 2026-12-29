@@ -148,6 +148,9 @@ export const DEFAULT_DOSSIER_ROWS: DossierRow[] = [
 
 // ----------------- LIGHTWEIGHT SETTINGS SCHEMA -----------------
 export interface SiteSettings {
+  adminHeaderLogo?: string;
+  adminHeaderTitle?: string;
+  adminHeaderSubtitle?: string;
   dossierTitle?: string;
   dossierRows?: DossierRow[];
   navCornerLogo?: string;

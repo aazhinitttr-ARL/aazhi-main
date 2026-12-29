@@ -37,6 +37,7 @@ import {
   UserX,
   PlusCircle,
   Eye,
+  EyeOff,
   Trash,
   LogOut,
   Bell,
@@ -2242,7 +2243,7 @@ function Admin() {
                         if (!file) return;
                         try {
                           toast.info("Uploading video...");
-                          const uploadedUrl = await uploadAsset(file);
+                          const uploadedUrl = await registerAsset(file, "video", "research");
                           saveSettings({ ...settings, researchSideVideoUrl: uploadedUrl } as any);
                           toast.success("Video uploaded and saved!");
                         } catch (err: any) {
