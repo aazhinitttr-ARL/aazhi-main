@@ -5548,73 +5548,6 @@ function Admin() {
                 </div>
               </div>
 
-              {/* 6. PG Courses Manager */}
-              <div className="p-5 rounded-xl border border-border bg-card space-y-4">
-                <div className="flex justify-between items-center border-b border-border/40 pb-2">
-                  <h3 className="font-extrabold text-xs text-foreground uppercase">PG Courses</h3>
-                  <button
-                    onClick={() => setEditingItem({ key: "repo-records", isNew: true, data: { type: "pg", title: "", code: "", organization: "M.Tech VLSI & Embedded Systems", duration: "Semester I", mode: "", date: "", attachments: [] } })}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#561C24] text-white hover:bg-[#43151B] text-4xs font-bold uppercase tracking-wider font-sans"
-                  >
-                    <Plus className="h-3.5 w-3.5" /> Add PG Course
-                  </button>
-                </div>
-                <div className="overflow-x-auto rounded-lg border border-border">
-                  <table className="w-full text-xs text-left">
-                    <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
-                      <tr>
-                        <th className="px-4 py-2">Subject Name & Code</th>
-                        <th className="px-4 py-2">Department / Programme</th>
-                        <th className="px-4 py-2">Semester Term</th>
-                        <th className="px-4 py-2">No. of Students</th>
-                        <th className="px-4 py-2 font-mono">Academic Year</th>
-                        <th className="px-4 py-2 w-20 text-right">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-border">
-                      {repoRecords.filter(r => r.type === "pg").map((item) => (
-                        <tr key={item.id} className="hover:bg-secondary/10">
-                          <td className="px-4 py-3 font-semibold leading-snug">
-                            <span className="font-bold block leading-snug">{item.title}</span>
-                            {item.code && <span className="text-4xs font-mono text-black block mt-0.5">Code: {item.code}</span>}
-                          </td>
-                          <td className="px-4 py-3 text-black">{item.organization}</td>
-                          <td className="px-4 py-3 text-black font-mono">{item.duration}</td>
-                          <td className="px-4 py-3 text-black font-mono">{item.mode || "—"}</td>
-                          <td className="px-4 py-3 font-mono text-black">{item.date}</td>
-                          <td className="px-4 py-3 text-right">
-                            <div className="flex gap-1.5 justify-end">
-                              <button
-                                onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
-                                className="p-1 rounded text-black hover:bg-teal-500/10"
-                              >
-                                <Pencil className="h-4 w-4" />
-                              </button>
-                              <button
-                                onClick={() => {
-                                  if (confirm("Remove this PG course?")) {
-                                    deleteRecord(item.id);
-                                    toast.success("PG course removed.");
-                                  }
-                                }}
-                                className="p-1 rounded text-black hover:text-black"
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                      {repoRecords.filter(r => r.type === "pg").length === 0 && (
-                        <tr>
-                          <td colSpan={6} className="px-4 py-6 text-center text-black">No records available.</td>
-                        </tr>
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
             </div>
           )}
 
@@ -5704,6 +5637,74 @@ function Admin() {
                   </div>
                 </div>
               </div>
+
+              {/* 6. PG Courses Manager */}
+              <div className="p-5 rounded-xl border border-border bg-card space-y-4">
+                <div className="flex justify-between items-center border-b border-border/40 pb-2">
+                  <h3 className="font-extrabold text-xs text-foreground uppercase">PG Courses</h3>
+                  <button
+                    onClick={() => setEditingItem({ key: "repo-records", isNew: true, data: { type: "pg", title: "", code: "", organization: "M.Tech VLSI & Embedded Systems", duration: "Semester I", mode: "", date: "", attachments: [] } })}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#561C24] text-white hover:bg-[#43151B] text-4xs font-bold uppercase tracking-wider font-sans"
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Add PG Course
+                  </button>
+                </div>
+                <div className="overflow-x-auto rounded-lg border border-border">
+                  <table className="w-full text-xs text-left">
+                    <thead className="bg-secondary/40 text-[10px] font-bold uppercase tracking-wider text-black font-mono border-b border-border">
+                      <tr>
+                        <th className="px-4 py-2">Subject Name & Code</th>
+                        <th className="px-4 py-2">Department / Programme</th>
+                        <th className="px-4 py-2">Semester Term</th>
+                        <th className="px-4 py-2">No. of Students</th>
+                        <th className="px-4 py-2 font-mono">Academic Year</th>
+                        <th className="px-4 py-2 w-20 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {repoRecords.filter(r => r.type === "pg").map((item) => (
+                        <tr key={item.id} className="hover:bg-secondary/10">
+                          <td className="px-4 py-3 font-semibold leading-snug">
+                            <span className="font-bold block leading-snug">{item.title}</span>
+                            {item.code && <span className="text-4xs font-mono text-black block mt-0.5">Code: {item.code}</span>}
+                          </td>
+                          <td className="px-4 py-3 text-black">{item.organization}</td>
+                          <td className="px-4 py-3 text-black font-mono">{item.duration}</td>
+                          <td className="px-4 py-3 text-black font-mono">{item.mode || "—"}</td>
+                          <td className="px-4 py-3 font-mono text-black">{item.date}</td>
+                          <td className="px-4 py-3 text-right">
+                            <div className="flex gap-1.5 justify-end">
+                              <button
+                                onClick={() => setEditingItem({ key: "repo-records", isNew: false, data: item })}
+                                className="p-1 rounded text-black hover:bg-teal-500/10"
+                              >
+                                <Pencil className="h-4 w-4" />
+                              </button>
+                              <button
+                                onClick={() => {
+                                  if (confirm("Remove this PG course?")) {
+                                    deleteRecord(item.id);
+                                    toast.success("PG course removed.");
+                                  }
+                                }}
+                                className="p-1 rounded text-black hover:text-black"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                      {repoRecords.filter(r => r.type === "pg").length === 0 && (
+                        <tr>
+                          <td colSpan={6} className="px-4 py-6 text-center text-black">No records available.</td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
 
               {/* 1. Research Meeting Manager */}
               <div className="p-5 rounded-xl border border-border bg-card space-y-4">

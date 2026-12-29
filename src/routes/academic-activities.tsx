@@ -375,10 +375,9 @@ function AcademicActivitiesPage() {
     }
   };
 
-  const rawTraining = useDatasetRecords("training", DATA_SEEDS["training"] || []) as any[];
   const pgItems = useMemo(() => {
     const query = q.trim().toLowerCase();
-    const list = rawTraining.filter((r) => r.type === "pg");
+    const list = rawActivities.filter((r) => r.type === "pg");
     const filtered = query
       ? list.filter((r) =>
         [r.title, r.code, r.organization, r.duration, r.date]
@@ -392,8 +391,8 @@ function AcademicActivitiesPage() {
       const db = parseDateSafe(b.date).getTime();
       return sortDesc ? db - da : da - db;
     });
-  }, [rawTraining, q, sortDesc]);
-  const rawPgCount = useMemo(() => rawTraining.filter((r) => r.type === "pg").length, [rawTraining]);
+  }, [rawActivities, q, sortDesc]);
+  const rawPgCount = useMemo(() => rawActivities.filter((r) => r.type === "pg").length, [rawActivities]);
 
   const navItems = useMemo(() => [
     { label: "PG Courses", id: "pg", icon: GraduationCap, count: rawPgCount, theme: "indigo" as const },
