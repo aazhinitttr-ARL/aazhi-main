@@ -48,6 +48,7 @@ const NAV_ROW_1: NavItem[] = [
     subItems: [
       { label: "PDP as Coordinator", hash: "coord" },
       { label: "PDP as Resource Person", hash: "pdp" },
+      { label: "ITEC Programmes", hash: "itec" },
       { label: "HOST Programmes", hash: "host" },
       { label: "Internships", hash: "internship" },
     ],

@@ -307,7 +307,7 @@ function TechnicalTrainingPage() {
   useEffect(() => {
     const openForHash = (hash: string) => {
       const clean = hash.replace(/^#/, "");
-      if (["coord", "pdp", "host", "internship"].includes(clean)) {
+      if (["coord", "pdp", "itec", "host", "internship"].includes(clean)) {
         setPreviewTopicId(clean);
         setActiveTopicId(null);
       }
@@ -711,12 +711,15 @@ const exportCoordPdf = () => {
         const previewMeta: Record<string, { label: string; imgs: any[] }> = {
           coord: { label: "PDP as Coordinator", imgs: coordImgs },
           pdp: { label: "PDP as Resource Person", imgs: pdpImgs },
+          itec: { label: "ITEC Programmes", imgs: itecImgs },
           host: { label: "HOST Programmes", imgs: hostImgs },
           internship: { label: "Internships", imgs: internshipImgs },
         };
         const meta = previewMeta[previewTopicId];
         if (!meta) return null;
-        const imgUrls = (meta.imgs || []).map((x: any) => x.image || x.url || x).filter(Boolean);
+        const imgUrls = (meta.imgs || [])
+          .map((x: any) => (typeof x === "string" ? x : x?.image || x?.url || ""))
+          .filter((u: any) => typeof u === "string" && u.trim().length > 0);
         return (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
@@ -878,7 +881,7 @@ const exportCoordPdf = () => {
           <TrainingTable
             title="ITEC Programmes"
             id="itec"
-            items={itecItems}
+            items={[...itecItems, ...itpItems]}
             icon={Globe}
             accentClass="text-teal-600 dark:text-teal-400"
             borderClass="border-teal-500/20"
