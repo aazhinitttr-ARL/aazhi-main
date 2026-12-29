@@ -1133,6 +1133,9 @@ function ResearchPage() {
                     return (
                       <video
                         src={resolveAssetUrl(rawUrl)}
+                        autoPlay
+                        loop
+                        muted
                         controls
                         playsInline
                         className="w-full h-full object-contain"
