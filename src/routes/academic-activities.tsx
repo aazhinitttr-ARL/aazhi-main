@@ -144,7 +144,7 @@ function AcademicTable({
 
       {/* Mobile Card View (fits 100% width, no horizontal scroll) */}
       <div className="mt-4 space-y-3 md:hidden">
-        {pagedItems.map((item) => {
+        {pagedItems.map((item: any) => {
           const venue = item.institution || item.venue || item.organization || item.department || "";
           const roleOrType = item.role || item.type || item.category || "";
           return (
