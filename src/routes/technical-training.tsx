@@ -293,7 +293,8 @@ function TechnicalTrainingPage() {
       [
         { title: "PDP as Coordinator", items: coordImgs },
         { title: "PDP as Resource Person", items: pdpImgs },
-        { title: "HOST Programmes", items: [...itecImgs, ...hostImgs] },
+        { title: "ITEC Programmes", items: itecImgs },
+        { title: "HOST Programmes", items: hostImgs },
         { title: "Internship", items: internshipImgs },
       ],
     [coordImgs, pdpImgs, itecImgs, hostImgs, internshipImgs],
@@ -675,7 +676,8 @@ const exportCoordPdf = () => {
           const topicMap: Record<string, string> = {
             "PDP as Coordinator": "coord",
             "PDP as Resource Person": "pdp",
-            "ITEC": "host",
+            "ITEC Programmes": "itec",
+            "ITEC": "itec",
             "HOST Programmes": "host",
             "Internship": "internship",
           };
@@ -873,7 +875,7 @@ const exportCoordPdf = () => {
 />
           )}
 
-          {activeTopicId === "host" && (
+          {activeTopicId === "itec" && (
           <>
           {/* ITEC */}
 
@@ -937,6 +939,11 @@ const exportCoordPdf = () => {
             )}
           />
 
+          </>
+          )}
+
+          {activeTopicId === "host" && (
+          <>
           {/* HOST */}
           <TrainingTable
             title="Host Institution Sessions"
