@@ -1107,12 +1107,12 @@ function ResearchPage() {
                 )}
               </div>
 
-              {/* Center Column: Lab Video Player */}
-              <div className="lg:col-span-4 rounded-2xl border border-slate-800 bg-[#0B1B36] text-white p-4 flex flex-col justify-between shadow-lg min-h-[240px]">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-bold tracking-tight">Lab Video Player</span>
+              {/* Center Column: Aazhi Research Laboratory Video Player (Landscape) */}
+              <div className="lg:col-span-4 self-center rounded-2xl border border-slate-800 bg-[#0B1B36] text-white p-4 flex flex-col justify-center shadow-lg">
+                <div className="flex items-center justify-between mb-2.5">
+                  <span className="text-sm font-bold tracking-tight">Aazhi Research Laboratory</span>
                 </div>
-                <div className="relative flex-1 rounded-xl overflow-hidden bg-black flex items-center justify-center min-h-[200px]">
+                <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-black flex items-center justify-center">
                   {(settings as any).researchSideVideoUrl ? (
                     <video
                       src={resolveAssetUrl((settings as any).researchSideVideoUrl)}
@@ -1125,13 +1125,10 @@ function ResearchPage() {
                       <div className="mx-auto h-12 w-12 rounded-full border border-slate-700 bg-slate-900/80 flex items-center justify-center text-sm font-bold text-white">
                         ▶
                       </div>
-                      <p className="text-xs font-semibold text-slate-300">Lab Video Player</p>
+                      <p className="text-xs font-semibold text-slate-300">Aazhi Research Laboratory</p>
                       <p className="text-[11px] text-slate-500">Upload video in Admin → Research</p>
                     </div>
                   )}
-                </div>
-                <div className="mt-3 rounded-lg border border-slate-700/70 bg-slate-900/60 px-3 py-2 text-center text-xs text-slate-300">
-                  {(settings as any).researchVideoCaption || "Video · Underwater Data Collection & Lab Milestones"}
                 </div>
               </div>
 
