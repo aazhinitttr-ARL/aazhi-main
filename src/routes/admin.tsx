@@ -51,6 +51,7 @@ import {
   saveSettings,
   getDatasetRecords,
   saveDatasetRecords,
+  saveDatasetRecordsAsync,
   exportSiteBackup,
   importSiteBackup,
   publishAllToBackend,
@@ -1823,7 +1824,7 @@ function Admin() {
                               <button
                                 type="button"
                                 disabled={idx === 0}
-                                onClick={() => {
+                                onClick={async () => {
                                   const list = [...(settings.homepageStats || [])];
                                   const temp = list[idx];
                                   list[idx] = list[idx - 1];
@@ -1837,7 +1838,7 @@ function Admin() {
                               <button
                                 type="button"
                                 disabled={idx === (settings.homepageStats || []).length - 1}
-                                onClick={() => {
+                                onClick={async () => {
                                   const list = [...(settings.homepageStats || [])];
                                   const temp = list[idx];
                                   list[idx] = list[idx + 1];
@@ -1859,7 +1860,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this stat counter?")) {
                                     const filtered = (settings.homepageStats || []).filter((_, i) => i !== idx);
                                     saveSettings({ ...settings, homepageStats: filtered });
@@ -1931,7 +1932,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm(`Are you sure you want to delete the quick access card "${item.label || item.title}"?`)) {
                                     const updated = quickAccess.filter(qa => qa.id !== item.id);
                                     saveDatasetRecords("home-quick-access", updated);
@@ -1961,7 +1962,7 @@ function Admin() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
                       const currentRows: DossierRow[] = settings.dossierRows?.length ? [...settings.dossierRows] : [...DEFAULT_DOSSIER_ROWS];
                       currentRows.push({
                         id: `dossier_${Date.now()}`,
@@ -2099,7 +2100,7 @@ function Admin() {
                               />
                               <button
                                 type="button"
-                                onClick={() => {
+                                onClick={async () => {
                                   const nextLinks = row.links.filter((_, i) => i !== lIdx);
                                   updateRow({ links: nextLinks });
                                 }}
@@ -2201,7 +2202,7 @@ function Admin() {
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => {
+                                  onClick={async () => {
                                     if (confirm("Remove this carousel image?")) {
                                       saveDatasetRecords("research-carousel", researchCarousel.filter((x) => x.id !== item.id));
                                       toast.success("Image removed.");
@@ -2354,7 +2355,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this fact?")) {
                                     const filtered = homeFacts.filter(f => f.id !== item.id);
                                     saveDatasetRecords("home-facts", filtered);
@@ -2431,7 +2432,7 @@ function Admin() {
                                   <Pencil className="h-4 w-4" />
                                 </button>
                                 <button
-                                  onClick={() => {
+                                  onClick={async () => {
                                     if (confirm("Remove this project record?")) {
                                       const filtered = projects.filter((_, i) => i !== absoluteIndex);
                                       saveDatasetRecords("research-projects", filtered);
@@ -2516,7 +2517,7 @@ function Admin() {
                                   <Pencil className="h-4 w-4" />
                                 </button>
                                 <button
-                                  onClick={() => {
+                                  onClick={async () => {
                                     if (confirm("Remove this PhD record?")) {
                                       const filtered = projects.filter((_, i) => i !== absoluteIndex);
                                       saveDatasetRecords("research-projects", filtered);
@@ -2587,7 +2588,7 @@ function Admin() {
                                   <Pencil className="h-4 w-4" />
                                 </button>
                                 <button
-                                  onClick={() => {
+                                  onClick={async () => {
                                     if (confirm("Remove this student project record?")) {
                                       const filtered = projects.filter((_, i) => i !== absoluteIndex);
                                       saveDatasetRecords("research-projects", filtered);
@@ -2656,7 +2657,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   setDeletingFacility(item);
                                   setTargetMoveCategory("");
                                 }}
@@ -2722,7 +2723,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this equipment record?")) {
                                     const filtered = equipment.filter((_, i) => i !== idx);
                                     saveDatasetRecords("research-equipment", filtered);
@@ -2791,7 +2792,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this expedition record?")) {
                                     const filtered = fieldActivities.filter((_, i) => i !== idx);
                                     saveDatasetRecords("research-activities", filtered);
@@ -2820,7 +2821,7 @@ function Admin() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
                       const currentRows: DossierRow[] = settings.dossierRows?.length ? [...settings.dossierRows] : [...DEFAULT_DOSSIER_ROWS];
                       currentRows.push({
                         id: `dossier_${Date.now()}`,
@@ -2958,7 +2959,7 @@ function Admin() {
                               />
                               <button
                                 type="button"
-                                onClick={() => {
+                                onClick={async () => {
                                   const nextLinks = row.links.filter((_, i) => i !== lIdx);
                                   updateRow({ links: nextLinks });
                                 }}
@@ -3075,7 +3076,7 @@ function Admin() {
                                   <Pencil className="h-4 w-4" />
                                 </button>
                                 <button
-                                  onClick={() => {
+                                  onClick={async () => {
                                     if (confirm("Remove this faculty profile?")) {
                                       const itemToDelete = members[absoluteIndex];
                                       if (itemToDelete) trackDeletedId("people-members", itemToDelete.id);
@@ -3175,7 +3176,7 @@ function Admin() {
                                   <Pencil className="h-4 w-4" />
                                 </button>
                                 <button
-                                  onClick={() => {
+                                  onClick={async () => {
                                     if (confirm("Remove this scholar profile?")) {
                                       const itemToDelete = members[absoluteIndex];
                                       if (itemToDelete) trackDeletedId("people-members", itemToDelete.id);
@@ -3273,7 +3274,7 @@ function Admin() {
                                   <Pencil className="h-4 w-4" />
                                 </button>
                                 <button
-                                  onClick={() => {
+                                  onClick={async () => {
                                     if (confirm("Remove this staff profile?")) {
                                       const itemToDelete = members[absoluteIndex];
                                       if (itemToDelete) trackDeletedId("people-members", itemToDelete.id);
@@ -3371,7 +3372,7 @@ function Admin() {
                                   <Pencil className="h-4 w-4" />
                                 </button>
                                 <button
-                                  onClick={() => {
+                                  onClick={async () => {
                                     if (confirm("Remove this PhD graduate?")) {
                                       const itemToDelete = members[absoluteIndex];
                                       if (itemToDelete) trackDeletedId("people-members", itemToDelete.id);
@@ -3461,7 +3462,7 @@ function Admin() {
                                   <Pencil className="h-4 w-4" />
                                 </button>
                                 <button
-                                  onClick={() => {
+                                  onClick={async () => {
                                     if (confirm("Remove this alumnus?")) {
                                       const itemToDelete = members[absoluteIndex];
                                       if (itemToDelete) trackDeletedId("people-members", itemToDelete.id);
@@ -3553,7 +3554,7 @@ function Admin() {
                                   <Pencil className="h-4 w-4" />
                                 </button>
                                 <button
-                                  onClick={() => {
+                                  onClick={async () => {
                                     if (confirm("Remove this alumnus?")) {
                                       const itemToDelete = members[absoluteIndex];
                                       if (itemToDelete) trackDeletedId("people-members", itemToDelete.id);
@@ -3625,7 +3626,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this technical discussion record?")) {
                                     const filtered = discussions.filter((_, i) => i !== idx);
                                     saveDatasetRecords("research-discussions", filtered);
@@ -3654,7 +3655,7 @@ function Admin() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
                       const currentRows: DossierRow[] = settings.dossierRows?.length ? [...settings.dossierRows] : [...DEFAULT_DOSSIER_ROWS];
                       currentRows.push({
                         id: `dossier_${Date.now()}`,
@@ -3792,7 +3793,7 @@ function Admin() {
                               />
                               <button
                                 type="button"
-                                onClick={() => {
+                                onClick={async () => {
                                   const nextLinks = row.links.filter((_, i) => i !== lIdx);
                                   updateRow({ links: nextLinks });
                                 }}
@@ -3874,7 +3875,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this MoU record?")) {
                                     const filtered = mous.filter((_, i) => i !== idx);
                                     saveDatasetRecords("collaborations-mous", filtered);
@@ -3946,7 +3947,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this consultancy activity record?")) {
                                     const filtered = consultancy.filter((_, i) => i !== idx);
                                     saveDatasetRecords("collaborations-activities", filtered);
@@ -4015,7 +4016,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this partner institution record?")) {
                                     const filtered = partners.filter((_, i) => i !== idx);
                                     saveDatasetRecords("collaborations-institutions", filtered);
@@ -4044,7 +4045,7 @@ function Admin() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
                       const currentRows: DossierRow[] = settings.dossierRows?.length ? [...settings.dossierRows] : [...DEFAULT_DOSSIER_ROWS];
                       currentRows.push({
                         id: `dossier_${Date.now()}`,
@@ -4182,7 +4183,7 @@ function Admin() {
                               />
                               <button
                                 type="button"
-                                onClick={() => {
+                                onClick={async () => {
                                   const nextLinks = row.links.filter((_, i) => i !== lIdx);
                                   updateRow({ links: nextLinks });
                                 }}
@@ -4264,7 +4265,7 @@ function Admin() {
                                   </button>
                                   <button
                                     disabled={sec.id === "imported-gallery"} // protect Imported Gallery
-                                    onClick={() => {
+                                    onClick={async () => {
                                       const count = gallery.filter(r => r.sectionId === sec.id).length;
                                       if (count > 0) {
                                         setDeletingSection(sec);
@@ -4372,7 +4373,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Delete this gallery image?")) {
                                     const updated = gallery.filter((x) => x.id !== item.id);
                                     saveDatasetRecords("gallery-records", updated);
@@ -4515,7 +4516,7 @@ function Admin() {
                           <button
                             key={subtype}
                             type="button"
-                            onClick={() => {
+                            onClick={async () => {
                               setPubSubtypeFilter(subtype);
                               setPubPage(1);
                             }}
@@ -4651,7 +4652,7 @@ function Admin() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => {
+                          onClick={async () => {
                             deleteRecord(pubToDelete.id);
                             toast.success("Publication record removed.");
                             setPubToDelete(null);
@@ -4722,7 +4723,7 @@ function Admin() {
                                     </button>
                                     <button
                                       type="button"
-                                      onClick={() => {
+                                      onClick={async () => {
                                         if (confirm("Are you sure you want to delete this carousel group? It will orphan its associated slides.")) {
                                           const updated = carouselGroups.filter(g => g.id !== group.id);
                                           saveDatasetRecords("publication-carousel-groups", updated);
@@ -4864,7 +4865,7 @@ function Admin() {
                                     <div className="flex gap-1.5 justify-end">
                                       <button
                                         type="button"
-                                        onClick={() => {
+                                        onClick={async () => {
                                           const rawIdx = carouselItems.findIndex(x => x.id === item.id);
                                           setEditingItem({ key: "publication-carousel-items", isNew: false, index: rawIdx, data: item });
                                         }}
@@ -4874,7 +4875,7 @@ function Admin() {
                                       </button>
                                       <button
                                         type="button"
-                                        onClick={() => {
+                                        onClick={async () => {
                                           if (confirm("Remove this slide image from group?")) {
                                             const updated = carouselItems.filter(x => x.id !== item.id);
                                             saveDatasetRecords("publication-carousel-items", updated);
@@ -4959,7 +4960,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this award record?")) {
                                     deleteRecord(item.id);
                                     toast.success("Award removed successfully.");
@@ -5073,7 +5074,7 @@ function Admin() {
                                       </button>
                                       <button
                                         type="button"
-                                        onClick={() => {
+                                        onClick={async () => {
                                           if (confirm("Remove this image?")) {
                                             saveDatasetRecords(section.key, section.items.filter((x) => x.id !== item.id));
                                             toast.success("Image removed.");
@@ -5151,7 +5152,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this intern record?")) {
                                     const itemToDelete = internships[idx];
                                     if (itemToDelete) trackDeletedId("people-internships", itemToDelete.id);
@@ -5265,7 +5266,7 @@ function Admin() {
                                 </button>
 
                                 <button
-                                  onClick={() => {
+                                  onClick={async () => {
                                     if (confirm("Remove this PDP Resource listing?")) {
                                       deleteRecord(item.id);
                                       toast.success("PDP Resource listing removed.");
@@ -5340,7 +5341,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this PDP Coordinator listing?")) {
                                     deleteRecord(item.id);
                                     toast.success("PDP Coordinator listing removed.");
@@ -5402,7 +5403,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this ITEC programme?")) {
                                     deleteRecord(item.id);
                                     toast.success("ITEC programme removed.");
@@ -5462,7 +5463,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this ITP programme?")) {
                                     deleteRecord(item.id);
                                     toast.success("ITP programme removed.");
@@ -5524,7 +5525,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this host engagement?")) {
                                     deleteRecord(item.id);
                                     toast.success("Host engagement removed.");
@@ -5608,7 +5609,7 @@ function Admin() {
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => {
+                                  onClick={async () => {
                                     if (confirm("Remove this responsibility?")) {
                                       saveDatasetRecords("academic-responsibilities", academicResponsibilities.filter((x) => x.id !== item.id));
                                       toast.success("Responsibility removed.");
@@ -5681,7 +5682,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this PG course?")) {
                                     deleteRecord(item.id);
                                     toast.success("PG course removed.");
@@ -5772,7 +5773,7 @@ function Admin() {
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => {
+                                  onClick={async () => {
                                     if (confirm("Remove this carousel image?")) {
                                       saveDatasetRecords("academic-carousel", academicCarousel.filter((x) => x.id !== item.id));
                                       toast.success("Image removed.");
@@ -5829,7 +5830,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this research meeting listing?")) {
                                     deleteRecord(item.id);
                                     toast.success("Research meeting listing removed.");
@@ -5891,7 +5892,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this invited talk?")) {
                                     deleteRecord(item.id);
                                     toast.success("Invited talk removed.");
@@ -5956,7 +5957,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this workshop?")) {
                                     deleteRecord(item.id);
                                     toast.success("Workshop removed.");
@@ -6018,7 +6019,7 @@ function Admin() {
                                 <Pencil className="h-4 w-4" />
                               </button>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   if (confirm("Remove this Board of Studies membership?")) {
                                     deleteRecord(item.id);
                                     toast.success("Board of Studies membership removed.");
@@ -6286,7 +6287,7 @@ function Admin() {
                   <h3 className="font-extrabold text-xs text-foreground uppercase">3. Navigation / Quick Links</h3>
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
                       const links = [...(settings.footerLinks || [])];
                       links.push({ label: "New Link", url: "/" });
                       saveSettings({ ...settings, footerLinks: links });
@@ -6341,7 +6342,7 @@ function Admin() {
                         </div>
                         <button
                           type="button"
-                          onClick={() => {
+                          onClick={async () => {
                             const links = (settings.footerLinks || []).filter((_, i) => i !== idx);
                             saveSettings({ ...settings, footerLinks: links });
                             toast.success("Link row removed.");
@@ -6366,7 +6367,7 @@ function Admin() {
                   <h3 className="font-extrabold text-xs text-foreground uppercase">4. Social Links</h3>
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
                       const socials = [...(settings.footerSocials || [])];
                       socials.push({ label: "LinkedIn", url: "https://linkedin.com" });
                       saveSettings({ ...settings, footerSocials: socials });
@@ -6421,7 +6422,7 @@ function Admin() {
                         </div>
                         <button
                           type="button"
-                          onClick={() => {
+                          onClick={async () => {
                             const socials = (settings.footerSocials || []).filter((_, i) => i !== idx);
                             saveSettings({ ...settings, footerSocials: socials });
                             toast.success("Social link row removed.");
@@ -6623,7 +6624,7 @@ function Admin() {
                       </p>
                     </div>
                     <button
-                      onClick={() => {
+                      onClick={async () => {
                         const data = exportSiteBackup();
                         const blob = new Blob([data], { type: "application/json" });
                         const url = URL.createObjectURL(blob);
@@ -6667,7 +6668,7 @@ function Admin() {
                       </p>
                     </div>
                     <button
-                      onClick={() => {
+                      onClick={async () => {
                         if (confirm("WARNING: This will wipe ALL your edits, custom images, uploaded PDFs, and settings! Are you sure you want to reset to defaults?")) {
                           resetSiteToDefaults();
                         }
@@ -7467,7 +7468,7 @@ function Admin() {
                           </span>
                           <button
                             type="button"
-                            onClick={() => {
+                            onClick={async () => {
                               const currentSpecs = editingItem.data.specs ? (Array.isArray(editingItem.data.specs) ? editingItem.data.specs : JSON.parse(editingItem.data.specs)) : [];
                               const updated = [...currentSpecs, { label: "", value: "" }];
                               setEditingItem({ ...editingItem, data: { ...editingItem.data, specs: JSON.stringify(updated) } });
@@ -7522,7 +7523,7 @@ function Admin() {
                                   <div className="flex items-center gap-1">
                                     <button
                                       type="button"
-                                      onClick={() => {
+                                      onClick={async () => {
                                         if (sIdx === 0) return;
                                         const updated = [...list];
                                         const temp = updated[sIdx];
@@ -7538,7 +7539,7 @@ function Admin() {
                                     </button>
                                     <button
                                       type="button"
-                                      onClick={() => {
+                                      onClick={async () => {
                                         if (sIdx === list.length - 1) return;
                                         const updated = [...list];
                                         const temp = updated[sIdx];
@@ -7554,7 +7555,7 @@ function Admin() {
                                     </button>
                                     <button
                                       type="button"
-                                      onClick={() => {
+                                      onClick={async () => {
                                         const updated = list.filter((_, i) => i !== sIdx);
                                         setEditingItem({ ...editingItem, data: { ...editingItem.data, specs: JSON.stringify(updated) } });
                                       }}
@@ -7579,7 +7580,7 @@ function Admin() {
                           </span>
                           <button
                             type="button"
-                            onClick={() => {
+                            onClick={async () => {
                               const currentApps = Array.isArray(editingItem.data.applications) ? editingItem.data.applications : [];
                               const updated = [...currentApps, ""];
                               setEditingItem({ ...editingItem, data: { ...editingItem.data, applications: updated } });
@@ -7613,7 +7614,7 @@ function Admin() {
                                   <div className="flex items-center gap-1">
                                     <button
                                       type="button"
-                                      onClick={() => {
+                                      onClick={async () => {
                                         if (aIdx === 0) return;
                                         const updated = [...appsList];
                                         const temp = updated[aIdx];
@@ -7629,7 +7630,7 @@ function Admin() {
                                     </button>
                                     <button
                                       type="button"
-                                      onClick={() => {
+                                      onClick={async () => {
                                         if (aIdx === appsList.length - 1) return;
                                         const updated = [...appsList];
                                         const temp = updated[aIdx];
@@ -7645,7 +7646,7 @@ function Admin() {
                                     </button>
                                     <button
                                       type="button"
-                                      onClick={() => {
+                                      onClick={async () => {
                                         const updated = appsList.filter((_: any, i: number) => i !== aIdx);
                                         setEditingItem({ ...editingItem, data: { ...editingItem.data, applications: updated } });
                                       }}
@@ -10161,7 +10162,7 @@ function Admin() {
                   </button>
 
                   <button
-                    onClick={() => {
+                    onClick={async () => {
                       const { key, isNew, index, data } = editingItem;
 
                       // 1. Save general settings hooks keys
@@ -10286,19 +10287,16 @@ function Admin() {
 
                       // 5. Save academic repository records
                       else if (key === "academic-responsibilities") {
-                        try {
-                          const existing = getDatasetRecords("academic-responsibilities", []);
-                          if (isNew) {
-                            const newRec = { ...data, id: data.id || `resp_${Date.now()}` };
-                            saveDatasetRecords("academic-responsibilities", [newRec, ...existing] as any);
-                          } else {
-                            const updated = existing.map((r: any) => (r.id === data.id ? { ...r, ...data } : r));
-                            saveDatasetRecords("academic-responsibilities", updated as any);
-                          }
-                          toast.success("UPDATED SUCCESSFULLY");
-                        } catch {
-                          toast.error("UPDATION FAILED");
+                        const existing = getDatasetRecords("academic-responsibilities", []);
+                        const nextList = isNew
+                          ? [{ ...data, id: data.id || `resp_${Date.now()}` }, ...existing]
+                          : existing.map((r: any) => (r.id === data.id ? { ...r, ...data } : r));
+                        const { error } = await saveDatasetRecordsAsync("academic-responsibilities", nextList as any);
+                        if (error) {
+                          toast.error(`UPDATION FAILED: ${error}`);
+                          return;
                         }
+                        toast.success("UPDATED SUCCESSFULLY");
                       }
                       else if (key === "repo-records") {
                         try {
@@ -10375,7 +10373,7 @@ function Admin() {
                               </select>
                               <button
                                 disabled={!targetMoveCategory}
-                                onClick={() => {
+                                onClick={async () => {
                                   // Move equipment to targetMoveCategory
                                   const updatedEquip = equipment.map(eq => {
                                     if (eq.category === deletingFacility.id) {
@@ -10405,7 +10403,7 @@ function Admin() {
                               Option 2: Delete facility only (mark items uncategorized)
                             </span>
                             <button
-                              onClick={() => {
+                              onClick={async () => {
                                 // Set category of associated equipment to ""
                                 const updatedEquip = equipment.map(eq => {
                                   if (eq.category === deletingFacility.id) {
@@ -10439,7 +10437,7 @@ function Admin() {
                             Cancel
                           </button>
                           <button
-                            onClick={() => {
+                            onClick={async () => {
                               const filteredFac = facilities.filter(f => f.id !== deletingFacility.id);
                               saveDatasetRecords("research-facilities", filteredFac);
                               setDeletingFacility(null);
@@ -10455,7 +10453,7 @@ function Admin() {
                       {affectedCount > 0 && (
                         <div className="border-t border-border/20 pt-3 flex justify-end">
                           <button
-                            onClick={() => {
+                            onClick={async () => {
                               setDeletingFacility(null);
                               setTargetMoveCategory("");
                             }}
@@ -10525,7 +10523,7 @@ function Admin() {
                               </select>
                               <button
                                 disabled={!targetMoveCategory}
-                                onClick={() => {
+                                onClick={async () => {
                                   const updatedGallery = gallery.map(item => {
                                     if (item.sectionId === deletingSection.id) {
                                       return { ...item, sectionId: targetMoveCategory };
@@ -10555,7 +10553,7 @@ function Admin() {
                                 Option 2: Move images to Imported Gallery
                               </span>
                               <button
-                                onClick={() => {
+                                onClick={async () => {
                                   const updatedGallery = gallery.map(item => {
                                     if (item.sectionId === deletingSection.id) {
                                       return { ...item, sectionId: "imported-gallery" };
@@ -10583,7 +10581,7 @@ function Admin() {
                               Option 3: Delete all images in this section too
                             </span>
                             <button
-                              onClick={() => {
+                              onClick={async () => {
                                 if (confirm(`Are you absolutely sure you want to delete all ${affectedCount} images?`)) {
                                   const updatedGallery = gallery.filter(item => item.sectionId !== deletingSection.id);
                                   saveDatasetRecords("gallery-records", updatedGallery);
@@ -10612,7 +10610,7 @@ function Admin() {
                             Cancel
                           </button>
                           <button
-                            onClick={() => {
+                            onClick={async () => {
                               const filteredSecs = gallerySections.filter(s => s.id !== deletingSection.id);
                               saveDatasetRecords("gallery-sections", filteredSecs);
                               setDeletingSection(null);
@@ -10628,7 +10626,7 @@ function Admin() {
                       {affectedCount > 0 && (
                         <div className="border-t border-border/20 pt-3 flex justify-end">
                           <button
-                            onClick={() => {
+                            onClick={async () => {
                               setDeletingSection(null);
                               setTargetMoveCategory("");
                             }}
@@ -10803,7 +10801,7 @@ function Admin() {
                           <td className="py-3.5 px-4 text-black font-mono text-[10px]">{new Date(user.created_at).toLocaleDateString()}</td>
                           <td className="py-3.5 px-4 text-right flex items-center justify-end gap-2">
                             <button
-                              onClick={() => {
+                              onClick={async () => {
                                 // Setup editing
                                 setEditingUserItem(user);
                                 setUserNameInput(user.full_name);

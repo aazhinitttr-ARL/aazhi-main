@@ -1106,6 +1106,26 @@ export function saveDatasetRecords(key: string, records: GenericEntity[]): void 
   notifyStoreChange(key);
 }
 
+export async function saveDatasetRecordsAsync(key: string, records: GenericEntity[]): Promise<{ error: string | null }> {
+  const { error } = await apiFetch(`/api/datasets/${key}`, {
+    method: "POST",
+    body: JSON.stringify({ data: records }),
+  });
+  if (error) {
+    console.error(`Backend save failed for dataset '${key}':`, error);
+    return { error };
+  }
+  datasetCaches.set(key, records);
+  if (isBrowser) {
+    try {
+      localStorage.setItem(`uwarl-db-${key}`, JSON.stringify(records));
+    } catch {}
+    writeAuditLog("Update Dataset", "datasets", key, `Updated dataset '${key}' containing ${records.length} records`);
+  }
+  notifyStoreChange(key);
+  return { error: null };
+}
+
 let settingsCache: SiteSettings | null = null;
 
 export function getSettings(): SiteSettings {
