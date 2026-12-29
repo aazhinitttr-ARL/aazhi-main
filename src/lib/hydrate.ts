@@ -203,7 +203,8 @@ export async function hydrateFromBackend(): Promise<void> {
 
   await hydrateSettings();
   await hydrateRecords();
-  await Promise.all(Object.keys(DATA_SEEDS).map((key) => hydrateDatasetKey(key)));
+  const datasetKeys = Array.from(new Set([...Object.keys(DATA_SEEDS), "academic-responsibilities"]));
+  await Promise.all(datasetKeys.map((key) => hydrateDatasetKey(key)));
   await hydrateRepoDatasets();
 }
 
