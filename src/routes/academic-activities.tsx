@@ -79,6 +79,7 @@ function AcademicTable({
   renderRow,
   onExportExcel,
   onExportPdf,
+  pageSize = 10,
 }: {
   title: string;
   id: string;
@@ -90,9 +91,9 @@ function AcademicTable({
   renderRow: (r: RepoRecord) => React.ReactNode;
   onExportExcel?: () => void;
   onExportPdf?: () => void;
+  pageSize?: number;
 }) {
   const [page, setPage] = useState(1);
-  const pageSize = 10;
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
 
   useEffect(() => {
@@ -273,7 +274,7 @@ function AcademicActivitiesPage() {
 
   const rawActivities = useMemo(() => {
     return records.filter((r) =>
-      ["dc", "talk", "workshop", "bos"].includes(r.type),
+      ["dc", "talk", "workshop", "bos", "pg"].includes(r.type),
     );
   }, [records]);
 
@@ -478,12 +479,13 @@ function AcademicActivitiesPage() {
 
         {/* Sections */}
         <div className="space-y-12">
-        <div className="grid gap-6 lg:grid-cols-2 items-start">
+        <div className="grid gap-6 lg:grid-cols-2 items-stretch">
           {/* PG COURSES */}
           <AcademicTable
             title="Post Graduate Courses (M.Tech)"
             id="pg"
             items={pgItems}
+            pageSize={3}
             icon={GraduationCap}
             accentClass="text-indigo-600 dark:text-indigo-400"
             borderClass="border-indigo-500/20"
