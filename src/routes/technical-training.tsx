@@ -293,7 +293,8 @@ function TechnicalTrainingPage() {
       [
         { title: "PDP as Coordinator", items: coordImgs },
         { title: "PDP as Resource Person", items: pdpImgs },
-        { title: "HOST Programmes", items: [...itecImgs, ...hostImgs] },
+        { title: "ITEC Programmes", items: itecImgs },
+        { title: "HOST Programmes", items: hostImgs },
         { title: "Internship", items: internshipImgs },
       ],
     [coordImgs, pdpImgs, itecImgs, hostImgs, internshipImgs],
@@ -669,26 +670,37 @@ const exportCoordPdf = () => {
         overlayOpacity={settings.trainingHero?.overlayOpacity !== undefined ? settings.trainingHero.overlayOpacity : 60}
       />
 
-      {/* 4 Topic Image Slideshows (2x2 Grid — Click any box to open its table) */}
-      <div className="mx-auto max-w-5xl px-6 mt-10 grid gap-8 grid-cols-1 md:grid-cols-2">
-        {trainingShowcases.map((s) => {
+      {/* 5 Topic Image Slideshows (2x2 + Centered 5th Card — Click any box to open its table) */}
+      <div className="relative mx-auto max-w-5xl px-6 mt-10">
+        <div className="pointer-events-none absolute -inset-x-6 -top-6 -bottom-6 -z-10 rounded-3xl bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-teal-50/70 via-slate-50/40 to-transparent dark:from-teal-950/20 dark:via-zinc-950/10 dark:to-transparent" />
+        <div className="grid gap-8 grid-cols-1 md:grid-cols-2">
+        {trainingShowcases.map((s, idx) => {
           const topicMap: Record<string, string> = {
             "PDP as Coordinator": "coord",
             "PDP as Resource Person": "pdp",
-            "ITEC": "host",
+            "ITEC Programmes": "itec",
+            "ITEC": "itec",
             "HOST Programmes": "host",
             "Internship": "internship",
           };
           const topicId = topicMap[s.title] || "coord";
+          const isLastOdd = trainingShowcases.length % 2 === 1 && idx === trainingShowcases.length - 1;
           return (
             <div
               key={s.title}
               onClick={() => setActiveTopicId(topicId)}
-              className="cursor-pointer group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 shadow-xs hover:border-teal-500/50 hover:shadow-md transition-all"
+              className={`cursor-pointer group rounded-2xl border border-slate-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-sm p-5 shadow-sm hover:-translate-y-1 hover:border-teal-500/50 hover:shadow-xl transition-all duration-300 ${
+                isLastOdd ? "md:col-span-2 md:max-w-[calc(50%-1rem)] md:mx-auto w-full" : ""
+              }`}
             >
-              <h3 className="mb-2 text-center text-sm font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400 group-hover:underline">
-                {s.title}
-              </h3>
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <h3 className="text-sm font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-400 group-hover:text-teal-600 transition-colors">
+                  {s.title}
+                </h3>
+                <span className="rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200/70 dark:border-teal-800/60 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">
+                  {s.items.length} {s.items.length === 1 ? "Photo" : "Photos"}
+                </span>
+              </div>
               {s.items.length > 0 ? (
                 <EventShowcase title={s.title} items={s.items} />
               ) : (
@@ -696,14 +708,18 @@ const exportCoordPdf = () => {
                   No preview images
                 </div>
               )}
-              <div className="mt-3 pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-center">
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300 group-hover:underline">
-                  View Records →
+              <div className="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between">
+                <span className="text-[11px] font-medium text-muted-foreground">
+                  Click to explore records
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50/80 dark:bg-teal-950/50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                  View Records <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                 </span>
               </div>
             </div>
           );
         })}
+        </div>
       </div>
 
       {/* Big Image Carousel Preview Modal (when selected from header dropdown) */}
@@ -873,7 +889,7 @@ const exportCoordPdf = () => {
 />
           )}
 
-          {activeTopicId === "host" && (
+          {activeTopicId === "itec" && (
           <>
           {/* ITEC */}
 
@@ -937,6 +953,11 @@ const exportCoordPdf = () => {
             )}
           />
 
+          </>
+          )}
+
+          {activeTopicId === "host" && (
+          <>
           {/* HOST */}
           <TrainingTable
             title="Host Institution Sessions"
