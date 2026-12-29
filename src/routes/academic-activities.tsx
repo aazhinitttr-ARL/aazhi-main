@@ -579,7 +579,8 @@ function AcademicActivitiesPage() {
               <GraduationCap className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
               <h3 className="text-lg font-bold text-foreground">Responsibilities</h3>
             </div>
-            <div className="relative pl-4 space-y-6 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800">
+            <div className="max-h-[380px] overflow-y-auto pr-2">
+              <div className="relative pl-4 space-y-6 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800">
               {responsibilities.map((item, idx) => (
                 <div key={item.id || idx} className="relative flex items-start gap-3">
                   <span
@@ -609,6 +610,7 @@ function AcademicActivitiesPage() {
                   </div>
                 </div>
               ))}
+              </div>
             </div>
           </div>
         </div>
