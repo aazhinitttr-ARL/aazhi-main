@@ -1311,6 +1311,7 @@ export function exportSiteBackup(): string {
     "media-library",
     "publication-carousel-groups",
     "publication-carousel-items",
+    "academic-responsibilities",
     "records"
   ];
   
@@ -1414,6 +1415,7 @@ export function resetSiteToDefaults(): void {
     "repo-carousels-v1",
     "publication-carousel-groups",
     "publication-carousel-items",
+    "academic-responsibilities",
     "records"
   ];
   keys.forEach(k => {
@@ -1595,7 +1597,8 @@ export const DATA_SEEDS = {
   "training-img-host": [] as GenericEntity[],
   "training-img-internship": [] as GenericEntity[],
   "research-carousel": [] as GenericEntity[],
-  "academic-carousel": [] as GenericEntity[]
+  "academic-carousel": [] as GenericEntity[],
+  "academic-responsibilities": [] as any[]
 };
 
 // --- ONE-TIME GALLERY MIGRATION ---
