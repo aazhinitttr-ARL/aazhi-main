@@ -1113,14 +1113,32 @@ function ResearchPage() {
                   <span className="text-sm font-bold tracking-tight">Aazhi Research Laboratory</span>
                 </div>
                 <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-black flex items-center justify-center">
-                  {(settings as any).researchSideVideoUrl ? (
-                    <video
-                      src={resolveAssetUrl((settings as any).researchSideVideoUrl)}
-                      controls
-                      playsInline
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
+                  {(settings as any).researchSideVideoUrl ? (() => {
+                    const rawUrl = String((settings as any).researchSideVideoUrl || "").trim();
+                    const driveMatch =
+                      rawUrl.match(/drive\.google\.com\/file\/d\/([^/]+)/i) ||
+                      rawUrl.match(/drive\.google\.com\/open\?id=([^&]+)/i) ||
+                      rawUrl.match(/drive\.google\.com\/uc\?.*id=([^&]+)/i);
+                    if (driveMatch && driveMatch[1]) {
+                      return (
+                        <iframe
+                          src={`https://drive.google.com/file/d/${driveMatch[1]}/preview`}
+                          allow="autoplay; fullscreen"
+                          allowFullScreen
+                          title="Research & Facilities Video"
+                          className="w-full h-full border-0"
+                        />
+                      );
+                    }
+                    return (
+                      <video
+                        src={resolveAssetUrl(rawUrl)}
+                        controls
+                        playsInline
+                        className="w-full h-full object-cover"
+                      />
+                    );
+                  })() : (
                     <div className="p-6 text-center space-y-2 text-slate-400">
                       <div className="mx-auto h-12 w-12 rounded-full border border-slate-700 bg-slate-900/80 flex items-center justify-center text-sm font-bold text-white">
                         ▶
