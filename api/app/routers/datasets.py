@@ -40,6 +40,7 @@ ALLOWED_KEYS = {
     "training-img-internship",
     "research-carousel",
     "academic-carousel",
+    "academic-responsibilities",
     "repo-carousels",
     "repo-pagetext",
 }
