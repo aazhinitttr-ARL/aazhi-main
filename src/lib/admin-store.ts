@@ -75,6 +75,7 @@ export const DEFAULT_DOSSIER_ROWS: DossierRow[] = [
     id: "dossier_qualification",
     heading: "Qualification",
     description: "B.E. in ECE (Madras University, 1999), M.E in ECE (Pondicherry University, 2001),\nPh.D. in ECE (Anna University, 2015)",
+    links: [],
   },
   {
     id: "dossier_4",
