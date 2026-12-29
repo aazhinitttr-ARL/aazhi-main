@@ -1086,9 +1086,9 @@ function ResearchPage() {
           const s2 = splitSlice(2);
           const s3 = splitSlice(3);
           return (
-            <div className="grid gap-4 lg:grid-cols-4 items-stretch">
+            <div className="grid gap-4 lg:grid-cols-12 items-stretch">
               {/* Left Column: 2 Stacked Carousels */}
-              <div className="lg:col-span-1 flex flex-col gap-4 min-w-0">
+              <div className="lg:col-span-4 flex flex-col gap-4 min-w-0">
                 {s0.imgs.length > 0 && (
                   <CardImageCarousel
                     images={s0.imgs}
@@ -1108,7 +1108,7 @@ function ResearchPage() {
               </div>
 
               {/* Center Column: Lab Video Player */}
-              <div className="lg:col-span-2 rounded-2xl border border-slate-800 bg-[#0B1B36] text-white p-4 flex flex-col justify-between shadow-lg min-h-[280px]">
+              <div className="lg:col-span-4 rounded-2xl border border-slate-800 bg-[#0B1B36] text-white p-4 flex flex-col justify-between shadow-lg min-h-[240px]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-bold tracking-tight">Lab Video Player</span>
                 </div>
@@ -1136,7 +1136,7 @@ function ResearchPage() {
               </div>
 
               {/* Right Column: 2 Stacked Carousels */}
-              <div className="lg:col-span-1 flex flex-col gap-4 min-w-0">
+              <div className="lg:col-span-4 flex flex-col gap-4 min-w-0">
                 {s2.imgs.length > 0 && (
                   <CardImageCarousel
                     images={s2.imgs}
