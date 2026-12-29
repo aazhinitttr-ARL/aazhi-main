@@ -1112,7 +1112,7 @@ function ResearchPage() {
                 <div className="flex items-center justify-between mb-2.5">
                   <span className="text-sm font-bold tracking-tight">Aazhi Research Laboratory</span>
                 </div>
-                <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-black flex items-center justify-center">
+                <div className="relative w-full h-[260px] sm:h-[300px] rounded-xl overflow-hidden bg-black flex items-center justify-center">
                   {(settings as any).researchSideVideoUrl ? (() => {
                     const rawUrl = String((settings as any).researchSideVideoUrl || "").trim();
                     const driveMatch =
@@ -1135,7 +1135,7 @@ function ResearchPage() {
                         src={resolveAssetUrl(rawUrl)}
                         controls
                         playsInline
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain"
                       />
                     );
                   })() : (
@@ -1420,7 +1420,7 @@ function ResearchPage() {
                                 <img
                                   src={resolveAssetUrl(proj.thumbnail)}
                                   alt={proj.scholar || "Scholar Portrait"}
-                                  className="w-full h-full object-cover"
+                                  className="w-full h-full object-contain"
                                 />
                               </div>
                             )}
