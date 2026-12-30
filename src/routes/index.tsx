@@ -1307,7 +1307,7 @@ function Home() {
                   {settings.heroName || "Dr. S. Sakthivel Murugan"}
                 </h1>
                 <p className="text-sm sm:text-base font-bold text-[#1E3A6D]">
-                  {settings.heroDesignation || settings.heroBadge || "Professor & Dean (Academics)"}
+                  {settings.heroDesignation || (settings as any).heroBadge || "Professor & Dean (Academics)"}
                 </p>
                 <p className="text-xs sm:text-sm font-medium text-slate-700 leading-snug">
                   {settings.heroDepartment || "Department of Electronics and Communication Engineering"}
@@ -1326,7 +1326,7 @@ function Home() {
               style={{ animationDelay: "0.08s" }}
             >
               <p>
-                {settings.heroDescription ||
+                {(typeof settings.heroDescription === "object" ? settings.heroDescription?.en : settings.heroDescription) ||
                   "With over 25 years of distinguished experience in teaching, research, and technical faculty development, Dr. S. Sakthivel Murugan leads pioneering research in shallow-water ambient noise modeling, indigenous ROV/AUV navigation (ORCA ROV), and AI-driven underwater image restoration."}
               </p>
             </div>
@@ -1381,7 +1381,7 @@ function Home() {
                 type="button"
                 onClick={async () => {
                   const data = exportSiteBackup();
-                  await exportProfileCvToWord(data, "sakthivel_murugan_cv", records as unknown as Record<string, unknown>[]);
+                  await exportProfileCvToWord(data, "sakthivel_murugan_cv", (JSON.parse(data)?.datasets?.records || []) as Record<string, unknown>[]);
                 }}
                 className="inline-flex items-center gap-2 rounded-md border border-[#C5D3E8] bg-white hover:bg-[#EEF3FA] text-[#1E3A6D] font-bold text-xs uppercase px-4 py-2.5 transition-colors cursor-pointer select-none"
               >
@@ -1417,7 +1417,7 @@ function Home() {
             <div className="order-1 flex-1 max-w-2xl text-center flex flex-col items-center">
               <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl leading-tight mb-3">
                 {settings.heroName
-                  || (typeof settings.heroTitle === "object" ? settings.heroTitle.en : settings.heroTitle)
+                  || (settings.heroTitle && typeof settings.heroTitle === "object" ? settings.heroTitle.en : settings.heroTitle)
                   || "Dr. S. Sakthivel Murugan"}
               </h1>
               {(settings.heroDesignation || settings.heroDepartment || settings.heroInstitution) && (
@@ -1444,7 +1444,7 @@ function Home() {
                   {settings.heroSubtitle || `Aazhi Research Laboratory, National Institute of Technical Teachers Training and Research (NITTTR), Chennai.\nA Pioneering Center for Ocean Engineering, Underwater Acoustics & Marine Technology`}
                 </p>
                 <p className="mt-5 text-base md:text-lg text-slate-700 leading-relaxed max-w-3xl mx-auto font-semibold whitespace-pre-line text-justify">
-                  {typeof settings.heroDescription === "object"
+                  {settings.heroDescription && typeof settings.heroDescription === "object"
                     ? settings.heroDescription.en || ""
                     : settings.heroDescription ||
                     "The Aazhi Research Laboratory (ARL) at NITTTR Chennai is dedicated to advancing underwater acoustics, ocean engineering, marine sensing technologies, and subsea exploration systems through research, innovation, technical training, and field validation."}
@@ -1471,7 +1471,7 @@ function Home() {
                       type="button"
                       onClick={async () => {
                         const data = exportSiteBackup();
-                        await exportProfileCvToWord(data, "sakthivel_murugan_cv", records as unknown as Record<string, unknown>[]);
+                        await exportProfileCvToWord(data, "sakthivel_murugan_cv", (JSON.parse(data)?.datasets?.records || []) as Record<string, unknown>[]);
                       }}
                       className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-slate-50 text-[#0F172A] font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
                     >
@@ -1597,6 +1597,7 @@ function Home() {
                           heading: "Qualification",
                           description:
                             "B.E. in ECE (Madras University, 1999), M.E in ECE (Pondicherry University, 2001),\nPh.D. in ECE (Anna University, 2015)",
+                          links: [],
                         });
                       }
                       normalized.push({

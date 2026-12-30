@@ -688,11 +688,11 @@ export async function exportProfileCvToWord(
         ? rawHeroTitle.trim()
         : rawHeroTitle && typeof rawHeroTitle === "object"
           ? String(
-              (rawHeroTitle as Record<string, unknown>).name ||
-                (rawHeroTitle as Record<string, unknown>).title ||
-                (rawHeroTitle as Record<string, unknown>).text ||
-                "Dr. S. Sakthivel Murugan"
-            )
+            (rawHeroTitle as Record<string, unknown>).name ||
+            (rawHeroTitle as Record<string, unknown>).title ||
+            (rawHeroTitle as Record<string, unknown>).text ||
+            "Dr. S. Sakthivel Murugan"
+          )
           : "Dr. S. Sakthivel Murugan";
   if (!personName || personName.includes("[object")) {
     personName = "Dr. S. Sakthivel Murugan";
@@ -703,7 +703,7 @@ export async function exportProfileCvToWord(
   const phone = String(settings.contactPhone || "+91 44 2254 5400");
   const bio = String(
     settings.aboutBio ||
-      "Dr. S. Sakthivel Murugan is a Professor in the Department of Electronics and Communication Engineering at the National Institute of Technical Teachers Training and Research (NITTTR), Chennai, serving since September 2024. He has over 25 years of experience in teaching, research, and faculty development, having previously served 24 years at Sri Sivasubramaniya Nadar (SSN) College of Engineering, Chennai. He is the Head of the Aazhi Research Laboratory (ARL), established in 2015."
+    "Dr. S. Sakthivel Murugan is a Professor in the Department of Electronics and Communication Engineering at the National Institute of Technical Teachers Training and Research (NITTTR), Chennai, serving since September 2024. He has over 25 years of experience in teaching, research, and faculty development, having previously served 24 years at Sri Sivasubramaniya Nadar (SSN) College of Engineering, Chennai. He is the Head of the Aazhi Research Laboratory (ARL), established in 2015."
   );
 
   const researchInterests = Array.isArray(datasets["home-research-focus"])
