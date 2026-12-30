@@ -145,8 +145,87 @@ async def upload_asset(
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Upload error ({exc.__class__.__name__}): {exc}",
+            detail=f"Upload failed: {exc}",
+        ) from exc
+
+
+@router.post("/signed-upload-url")
+def create_signed_upload_url(
+    body: dict,
+    _: User = Depends(editor_or_admin),
+):
+    settings = get_settings()
+    if not (settings.supabase_url and settings.supabase_service_role_key):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Direct large-file upload requires Supabase Storage configuration.",
         )
+    _ensure_bucket_exists()
+    filename = str(body.get("filename") or "file")
+    ext = Path(filename).suffix
+    asset_id = str(body.get("id") or uuid.uuid4())
+    object_path = f"{asset_id}{ext}"
+
+    sign_url = (
+        f"{settings.supabase_url.rstrip('/')}/storage/v1/object/upload/sign/"
+        f"{settings.supabase_bucket}/{quote(object_path, safe='/')}"
+    )
+    resp = requests.post(
+        sign_url,
+        headers={
+            **_storage_headers(settings.supabase_service_role_key),
+            "Content-Type": "application/json",
+            "x-upsert": "true",
+        },
+        json={},
+        timeout=30,
+    )
+    if resp.status_code >= 400:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail=f"Failed to create signed upload URL: {resp.text}",
+        )
+    data = resp.json()
+    signed_path = data.get("url") or ""
+    if not signed_path:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Supabase did not return a signed upload URL.",
+        )
+    full_signed_url = (
+        signed_path
+        if signed_path.startswith("http")
+        else f"{settings.supabase_url.rstrip('/')}/storage/v1{signed_path}"
+    )
+    return {
+        "signed_url": full_signed_url,
+        "public_url": _supabase_public_url(object_path),
+        "asset_id": asset_id,
+        "object_path": object_path,
+    }
+
+
+@router.post("/register-uploaded", response_model=AssetUploadResponse)
+def register_uploaded_asset(
+    body: dict,
+    db: Session = Depends(get_db),
+    _: User = Depends(editor_or_admin),
+):
+    asset_id = str(body.get("id") or uuid.uuid4())
+    public_url = str(body.get("public_url") or "")
+    if not public_url:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="public_url is required")
+    asset = Asset(
+        id=asset_id,
+        url=public_url,
+        file_type=str(body.get("type") or "video"),
+        file_name=str(body.get("filename") or asset_id),
+        alt_text=str(body.get("altText") or ""),
+        category=str(body.get("category") or ""),
+    )
+    db.merge(asset)
+    db.commit()
+    return {"url": public_url, "public_url": public_url}
 
 
 @router.get("/files/{file_name}")
