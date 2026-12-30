@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useSiteSettings, useDatasetRecords, exportSiteBackup, DEFAULT_DOSSIER_ROWS } from "@/lib/admin-store";
-import { useRepoRecords } from "@/lib/repository-data";
+import { useRecords } from "@/lib/repository-data";
 import { exportProfileCvToWord } from "@/lib/export-helper";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { isValidLogo } from "@/lib/asset-validation";
@@ -1212,7 +1212,7 @@ function HeroCanvas() {
 
 function Home() {
   const settings = useSiteSettings();
-  const repoRecords = useRepoRecords();
+  const repoRecords = useRecords();
   const mediaType = settings.heroMediaType || "none";
   const heroBg = mediaType === "image" ? resolveAssetUrl(settings.heroBgImage) : null;
   const heroVid = mediaType === "video" ? resolveAssetUrl(settings.heroBgVideo, "video") : null;
@@ -1419,7 +1419,7 @@ function Home() {
             <div className="order-1 flex-1 max-w-2xl text-center flex flex-col items-center">
               <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl leading-tight mb-3">
                 {settings.heroName
-                  || (settings.heroTitle && typeof settings.heroTitle === "object" ? settings.heroTitle.en : settings.heroTitle)
+                  || (typeof settings.heroTitle === "object" && settings.heroTitle ? (settings.heroTitle as { en?: string }).en : settings.heroTitle)
                   || "Dr. S. Sakthivel Murugan"}
               </h1>
               {(settings.heroDesignation || settings.heroDepartment || settings.heroInstitution) && (
@@ -1446,8 +1446,8 @@ function Home() {
                   {settings.heroSubtitle || `Aazhi Research Laboratory, National Institute of Technical Teachers Training and Research (NITTTR), Chennai.\nA Pioneering Center for Ocean Engineering, Underwater Acoustics & Marine Technology`}
                 </p>
                 <p className="mt-5 text-base md:text-lg text-slate-700 leading-relaxed max-w-3xl mx-auto font-semibold whitespace-pre-line text-justify">
-                  {settings.heroDescription && typeof settings.heroDescription === "object"
-                    ? settings.heroDescription.en || ""
+                  {typeof settings.heroDescription === "object" && settings.heroDescription
+                    ? (settings.heroDescription as { en?: string }).en || ""
                     : settings.heroDescription ||
                     "The Aazhi Research Laboratory (ARL) at NITTTR Chennai is dedicated to advancing underwater acoustics, ocean engineering, marine sensing technologies, and subsea exploration systems through research, innovation, technical training, and field validation."}
                 </p>
