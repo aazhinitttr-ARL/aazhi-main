@@ -1011,6 +1011,10 @@ function Admin() {
   const trainingImgHost = useDatasetRecords("training-img-host", DATA_SEEDS["training-img-host"]);
   const trainingImgInternship = useDatasetRecords("training-img-internship", DATA_SEEDS["training-img-internship"]);
   const researchCarousel = useDatasetRecords("research-carousel", DATA_SEEDS["research-carousel"]);
+  const researchCarouselLeftTop = useDatasetRecords("research-carousel-left-top", []);
+  const researchCarouselLeftBottom = useDatasetRecords("research-carousel-left-bottom", []);
+  const researchCarouselRightTop = useDatasetRecords("research-carousel-right-top", []);
+  const researchCarouselRightBottom = useDatasetRecords("research-carousel-right-bottom", []);
   const researchCarouselSorted = [...researchCarousel].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
   const academicCarousel = useDatasetRecords("academic-carousel", DATA_SEEDS["academic-carousel"]);
   const academicCarouselSorted = [...academicCarousel].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
@@ -2133,6 +2137,101 @@ function Admin() {
               </div>
 
               <PageHeroEditor settingsKey="researchHero" label="Research & Facilities" />
+
+              {/* 4 Separate Research Carousel Sections (Left Top, Left Bottom, Right Top, Right Bottom) */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  { key: "research-carousel-left-top", label: "Left Top Carousel", items: researchCarouselLeftTop },
+                  { key: "research-carousel-left-bottom", label: "Left Bottom Carousel", items: researchCarouselLeftBottom },
+                  { key: "research-carousel-right-top", label: "Right Top Carousel", items: researchCarouselRightTop },
+                  { key: "research-carousel-right-bottom", label: "Right Bottom Carousel", items: researchCarouselRightBottom },
+                ].map((slot) => {
+                  const sorted = [...slot.items].sort((a: any, b: any) => (a.displayOrder ?? 9999) - (b.displayOrder ?? 9999));
+                  return (
+                    <div key={slot.key} className="p-4 rounded-xl border border-border bg-card space-y-3">
+                      <div className="flex justify-between items-center border-b border-border/40 pb-2 gap-2">
+                        <div>
+                          <h3 className="font-extrabold text-xs text-foreground uppercase">{slot.label}</h3>
+                          <p className="text-4xs text-text-muted mt-0.5">Photos shown only in {slot.label}.</p>
+                        </div>
+                        <button
+                          onClick={() => setEditingItem({ key: slot.key, isNew: true, data: { image: "", caption: "", displayOrder: sorted.length + 1 } })}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#561C24] text-white hover:bg-[#43151B] text-4xs font-bold uppercase tracking-wider font-sans cursor-pointer shrink-0"
+                        >
+                          <Plus className="h-3.5 w-3.5" /> Add Photo
+                        </button>
+                      </div>
+                      {sorted.length === 0 ? (
+                        <p className="text-4xs text-text-muted italic py-2">No photos yet. Click &apos;Add Photo&apos; to upload.</p>
+                      ) : (
+                        <div className="space-y-2">
+                          {sorted.map((item: any, idx: number) => (
+                            <div key={item.id || idx} className="flex items-center justify-between gap-2 p-2 rounded-lg border border-border/60 bg-background">
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                {item.image ? (
+                                  <img src={resolveAssetUrl(item.image)} alt={item.caption || slot.label} className="h-10 w-14 rounded object-cover border border-border shrink-0" />
+                                ) : (
+                                  <div className="h-10 w-14 rounded bg-muted flex items-center justify-center text-[10px] text-muted-foreground shrink-0">No img</div>
+                                )}
+                                <span className="text-xs font-medium text-foreground truncate">{item.caption || "No caption"}</span>
+                              </div>
+                              <div className="flex items-center gap-1 shrink-0">
+                                <button
+                                  type="button"
+                                  disabled={idx === 0}
+                                  onClick={() => {
+                                    const list = [...sorted];
+                                    [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
+                                    saveDatasetRecords(slot.key, list.map((x, i) => ({ ...x, displayOrder: i + 1 })));
+                                  }}
+                                  className="p-1 rounded hover:bg-muted disabled:opacity-30 cursor-pointer"
+                                  title="Move up"
+                                >
+                                  <ChevronUp className="h-3.5 w-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={idx === sorted.length - 1}
+                                  onClick={() => {
+                                    const list = [...sorted];
+                                    [list[idx], list[idx + 1]] = [list[idx + 1], list[idx]];
+                                    saveDatasetRecords(slot.key, list.map((x, i) => ({ ...x, displayOrder: i + 1 })));
+                                  }}
+                                  className="p-1 rounded hover:bg-muted disabled:opacity-30 cursor-pointer"
+                                  title="Move down"
+                                >
+                                  <ChevronDown className="h-3.5 w-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setEditingItem({ key: slot.key, isNew: false, data: item })}
+                                  className="p-1 rounded hover:bg-muted text-foreground cursor-pointer"
+                                  title="Edit"
+                                >
+                                  <Pencil className="h-3.5 w-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (confirm("Remove this photo?")) {
+                                      saveDatasetRecords(slot.key, slot.items.filter((x: any) => x.id !== item.id));
+                                      toast.success("Photo removed.");
+                                    }
+                                  }}
+                                  className="p-1 rounded hover:bg-destructive/10 text-destructive cursor-pointer"
+                                  title="Delete"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
 
               {/* Facilities Image Carousel */}
               <div className="p-5 rounded-xl border border-border bg-card space-y-4">
@@ -9690,7 +9789,7 @@ function Admin() {
                     </div>
                   )}
 
-                  {(editingItem.key === "training-presentations" || editingItem.key === "training-participated" || editingItem.key.startsWith("training-img-") || editingItem.key === "research-carousel" || editingItem.key === "academic-carousel") && (
+                  {(editingItem.key === "training-presentations" || editingItem.key === "training-participated" || editingItem.key.startsWith("training-img-") || editingItem.key.startsWith("research-carousel") || editingItem.key === "academic-carousel") && (
                     <div className="space-y-4 font-sans text-xs">
                       <span className="text-[10px] font-bold text-[#561C24] uppercase tracking-widest block font-mono">Event Showcase Image</span>
                       <label className="block space-y-1">
@@ -10205,7 +10304,7 @@ function Admin() {
                         key === "training-presentations" ||
                         key === "training-participated" ||
                         key.startsWith("training-img-") ||
-                        key === "research-carousel" ||
+                        key.startsWith("research-carousel") ||
                         key === "academic-carousel"
                       ) {
                         const dataset = getDatasetRecords(key, DATA_SEEDS[key as keyof typeof DATA_SEEDS] || []);

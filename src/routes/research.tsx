@@ -1000,6 +1000,10 @@ function ResearchPage() {
   // Admin-managed carousel images (add/delete in the CMS); when none are set we
   // fall back to the existing facility / equipment / field images.
   const carouselDataset = useDatasetRecords("research-carousel", DATA_SEEDS["research-carousel"]);
+  const leftTopDataset = useDatasetRecords("research-carousel-left-top", []);
+  const leftBottomDataset = useDatasetRecords("research-carousel-left-bottom", []);
+  const rightTopDataset = useDatasetRecords("research-carousel-right-top", []);
+  const rightBottomDataset = useDatasetRecords("research-carousel-right-bottom", []);
   const { carouselImages, carouselCaptions } = useMemo(() => {
     const adminItems = [...carouselDataset]
       .sort((a: any, b: any) => (a.displayOrder || 0) - (b.displayOrder || 0))
@@ -1081,10 +1085,20 @@ function ResearchPage() {
             const caps = carouselCaptions.filter((_, i) => i % 4 === slot);
             return imgs.length > 0 ? { imgs, caps } : { imgs: carouselImages, caps: carouselCaptions };
           };
-          const s0 = splitSlice(0);
-          const s1 = splitSlice(1);
-          const s2 = splitSlice(2);
-          const s3 = splitSlice(3);
+          const toSlides = (items: any[], fallbackSlot: number) => {
+            const valid = (items || []).filter((x: any) => x?.image || x?.url);
+            if (valid.length > 0) {
+              return {
+                imgs: valid.map((x: any) => resolveAssetUrl(x.image || x.url)),
+                caps: valid.map((x: any) => x.caption || ""),
+              };
+            }
+            return splitSlice(fallbackSlot);
+          };
+          const s0 = toSlides(leftTopDataset, 0);
+          const s1 = toSlides(leftBottomDataset, 1);
+          const s2 = toSlides(rightTopDataset, 2);
+          const s3 = toSlides(rightBottomDataset, 3);
           return (
             <div className="grid gap-4 lg:grid-cols-12 items-stretch">
               {/* Left Column: 2 Stacked Carousels */}
