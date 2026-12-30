@@ -2245,7 +2245,7 @@ function Admin() {
                           toast.info("Uploading video...");
                           const uploadedUrl = await registerAsset(file, "video", "research");
                           saveSettings({ ...settings, researchSideVideoUrl: uploadedUrl } as any);
-                          toast.success("Video uploaded and saved!");
+                          toast.success("Video uploaded successfully!");
                         } catch (err: any) {
                           toast.error(err?.message || "Failed to upload video.");
                         } finally {
