@@ -499,20 +499,72 @@ export async function registerAsset(
   // On failure we roll back the local preview and throw, so the UI shows the
   // error instead of silently "succeeding" and losing the file on refresh.
   try {
-    const formData = new FormData();
-    formData.append("file", uploadBlob, file.name);
-    formData.append("type", type);
-    formData.append("id", id);
-    formData.append("category", category || "");
-    formData.append("altText", altText || "");
+    let publicUrl: string | undefined;
 
-    const { data, error } = await apiUpload<{ public_url?: string; url?: string }>(
-      "/api/assets/upload",
-      formData,
-    );
-    if (error) throw new Error(error);
+    if (uploadBlob.size > 4 * 1024 * 1024) {
+      // Bypass Vercel's 4.5MB serverless payload limit by uploading directly to Supabase Storage
+      const { data: signData, error: signErr } = await apiFetch<{
+        signed_url?: string;
+        public_url?: string;
+      }>("/api/assets/signed-upload-url", {
+        method: "POST",
+        body: JSON.stringify({
+          id,
+          filename: file.name,
+          mime_type: mimeType,
+          type,
+          category: category || "",
+          altText: altText || "",
+        }),
+      });
+      if (signErr || !signData?.signed_url || !signData?.public_url) {
+        throw new Error(signErr || "Failed to prepare direct upload.");
+      }
 
-    const publicUrl = data?.public_url || data?.url;
+      const putRes = await fetch(signData.signed_url, {
+        method: "PUT",
+        headers: {
+          "Content-Type": mimeType || "application/octet-stream",
+          "x-upsert": "true",
+        },
+        body: uploadBlob,
+      });
+      if (!putRes.ok) {
+        throw new Error(`Direct storage upload failed (${putRes.status}).`);
+      }
+
+      const { data: regData, error: regErr } = await apiFetch<{
+        public_url?: string;
+        url?: string;
+      }>("/api/assets/register-uploaded", {
+        method: "POST",
+        body: JSON.stringify({
+          id,
+          filename: file.name,
+          type,
+          category: category || "",
+          altText: altText || "",
+          public_url: signData.public_url,
+        }),
+      });
+      if (regErr) throw new Error(regErr);
+      publicUrl = regData?.public_url || regData?.url || signData.public_url;
+    } else {
+      const formData = new FormData();
+      formData.append("file", uploadBlob, file.name);
+      formData.append("type", type);
+      formData.append("id", id);
+      formData.append("category", category || "");
+      formData.append("altText", altText || "");
+
+      const { data, error } = await apiUpload<{ public_url?: string; url?: string }>(
+        "/api/assets/upload",
+        formData,
+      );
+      if (error) throw new Error(error);
+      publicUrl = data?.public_url || data?.url;
+    }
+
     if (!publicUrl) {
       throw new Error("Server did not return a stored file URL.");
     }
