@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useSiteSettings, useDatasetRecords, exportSiteBackup, DEFAULT_DOSSIER_ROWS } from "@/lib/admin-store";
+import { useRepoRecords } from "@/lib/repository-data";
 import { exportProfileCvToWord } from "@/lib/export-helper";
 import { resolveAssetUrl } from "@/lib/storage-service";
 import { isValidLogo } from "@/lib/asset-validation";
@@ -1211,6 +1212,7 @@ function HeroCanvas() {
 
 function Home() {
   const settings = useSiteSettings();
+  const repoRecords = useRepoRecords();
   const mediaType = settings.heroMediaType || "none";
   const heroBg = mediaType === "image" ? resolveAssetUrl(settings.heroBgImage) : null;
   const heroVid = mediaType === "video" ? resolveAssetUrl(settings.heroBgVideo, "video") : null;
@@ -1381,7 +1383,7 @@ function Home() {
                 type="button"
                 onClick={async () => {
                   const data = exportSiteBackup();
-                  await exportProfileCvToWord(data, "sakthivel_murugan_cv", (JSON.parse(data)?.datasets?.records || []) as Record<string, unknown>[]);
+                  await exportProfileCvToWord(data, "sakthivel_murugan_cv", repoRecords as unknown as Record<string, unknown>[]);
                 }}
                 className="inline-flex items-center gap-2 rounded-md border border-[#C5D3E8] bg-white hover:bg-[#EEF3FA] text-[#1E3A6D] font-bold text-xs uppercase px-4 py-2.5 transition-colors cursor-pointer select-none"
               >
@@ -1471,7 +1473,7 @@ function Home() {
                       type="button"
                       onClick={async () => {
                         const data = exportSiteBackup();
-                        await exportProfileCvToWord(data, "sakthivel_murugan_cv", (JSON.parse(data)?.datasets?.records || []) as Record<string, unknown>[]);
+                        await exportProfileCvToWord(data, "sakthivel_murugan_cv", repoRecords as unknown as Record<string, unknown>[]);
                       }}
                       className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-slate-50 text-[#0F172A] font-semibold text-xs uppercase px-5 py-3 transition-colors cursor-pointer select-none"
                     >
