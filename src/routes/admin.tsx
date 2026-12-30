@@ -2271,6 +2271,11 @@ function Admin() {
                     </button>
                   )}
                 </div>
+                {(settings as any).researchSideVideoUrl && (
+                  <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                    ✓ Video uploaded successfully!
+                  </p>
+                )}
                 <input
                   type="text"
                   placeholder="Video Caption (e.g. Video · Underwater Data Collection & Lab Milestones)"
